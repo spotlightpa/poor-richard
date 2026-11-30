@@ -290,6 +290,15 @@
           </p>
         </div>
       </div>
+      <p x-show="!locateError" class="mt-2 text-xs text-g-6">
+        Don't see a facility? Not all facilities are inspected by the Dept. of
+        Agriculture.
+        <a
+          href="/restaurant-inspections/#faq"
+          class="text-blue-8 underline underline-offset-2"
+          >Visit our FAQ</a
+        >.
+      </p>
       <div x-show="locateError" x-cloak class="mt-2 text-xs">
         <p class="font-semibold text-red" x-text="locateError"></p>
         <p class="mt-1 text-g-6">

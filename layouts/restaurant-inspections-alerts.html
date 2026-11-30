@@ -9,20 +9,23 @@
   <section class="bg-g-1 px-4 pt-6 pb-16 md:pt-10 md:pb-24">
     <div class="mx-auto w-full max-w-xl lg:max-w-6xl lg:px-8">
       <nav aria-label="Breadcrumb">
-        <ol class="flex items-center gap-2 font-sans text-sm">
-          <li>
+        <ol class="font-sans text-sm leading-6">
+          <li class="inline">
             <a
               href="/restaurant-inspections/"
-              class="-my-2 inline-block py-2 font-serif font-bold text-g-9 decoration-g-5 underline-offset-4 hover:underline"
-              >Restaurant Safety Tracker</a
+              class="font-serif font-bold text-g-9 decoration-g-5 underline-offset-4 hover:underline"
+              >Pennsylvania Restaurant Safety Tracker</a
             >
           </li>
-          <li aria-hidden="true" class="flex text-g-5">
-            <svg class="h-2.5 w-2.5 fill-current">
+          <li
+            aria-current="page"
+            class="ml-1.5 inline-flex items-center gap-2 font-medium whitespace-nowrap text-g-7"
+          >
+            <svg class="h-2.5 w-2.5 fill-current text-g-5" aria-hidden="true">
               {{ partial "helper/svg.html" "chevron-right" }}
             </svg>
+            Alerts
           </li>
-          <li aria-current="page" class="font-medium text-g-7">Alerts</li>
         </ol>
       </nav>
 
@@ -32,17 +35,18 @@
         <div class="lg:flex lg:flex-col">
           <div class="mt-4">
             <div>
-              <h1
-                class="font-serif text-[26px] leading-tight font-bold text-g-9 sm:text-[34px]"
-              >
+              <h1 class="flex items-center gap-3.5 font-serif text-g-9">
                 <span
-                  class="mr-3 inline-flex h-10 w-10 -translate-y-[3px] items-center justify-center rounded-full bg-yellow-4 align-middle sm:mr-3.5 sm:h-[42px] sm:w-[42px]"
+                  class="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-yellow-4 sm:h-[50px] sm:w-[50px]"
                   aria-hidden="true"
                 >
-                  <svg class="h-5 w-5 fill-current text-g-9">
+                  <svg class="h-5 w-5 fill-current sm:h-6 sm:w-6">
                     <use href="#bell-svg" />
-                  </svg> </span
-                >{{ replace (.Title | htmlEscape) "Inspection " `<span class="max-[374px]:sr-only">Inspection </span>` | safeHTML }}
+                  </svg>
+                </span>
+                <span class="text-[28px] leading-none font-bold sm:text-[34px]"
+                  >{{ .Title }}</span
+                >
               </h1>
             </div>
             {{ with .Param "deck" }}
