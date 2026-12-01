@@ -29,12 +29,12 @@
   "ad-footer-mobile-width": 500,
   "ad-header-desktop": [
     {
-      "description": "For a limited time, all gifts DOUBLED in support of Spotlight PA's independent, unbiased news and information for Pennsylvania.",
+      "description": "For a limited time, all gifts TRIPLED in support of Spotlight PA's independent, unbiased news and information for Pennsylvania.",
       "label": "",
       "labelLink": "",
       "link": "https://spotlightpa.donorsupport.co/page/donate-onetime?utm_campaign=banner-header-desktop",
       "sources": [
-        "https://files.data.spotlightpa.org/uploads/01ng/bw1y/eoy-fundraiser-2026-banner-double-1-.png"
+        "https://files.data.spotlightpa.org/uploads/01ng/w44m/gt-2026-banner.png"
       ]
     }
   ],
@@ -43,12 +43,12 @@
   "ad-header-desktop-width": 1350,
   "ad-header-mobile": [
     {
-      "description": "For a limited time, all gifts DOUBLED in support of Spotlight PA's independent, unbiased news and information for Pennsylvania.",
+      "description": "For a limited time, all gifts TRIPLED in support of Spotlight PA's independent, unbiased news and information for Pennsylvania.",
       "label": "",
       "labelLink": "",
       "link": "https://spotlightpa.donorsupport.co/page/donate-onetime?utm_campaign=header-banner-mobile",
       "sources": [
-        "https://files.data.spotlightpa.org/uploads/01ng/bw1y/eoy-fundraiser-double-rectangle-2-.png"
+        "https://files.data.spotlightpa.org/uploads/01ng/w44n/gt-2026-rectangle.png"
       ]
     }
   ],
