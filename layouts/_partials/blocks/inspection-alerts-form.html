@@ -403,7 +403,7 @@
                     >
                     <span
                       class="font-semibold text-g-9"
-                      x-text="'Within ' + c.radius + ' mi'"
+                      x-text="'Within ' + c.radius + (c.radius <= 1 ? ' mile' : ' miles')"
                     ></span>
                   </div>
                   <input
@@ -417,7 +417,7 @@
                     class="mt-2 w-full accent-g-9"
                   />
                   <div class="mt-1 flex justify-between text-[11px] text-g-6">
-                    <span>0.5 mi</span><span>10 mi</span>
+                    <span>0.5 mile</span><span>10 miles</span>
                   </div>
                 </div>
                 <div x-show="c.scope === 'pick'" class="mt-3">

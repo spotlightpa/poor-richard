@@ -299,7 +299,7 @@ export default function inspectionsModal({ page = false } = {}) {
       const label = (x) => `${apNum(x)} ${x === 1 ? "facility" : "facilities"}`;
       if (c.scope === "near")
         return this.userPos
-          ? `${n ? apNum(n, true) : "No"} ${n === 1 ? "facility" : "facilities"} within ${c.radius} mi of you`
+          ? `${n ? apNum(n, true) : "No"} ${n === 1 ? "facility" : "facilities"} within ${c.radius} ${c.radius <= 1 ? "mile" : "miles"} of you`
           : "Finding your location…";
       if (n === c.count) {
         if (n === 1) return "One facility";
