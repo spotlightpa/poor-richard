@@ -28,6 +28,8 @@ They picked up some cheap meat from a nearby market, chopped it up on their gril
 
 There’s a reason ESPN shows cooks slinging beef and fried onions on flat tops coming back from commercial during a primetime Eagles game. Those who live here may not be visiting the Betsy Ross House in the years after their seventh-grade class trip. But you can bet we’re eating cheesesteaks.
 
+{{<embed/newsletter>}}
+
 By 1940 or so, the lore goes, the brothers opened Pat’s King of Steaks, which operates to this day. About a decade later, cheese became the pièce de résistance, and much like the gooey Cooper Sharp or provolone that sticks to the rib eye meat — and then your ribs — the cheesesteak has bonded itself to Philly and American food history.
 
 It’s not a cliche, or a tourist trap. When you visit,<a href="https://apnews.com/article/world-cup-philadelphia-5ea3aa82eb252d46c9fbc45e583e2a68"> you have to get one</a>. Or four. Or five.
@@ -35,6 +37,8 @@ It’s not a cliche, or a tourist trap. When you visit,<a href="https://apnews.c
 Try Max’s, which uses sirloin and is 2 feet long. Head to John’s and get a roast pork sandwich. Grab and go at the takeout window at<a href="https://apnews.com/article/beef-prices-philly-cheesesteaks-aaf1fabd25e019dc789ced391759b08c"> Jim’s on South Street</a>. Honestly, we actually don’t even care if you do a late-night run to Pat’s or its equally neoned frenemy, Geno’s. (Well, some people care. But, eating one at 2:30 a.m. after the bars close feels like a rite of passage.)
 
 Graduate in the same trip to what Visit Philadelphia calls “The Next Generation” cheesesteaks like the heralded darling that is Angelo’s or Del Rossi’s or Uncle Gus’. Or pop over the bridge into New Jersey and try my personal favorite, Lillo’s. It’s 16 ounces of shaved rib-eye, fried onions and Cooper Sharp on a seeded roll brushed with garlic butter.
+
+{{<embed/donate>}}
 
 And if this isn&#39;t a sign of the times, the cheesesteak at upscale Philly steakhouse Barclay Prime is $140. It features wagyu beef, black truffle and foie gras.
 
