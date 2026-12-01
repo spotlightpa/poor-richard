@@ -337,6 +337,7 @@
               maxZoom: this.maxZoom,
               attributionControl: false,
               cooperativeGestures: this.cooperativeGestures,
+              trackResize: false,
             }),
           );
 
@@ -455,6 +456,7 @@
           const ro = new ResizeObserver(() => {
             if (!this.map) return;
             this.map.resize();
+            this.map.redraw();
             this.applyPendingFit();
           });
           ro.observe(el);
