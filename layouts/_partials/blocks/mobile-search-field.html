@@ -8,7 +8,7 @@
     @click="openSheet($el.closest('[data-search-field]'))"
     aria-haspopup="dialog"
     aria-label="Search facilities"
-    class="flex h-full min-w-0 flex-1 items-center gap-2 pl-4 text-left text-base text-[#aeaeb2] focus:outline-none"
+    class="@container flex h-full min-w-0 flex-1 items-center gap-2 pl-4 text-left text-base text-[#aeaeb2] focus:outline-none"
   >
     <svg
       class="h-[18px] w-[18px] flex-shrink-0 fill-current"
@@ -17,10 +17,16 @@
       <use href="#search-svg" />
     </svg>
     <span
+      x-show="query || $store.inspections.currentCity"
+      x-cloak
+      class="min-w-0 truncate text-white"
+      x-text="query || 'Search ' + $store.inspections.currentCity"
+    ></span>
+    <span
+      x-show="!query && !$store.inspections.currentCity"
       class="min-w-0 truncate"
-      :class="(query || $store.inspections.currentCity) && 'text-white'"
-      x-text="query || ($store.inspections.currentCity ? 'Search ' + $store.inspections.currentCity : '{{ .placeholder }}')"
-      >{{ .placeholder }}</span
+      ><span class="hidden @min-[168px]:inline">{{ .placeholder }}</span
+      ><span class="@min-[168px]:hidden">Search</span></span
     >
   </button>
   <button

@@ -10,16 +10,21 @@ export const LEVEL_COLORS = {
 const LEVELS = ["high", "moderate", "low", "none"];
 
 function pinSVG(level, selected) {
-  const size = selected ? 36 : 26;
   const color = LEVEL_COLORS[level] || LEVEL_COLORS.none;
-  const ring = selected
-    ? `<circle cx="12" cy="12" r="11.6" fill="#111" />`
-    : "";
+  if (selected) {
+    const pin =
+      "M30 62C30 62 13 43 13 30.5a17 17 0 0 1 34 0C47 43 30 62 30 62Z";
+    const icon =
+      level === "none"
+        ? `<path d="M23.6 31.2l4.4 4.4 8.4-8.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />`
+        : `<path d="M30 22.5L38.5 31L30 39.5L21.5 31Z" fill="#fff" />`;
+    return `<svg width="60" height="124" viewBox="0 0 60 124" aria-hidden="true"><defs><filter id="pin-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5" /></filter></defs><path d="${pin}" fill="${color}" fill-opacity="0.55" stroke="${color}" stroke-width="6" stroke-opacity="0.55" filter="url(#pin-glow)" /><g class="drop-shadow-[0_3px_4px_rgba(0,0,0,0.3)]"><path d="${pin}" fill="${color}" stroke="#fff" stroke-width="3" stroke-linejoin="round" pointer-events="auto" />${icon}</g></svg>`;
+  }
   const shape =
     level === "none"
-      ? `<circle cx="12" cy="12" r="${selected ? 8.4 : 10}" fill="${color}" stroke="#fff" stroke-width="2" /><path d="M8.6 12.1l2.3 2.3 4.5-4.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />`
-      : `<path d="${selected ? "M12 3.6L20.4 12L12 20.4L3.6 12Z" : "M12 1.5L22.5 12L12 22.5L1.5 12Z"}" fill="${color}" stroke="#fff" stroke-width="2" />`;
-  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${ring}${shape}</svg>`;
+      ? `<circle cx="12" cy="12" r="10" fill="${color}" stroke="#fff" stroke-width="2" /><path d="M8.6 12.1l2.3 2.3 4.5-4.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />`
+      : `<path d="M12 1.5L22.5 12L12 22.5L1.5 12Z" fill="${color}" stroke="#fff" stroke-width="2" />`;
+  return `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">${shape}</svg>`;
 }
 
 function clusterSize(total) {
@@ -83,6 +88,7 @@ export function createAreaMap(map, { onPick }) {
     el.setAttribute("aria-label", p.name);
     el.dataset.level = p.w;
     el.innerHTML = pinSVG(p.w, p.id === selected);
+    el.classList.toggle("pointer-events-none", p.id === selected);
     el.addEventListener("click", (e) => {
       e.stopPropagation();
       onPick(p.id);
@@ -284,14 +290,17 @@ export function createAreaMap(map, { onPick }) {
       if (prev) {
         const el = prev.getElement();
         el.innerHTML = pinSVG(el.dataset.level, false);
+        el.classList.remove("pointer-events-none");
       }
       render();
       const pin = markers.get(`p${selected}`);
-      if (pin)
+      if (pin) {
         pin.getElement().innerHTML = pinSVG(
           pin.getElement().dataset.level,
           true,
         );
+        pin.getElement().classList.add("pointer-events-none");
+      }
     },
 
     pointOnScreen(id) {
