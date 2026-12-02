@@ -1079,6 +1079,13 @@
       "categoryRank": "6"
     },
     {
+      "display": "Janet Necessary",
+      "sort": "Necessary",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
       "display": "Kathleen Nelson",
       "sort": "Nelson",
       "url": "",
@@ -1637,6 +1644,13 @@
       "url": "",
       "category": "$5,000-$9,999",
       "categoryRank": "4"
+    },
+    {
+      "display": "Richard Woosnam",
+      "sort": "Woosnam",
+      "url": "",
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
     },
     {
       "display": "Phyllis Wright",
