@@ -562,6 +562,6 @@
 .maplibregl-popup-content:has(.inspection-tip) {
   padding: 0;
   border-radius: 2px;
-  box-shadow: 0 2px 12px rgb(0 0 0 / 0.18);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
   overflow: hidden;
 }
