@@ -337,6 +337,13 @@
       "categoryRank": "4"
     },
     {
+      "display": "Daniel Cohen",
+      "sort": "Cohen",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
       "display": "Jane and David Conley",
       "sort": "Conley",
       "url": "",
@@ -393,7 +400,7 @@
       "categoryRank": "6"
     },
     {
-      "display": "Mark Dodel",
+      "display": "Mark Dodel and Dr. Patricia Rylko",
       "sort": "Dodel",
       "url": "",
       "category": "$1,000-$2,499",
@@ -990,6 +997,13 @@
     {
       "display": "Howard Miska",
       "sort": "Miska",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
+      "display": "Andrea Miller",
+      "sort": "Miller",
       "url": "",
       "category": "$1,000-$2,499",
       "categoryRank": "6"
