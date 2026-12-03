@@ -417,6 +417,20 @@ export default function inspectionsModal({ page = false } = {}) {
       }
     },
 
+    formatPhone(e) {
+      const d = e.target.value.replace(/\D/g, "").slice(0, 10);
+      const formatted =
+        d.length <= 3
+          ? d
+          : d.length <= 6
+            ? `(${d.slice(0, 3)}) ${d.slice(3)}`
+            : `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+      this.phone = formatted;
+      this.$nextTick(() => {
+        e.target.value = formatted;
+      });
+    },
+
     removeRestaurant(id) {
       this.restaurants = this.restaurants.filter((r) => r.id !== id);
     },
