@@ -39,13 +39,27 @@ function tokenExpiry(token) {
   }
 }
 
+const EMAIL_KEY = "alerts-remembered-email";
+const PHONE_KEY = "alerts-remembered-phone";
+
 export function rememberedContact() {
   try {
-    const email = localStorage.getItem("alerts-remembered-email") || "";
-    const phone = localStorage.getItem("alerts-remembered-phone") || "";
+    const email = localStorage.getItem(EMAIL_KEY) || "";
+    const phone = localStorage.getItem(PHONE_KEY) || "";
     return email || phone ? { email, phone } : null;
   } catch {
     return null;
+  }
+}
+
+export function saveContact({ email, phone, remember }) {
+  try {
+    if (remember && email) localStorage.setItem(EMAIL_KEY, email);
+    else localStorage.removeItem(EMAIL_KEY);
+    if (remember && phone) localStorage.setItem(PHONE_KEY, phone);
+    else localStorage.removeItem(PHONE_KEY);
+  } catch {
+    return;
   }
 }
 

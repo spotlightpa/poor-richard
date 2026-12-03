@@ -6,7 +6,11 @@ import {
   reverseGeocode,
 } from "../utils/inspections.js";
 import { buildCityList } from "./inspections-data.js";
-import { markAdded, rememberedContact } from "../utils/quick-alerts.js";
+import {
+  markAdded,
+  rememberedContact,
+  saveContact,
+} from "../utils/quick-alerts.js";
 
 let facilitySearchIndex = [];
 
@@ -124,9 +128,7 @@ export default function inspectionsModal({ page = false } = {}) {
         this.facilityAddress = e.detail.facilityAddress || "";
         this.facilityId = e.detail.facilityId;
         this.step = "form";
-        this.email = localStorage.getItem("alerts-remembered-email") || "";
-        this.phone = localStorage.getItem("alerts-remembered-phone") || "";
-        this.rememberMe = !!(this.email || this.phone);
+        this.loadContact();
         this.submitting = false;
         this.errorMessage = "";
         this.citySubscribeSummary = null;
@@ -136,12 +138,17 @@ export default function inspectionsModal({ page = false } = {}) {
       if (this.page) this.initPage();
     },
 
+    loadContact() {
+      const contact = rememberedContact();
+      this.email = contact?.email || "";
+      this.phone = contact?.phone || "";
+      this.rememberMe = !!contact;
+    },
+
     initPage() {
       this.mode = "facility";
       this.step = "form";
-      this.email = localStorage.getItem("alerts-remembered-email") || "";
-      this.phone = localStorage.getItem("alerts-remembered-phone") || "";
-      this.rememberMe = !!(this.email || this.phone);
+      this.loadContact();
 
       const params = new URLSearchParams(window.location.search);
       const requestedFacility = params.get("facility") || "";
@@ -590,17 +597,11 @@ export default function inspectionsModal({ page = false } = {}) {
       }
       this.submitting = true;
 
-      if (this.rememberMe) {
-        if (this.email)
-          localStorage.setItem("alerts-remembered-email", this.email);
-        else localStorage.removeItem("alerts-remembered-email");
-        if (this.phone)
-          localStorage.setItem("alerts-remembered-phone", this.phone);
-        else localStorage.removeItem("alerts-remembered-phone");
-      } else {
-        localStorage.removeItem("alerts-remembered-email");
-        localStorage.removeItem("alerts-remembered-phone");
-      }
+      saveContact({
+        email: this.email,
+        phone: this.phone,
+        remember: this.rememberMe,
+      });
 
       if (this.page && this.mode === "facility") {
         this.citySubscribeSummary = null;
