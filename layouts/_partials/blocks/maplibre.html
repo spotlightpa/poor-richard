@@ -14,6 +14,7 @@
       center: Array.isArray(opts?.center) ? opts.center : [-77.5, 40.9],
       zoom: Number.isFinite(opts?.zoom) ? opts.zoom : 6,
       bounds: Array.isArray(opts?.bounds) ? opts.bounds : null,
+      maxBounds: Array.isArray(opts?.maxBounds) ? opts.maxBounds : null,
       padding:
         Number.isFinite(opts?.padding) ||
         (opts?.padding && typeof opts.padding === "object")
@@ -333,6 +334,7 @@
               pitch: this.pitch,
               minZoom: this.minZoom,
               maxZoom: this.maxZoom,
+              ...(this.maxBounds ? { maxBounds: this.maxBounds } : {}),
               attributionControl: false,
               cooperativeGestures: this.cooperativeGestures,
               trackResize: false,
