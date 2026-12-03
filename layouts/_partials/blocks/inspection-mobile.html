@@ -14,7 +14,7 @@
         {{ . }}
       </p>
     {{ end }}
-    {{ $placeholder := "Facility, city, or zip" }}
+    {{ $placeholder := .Param "search-placeholder" }}
     <div class="mt-4">
       {{ partial "blocks/mobile-search-field.html" (dict "ref" "headerField" "placeholder" $placeholder) }}
     </div>
@@ -34,7 +34,7 @@
   >
     <div class="flex items-center gap-3">
       <div class="min-w-0 flex-1">
-        {{ partial "blocks/mobile-search-field.html" (dict "ref" "barField" "placeholder" "Facility, city, or zip") }}
+        {{ partial "blocks/mobile-search-field.html" (dict "ref" "barField" "placeholder" $placeholder) }}
       </div>
       <a
         href="/restaurant-inspections/alerts/"
@@ -440,7 +440,7 @@
   <div x-ref="end" aria-hidden="true"></div>
 
   {{ partial "blocks/search-sheet.html" (dict
-    "placeholder" "Facility, city, or zip"
+    "placeholder" $placeholder
     )
   }}
 

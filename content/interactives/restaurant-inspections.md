@@ -9,17 +9,14 @@ ad-header-desktop-active = false
 ad-header-mobile-active = false
 
 title = "Pennsylvania Restaurant Safety Tracker"
-mobile-bar-title = "Restaurant Safety Tracker"
 deck = "Real-time updates about health inspections at restaurants near you."
 
-sign-up-button = "Sign up for alerts"
-search-instructions = "Search by restaurant name, city, or zip across 61 counties"
+search-instructions = "Search by facility name, city, or ZIP across 61 counties"
 complaint-url = "https://www.pa.gov/services/pda/report-a-food-safety-concern"
-search-placeholder = "Name, city, or zip"
-search-desktop-placeholder = "Enter facility name, city, or zip"
+search-placeholder = "Facility, city, or ZIP"
+search-desktop-placeholder = "Enter facility name, city, or ZIP"
 search-location = true
 
-show-alerts-button = true
 cuisine-type = false
 
 blurb = "A free, searchable database and alert system that makes Pennsylvania's public inspection data for retail food facilities easy to understand and explore."
