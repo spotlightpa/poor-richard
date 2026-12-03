@@ -74,8 +74,7 @@ export const handler = async (event) => {
       newFacilityName,
       skipEmail,
     } = JSON.parse(event.body);
-    const email =
-      typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : rawEmail;
+    const email = typeof rawEmail === "string" ? rawEmail.trim() : rawEmail;
     const newCount = Number(newCountRaw);
 
     if (summarySms) {
