@@ -129,9 +129,6 @@
             {{ partial "blocks/search-pill.html" (dict
               "placeholder" (default "Search" (.Param "search-desktop-placeholder"))
               "showLocation" (.Param "search-location")
-              "fieldClass" "bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.08)]"
-              "unified" true
-              "context" .
               )
             }}
             <a
