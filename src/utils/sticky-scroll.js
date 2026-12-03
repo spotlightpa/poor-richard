@@ -18,16 +18,16 @@ export function scrollToStickyTop(el, { smooth = false } = {}) {
   const target = () =>
     Math.max(
       0,
-      el.getBoundingClientRect().top + window.pageYOffset - stickyOffset(),
+      el.getBoundingClientRect().top + window.scrollY - stickyOffset(),
     );
   const correct = () => {
     const top = target();
-    if (Math.abs(window.pageYOffset - top) > 2) {
+    if (Math.abs(window.scrollY - top) > 2) {
       window.scrollTo({ top, behavior: "instant" });
     }
   };
   const start = target();
-  if (!smooth || Math.abs(window.pageYOffset - start) < 2) {
+  if (!smooth || Math.abs(window.scrollY - start) < 2) {
     window.scrollTo({ top: start, behavior: "instant" });
     requestAnimationFrame(correct);
     return;
