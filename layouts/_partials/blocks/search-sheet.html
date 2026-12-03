@@ -5,7 +5,6 @@
   :data-open="sheetOpen ? 'true' : 'false'"
   x-trap.noautofocus="sheetOpen"
   @keydown.escape="closeSheet()"
-  @search-sheet-close.window="closeSheet()"
   class="group/sheet pointer-events-none fixed inset-0 z-1100 data-[open=true]:pointer-events-auto"
   role="dialog"
   aria-modal="true"
@@ -36,7 +35,7 @@
             class="h-[18px] w-[18px] flex-shrink-0 fill-current text-[#aeaeb2]"
             aria-hidden="true"
           >
-            <use href="#search-svg" />
+            {{ partial "helper/svg.html" "search" }}
           </svg>
           <span class="sr-only">Search</span>
           <input
@@ -49,7 +48,7 @@
             autocomplete="off"
             class="min-w-0 flex-1 bg-transparent text-base text-ellipsis text-white placeholder:text-[#aeaeb2] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             @input="onSuggestInput()"
-            @keydown.enter.prevent="doSearch(); $refs.input.blur(); $dispatch('search-sheet-close')"
+            @keydown.enter.prevent="doSearch(); $refs.input.blur(); closeSheet()"
           />
           <button
             type="button"
@@ -60,7 +59,7 @@
             aria-label="Clear"
           >
             <svg class="h-2.5 w-2.5 fill-current" aria-hidden="true">
-              <use href="#times-svg" />
+              {{ partial "helper/svg.html" "times" }}
             </svg>
           </button>
         </label>
@@ -96,14 +95,14 @@
             aria-hidden="true"
           >
             <svg x-show="!loadingLocation" class="h-4 w-4 fill-current">
-              <use href="#crosshairs-svg" />
+              {{ partial "helper/svg.html" "crosshairs" }}
             </svg>
             <svg
               x-show="loadingLocation"
               x-cloak
               class="h-4 w-4 animate-spin fill-current"
             >
-              <use href="#circle-notch-svg" />
+              {{ partial "helper/svg.html" "circle-notch" }}
             </svg>
           </span>
           <span class="min-w-0 flex-1">
@@ -129,7 +128,7 @@
               >
                 <button
                   type="button"
-                  @click="chooseSuggestion({ type: 'city', id: 'city:' + c.value, name: c.text }); $dispatch('search-sheet-close')"
+                  @click="chooseSuggestion({ type: 'city', id: 'city:' + c.value, name: c.text }); closeSheet()"
                   class="min-w-0 rounded-xl bg-[#2c2c2e] px-3 py-2.5 text-left focus-visible:ring-2 focus-visible:ring-yellow focus-visible:outline-none"
                 >
                   <span
@@ -157,7 +156,7 @@
             ></div>
             <button
               type="button"
-              @click="chooseSuggestion(s); $dispatch('search-sheet-close')"
+              @click="chooseSuggestion(s); closeSheet()"
               class="flex w-full items-center gap-3 px-4 py-2 text-left"
             >
               <span
@@ -168,13 +167,13 @@
                   x-show="s.type === 'city'"
                   class="h-3.5 w-3.5 fill-current"
                 >
-                  <use href="#location-svg" />
+                  {{ partial "helper/svg.html" "location" }}
                 </svg>
                 <svg
                   x-show="s.type !== 'city'"
                   class="h-3.5 w-3.5 fill-current"
                 >
-                  <use href="#search-svg" />
+                  {{ partial "helper/svg.html" "search" }}
                 </svg>
               </span>
               <span class="min-w-0 flex-1">
@@ -193,7 +192,7 @@
         </template>
         <button
           type="button"
-          @click="doSearch(); $dispatch('search-sheet-close')"
+          @click="doSearch(); closeSheet()"
           class="flex w-full items-center gap-3 px-4 py-2.5 text-left"
         >
           <span
@@ -201,7 +200,7 @@
             aria-hidden="true"
           >
             <svg class="h-3.5 w-3.5 fill-current">
-              <use href="#search-svg" />
+              {{ partial "helper/svg.html" "search" }}
             </svg>
           </span>
           <span
