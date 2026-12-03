@@ -1,5 +1,5 @@
 import { SORT_LABELS } from "./inspections-mobile.js";
-import { isDesktop } from "../utils/inspections.js";
+import { isDesktop, hasActiveFilters } from "../utils/inspections.js";
 
 const FIT_LEVELS = [
   [],
@@ -92,13 +92,7 @@ export function inspectionsSidebar() {
     },
 
     get hasFilters() {
-      const st = this.$store.inspections;
-      return !!(
-        st.searchQuery ||
-        st.currentCity ||
-        st.currentPriority ||
-        (st.currentSort && st.currentSort !== "date-desc")
-      );
+      return hasActiveFilters(this.$store.inspections);
     },
 
     get sortLabel() {

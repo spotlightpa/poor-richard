@@ -1,6 +1,15 @@
 export const ITEMS_PER_PAGE = 10;
 export const DESKTOP_QUERY = "(min-width: 850px)";
 
+export function hasActiveFilters(store) {
+  return !!(
+    (store.searchQuery || "").trim() ||
+    (store.currentCity || "").trim() ||
+    store.currentPriority ||
+    (store.currentSort && store.currentSort !== "date-desc")
+  );
+}
+
 export function isDesktop() {
   return window.matchMedia(DESKTOP_QUERY).matches;
 }

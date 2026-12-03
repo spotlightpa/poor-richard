@@ -10,6 +10,7 @@ import {
   DESKTOP_QUERY,
   isDesktop,
 } from "../utils/inspections.js";
+import { clearAllFilters } from "./inspections-mobile.js";
 import { scrollToStickyTop, stickyOffset } from "../utils/sticky-scroll.js";
 import {
   alertButtonContent,
@@ -526,14 +527,7 @@ export default function inspectionsUI() {
       }
     },
 
-    clearAll() {
-      this.store.searchQuery = "";
-      this.store.currentCity = "";
-      this.store.currentPriority = "";
-      this.store.currentSort = "date-desc";
-      localStorage.removeItem("inspections-sort");
-      window.dispatchEvent(new CustomEvent("inspections-clear-search"));
-    },
+    clearAll: clearAllFilters,
 
     generateCardId(card) {
       const firstInspection =

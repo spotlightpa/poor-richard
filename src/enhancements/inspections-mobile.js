@@ -8,6 +8,7 @@ import {
   simplifyAddress,
   DESKTOP_QUERY,
   isDesktop,
+  hasActiveFilters,
 } from "../utils/inspections.js";
 import { countRisks, createInspectionCard } from "./inspections-data.js";
 import { AREA_LIMIT, createAreaMap } from "./inspections-area-map.js";
@@ -32,13 +33,12 @@ function facilitiesLabel(n) {
   return `${n.toLocaleString()} ${n === 1 ? "facility" : "facilities"}`;
 }
 
-function clearAllFilters() {
+export function clearAllFilters() {
   const store = Alpine.store("inspections");
   store.searchQuery = "";
   store.currentCity = "";
   store.currentPriority = "";
   store.currentSort = "date-desc";
-  localStorage.removeItem("inspections-sort");
   window.dispatchEvent(new CustomEvent("inspections-clear-search"));
 }
 
@@ -208,7 +208,6 @@ export default function inspectionsMobile() {
 
     resetSort() {
       this.store.currentSort = "date-desc";
-      localStorage.removeItem("inspections-sort");
     },
 
     get priorityLabel() {
@@ -217,25 +216,11 @@ export default function inspectionsMobile() {
     },
 
     get hasActive() {
-      const st = this.store;
-      return !!(
-        this.query ||
-        st.currentCity ||
-        st.currentPriority ||
-        (st.currentSort && st.currentSort !== "date-desc")
-      );
+      return hasActiveFilters(this.store);
     },
 
     clearQuery,
     clearAll: clearAllFilters,
-
-    openAlerts() {
-      window.dispatchEvent(
-        new CustomEvent("open-city-alerts-modal", {
-          detail: { city: this.store.currentCity || "" },
-        }),
-      );
-    },
 
     init() {
       const schedule = () => {

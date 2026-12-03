@@ -10,6 +10,7 @@ import {
   riskToColorAndBadge,
   generateInspectionCardId,
   isDesktop,
+  hasActiveFilters,
 } from "../utils/inspections.js";
 import { scrollToStickyTop, stickyOffset } from "../utils/sticky-scroll.js";
 import {
@@ -524,11 +525,7 @@ export default function inspectionsData() {
       const banners = document.querySelectorAll("[data-results-banner]");
       const noResults = document.querySelectorAll("[data-no-results]");
 
-      const hasAppliedSearch =
-        !!(this.store.searchQuery && this.store.searchQuery.trim()) ||
-        !!(this.store.currentCity && this.store.currentCity.trim()) ||
-        !!this.store.currentPriority ||
-        !!(this.store.currentSort && this.store.currentSort !== "date-desc");
+      const hasAppliedSearch = hasActiveFilters(this.store);
 
       const hasResults = this.store.filteredData.length > 0;
       const detailOpen = !!document.querySelector(".detail-content");
