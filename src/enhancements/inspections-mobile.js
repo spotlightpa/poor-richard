@@ -10,7 +10,7 @@ import {
 import { countRisks, createInspectionCard } from "./inspections-data.js";
 import { AREA_LIMIT, createAreaMap } from "./inspections-area-map.js";
 
-const SORT_LABELS = {
+export const SORT_LABELS = {
   "date-desc": "Newest first",
   "date-asc": "Oldest first",
   "count-desc": "Most violations",

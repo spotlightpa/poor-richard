@@ -12,7 +12,6 @@
     {{ partial "helper/svg.html" "chevron-left" }}
     {{ partial "helper/svg.html" "chevron-right" }}
     {{ partial "helper/svg.html" "circle-check" }}
-    {{ partial "helper/svg.html" "crosshairs" }}
     {{ partial "helper/svg.html" "circle-notch" }}
     {{ partial "helper/svg.html" "diamond" }}
     {{ partial "helper/svg.html" "calendar-day" }}
@@ -24,12 +23,7 @@
     {{ partial "helper/svg.html" "twitter" }}
     {{ partial "helper/svg.html" "share" }}
     {{ partial "helper/svg.html" "link" }}
-    {{ partial "helper/svg.html" "list" }}
-    {{ partial "helper/svg.html" "map" }}
-    {{ partial "helper/svg.html" "sort" }}
-    {{ partial "helper/svg.html" "times" }}
     {{ partial "helper/svg.html" "robot" }}
-    {{ partial "helper/svg.html" "rotate-left" }}
   </span>
   <div>
     <div aria-hidden="true" class="-mb-px h-px"></div>
@@ -38,42 +32,7 @@
       data-tracker-header
       data-stuck="false"
       :data-stuck="stuck ? 'true' : 'false'"
-      x-data="{
-      stuck: false,
-      init() {
-        const sentinel = this.$el.previousElementSibling;
-        const io = new IntersectionObserver(
-          ([entry]) => {
-            this.stuck = !entry.isIntersecting;
-            this.$nextTick(() => this.syncOffset());
-          },
-          { rootMargin: '-74px 0px 0px 0px' },
-        );
-        io.observe(sentinel);
-        new ResizeObserver(() => this.syncOffset()).observe(this.$el);
-      },
-      expandedH: 0,
-      expandedW: 0,
-      syncOffset() {
-        const desktop = window.matchMedia('(min-width: 850px)').matches;
-        const h = this.$el.offsetHeight;
-        const w = this.$el.offsetWidth;
-        const spacer = this.$el.nextElementSibling;
-        if (!this.stuck || !desktop) {
-          this.expandedH = h;
-          this.expandedW = w;
-          spacer.style.height = '0px';
-        } else {
-          this.$el.dataset.pinnedH = h;
-          if (w !== this.expandedW) this.expandedH = h;
-          spacer.style.height = Math.max(0, (this.expandedH || h) - h) + 'px';
-        }
-        document.documentElement.style.setProperty(
-          '--tracker-bar-h',
-          this.stuck && desktop ? h + 'px' : '0px',
-        );
-      },
-    }"
+      x-data="trackerHeader()"
     >
       <div
         class="flex flex-col gap-4 px-5 py-5 md:flex-row md:items-end md:gap-8 group-data-[stuck=true]/hdr:md:items-center group-data-[stuck=true]/hdr:md:py-3 lg:items-center group-data-[stuck=true]/hdr:lg:py-2.5"
@@ -120,7 +79,7 @@
               class="mr-2 mb-1.5 ml-auto hidden flex-shrink-0 items-center gap-1.5 rounded font-sans text-sm font-semibold whitespace-nowrap text-blue-2 hover:underline focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none md:max-lg:inline-flex"
             >
               <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
-                <use href="#bell-svg" />
+                {{ partial "helper/svg.html" "bell" }}
               </svg>
               Get alerts &rarr;
             </a>
@@ -137,7 +96,7 @@
               class="inline-flex h-[46px] flex-shrink-0 items-center gap-2 rounded-full bg-blue-2 px-4 font-sans text-sm font-bold text-blue-9 transition-colors hover:bg-blue-1 focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none md:max-lg:hidden group-data-[stuck=true]/hdr:md:max-lg:inline-flex"
             >
               <svg class="h-4 w-4 fill-current" aria-hidden="true">
-                <use href="#bell-svg" />
+                {{ partial "helper/svg.html" "bell" }}
               </svg>
               <span>Get alerts</span>
             </a>
@@ -152,76 +111,7 @@
         <div class="grid grid-cols-[240px_auto_1fr_1fr]">
           <div
             class="group/side sticky top-[calc(73px+var(--tracker-bar-h,0px))] flex h-[calc(100vh-73px-var(--tracker-bar-h,0px))] flex-col gap-5 bg-g-1 px-5 pt-4 pb-4 font-sans data-compact:gap-3 data-scroll:overflow-y-auto"
-            x-init="initFit()"
-            x-data="{
-            sortOpen: false,
-            initFit() {
-              const el = this.$el;
-              const levels = [
-                [],
-                ['compact'],
-                ['nocard'],
-                ['nocard', 'compact'],
-                ['nocard', 'compact', 'nofaq'],
-                ['nocard', 'compact', 'nofaq', 'scroll'],
-              ];
-              const overflows = () => {
-                const kids = Array.from(el.children).filter((c) => c.offsetParent !== null);
-                const last = kids[kids.length - 1];
-                if (!last) return false;
-                const pad = parseFloat(getComputedStyle(el).paddingBottom) || 0;
-                return last.getBoundingClientRect().bottom + pad > el.getBoundingClientRect().bottom + 0.5;
-              };
-              const measure = () => {
-                for (const level of levels) {
-                  ['compact', 'nocard', 'nofaq', 'scroll'].forEach((k) => el.toggleAttribute('data-' + k, level.includes(k)));
-                  if (!overflows()) break;
-                }
-              };
-              new ResizeObserver(measure).observe(el);
-              document.fonts?.ready.then(measure);
-            },
-            priorities: [
-              { value: '', label: 'All' },
-              { value: 'high', label: 'High', color: 'text-red-7' },
-              { value: 'moderate', label: 'Moderate', color: 'text-yellow' },
-              { value: 'low', label: 'Low', color: 'text-blue' },
-              { value: 'none', label: 'No violations' },
-            ],
-            sortOptions: [
-              { value: 'date-desc', group: 'date', label: 'Newest first' },
-              { value: 'date-asc', group: 'date', label: 'Oldest first' },
-              { value: 'count-desc', group: 'count', label: 'Most violations' },
-              { value: 'count-asc', group: 'count', label: 'Fewest violations' },
-              { value: 'alpha-asc', group: 'name', label: 'Name A–Z' },
-              { value: 'alpha-desc', group: 'name', label: 'Name Z–A' },
-            ],
-            get hasFilters() {
-              const st = $store.inspections;
-              return !!(
-                st.searchQuery ||
-                st.currentCity ||
-                st.currentPriority ||
-                (st.currentSort && st.currentSort !== 'date-desc')
-              );
-            },
-            get sortLabel() {
-              const o = this.sortOptions.find((x) => x.value === $store.inspections.currentSort);
-              return o ? o.label : this.sortOptions[0].label;
-            },
-            movePriority(group, step) {
-              const radios = [...group.querySelectorAll('[role=radio]')];
-              const i = radios.indexOf(document.activeElement);
-              const next = radios[(i + step + radios.length) % radios.length];
-              next.click();
-              next.focus();
-            },
-            chooseSort(value) {
-              $store.inspections.currentSort = value;
-              this.sortOpen = false;
-              this.$nextTick(() => this.$refs.sortButton?.focus());
-            },
-          }"
+            x-data="inspectionsSidebar()"
           >
             <div>
               <h3
@@ -255,7 +145,7 @@
                     :class="sortOpen && 'rotate-180'"
                     aria-hidden="true"
                   >
-                    <use href="#chevron-svg" />
+                    {{ partial "helper/svg.html" "chevron" }}
                   </svg>
                 </button>
                 <div
@@ -292,7 +182,7 @@
                             x-show="o.group === 'date'"
                             class="h-3.5 w-3.5 fill-current"
                           >
-                            <use href="#calendar-day-svg" />
+                            {{ partial "helper/svg.html" "calendar-day" }}
                           </svg>
                           <span
                             x-show="o.group === 'count'"
@@ -300,7 +190,7 @@
                             >#</span
                           >
                           <span
-                            x-show="o.group === 'name'"
+                            x-show="o.group === 'alpha'"
                             class="text-[9px] leading-none font-extrabold tracking-tighter"
                             >AZ</span
                           >
@@ -334,7 +224,7 @@
                     class="h-3.5 w-3.5 flex-shrink-0 fill-current text-g-6"
                     aria-hidden="true"
                   >
-                    <use href="#location-svg" />
+                    {{ partial "helper/svg.html" "location" }}
                   </svg>
                   <span
                     class="min-w-0 flex-1 truncate"
@@ -348,7 +238,7 @@
                     :aria-label="'Remove ' + selectedText"
                   >
                     <svg class="h-3 w-3 fill-current" aria-hidden="true">
-                      <use href="#times-svg" />
+                      {{ partial "helper/svg.html" "times" }}
                     </svg>
                   </button>
                 </div>
@@ -358,7 +248,7 @@
                     class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 fill-current text-g-6"
                     aria-hidden="true"
                   >
-                    <use href="#location-svg" />
+                    {{ partial "helper/svg.html" "location" }}
                   </svg>
                   <input
                     type="text"
@@ -428,7 +318,7 @@
                   <svg
                     class="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 fill-current text-g-6"
                   >
-                    <use href="#chevron-svg" />
+                    {{ partial "helper/svg.html" "chevron" }}
                   </svg>
                 </div>
               {{ end }}
@@ -466,14 +356,14 @@
                       :class="p.color"
                       aria-hidden="true"
                     >
-                      <use href="#diamond-svg" />
+                      {{ partial "helper/svg.html" "diamond" }}
                     </svg>
                     <svg
                       x-show="p.value === 'none'"
                       class="h-3.5 w-3.5 flex-shrink-0 fill-current text-election-green"
                       aria-hidden="true"
                     >
-                      <use href="#circle-check-svg" />
+                      {{ partial "helper/svg.html" "circle-check" }}
                     </svg>
                     <span x-text="p.label"></span>
                   </button>
@@ -489,7 +379,7 @@
                 class="flex items-center gap-1.5 rounded text-sm font-semibold text-blue-9 transition-colors hover:underline disabled:cursor-default disabled:text-g-4 disabled:no-underline"
               >
                 <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
-                  <use href="#rotate-left-svg" />
+                  {{ partial "helper/svg.html" "rotate-left" }}
                 </svg>
                 Reset
               </button>
@@ -598,6 +488,7 @@
       @click.stop
     >
       <button
+        type="button"
         @click="closeModal()"
         class="absolute top-4 right-4 text-g-6 transition-colors hover:text-g-9"
         aria-label="Close modal"
@@ -649,7 +540,7 @@
               {{ .Param "questions-title" }}
             </h2>
             <div
-              class="article-content pt-4 font-serif leading-relaxed text-black [&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#2e2e2e]"
+              class="article-content pt-4 font-serif leading-relaxed text-black [&_h2]:mt-6 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-g-9"
             >
               {{ .Param "questions-description" | markdownify }}
             </div>

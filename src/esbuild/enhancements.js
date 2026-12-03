@@ -30,6 +30,10 @@ import inspectionsModal from "../enhancements/inspections-modal.js";
 import inspectionsMobile, {
   inspectionsEmpty,
 } from "../enhancements/inspections-mobile.js";
+import {
+  inspectionsSidebar,
+  trackerHeader,
+} from "../enhancements/inspections-desktop.js";
 import { inspectionCityFilter } from "../enhancements/inspection-filters.js";
 import voterGuides from "../enhancements/voter-guides.js";
 
@@ -54,6 +58,8 @@ for (let [name, comp] of [
   ["inspectionsModal", inspectionsModal],
   ["inspectionsMobile", inspectionsMobile],
   ["inspectionsEmpty", inspectionsEmpty],
+  ["inspectionsSidebar", inspectionsSidebar],
+  ["trackerHeader", trackerHeader],
   ["inspectionCityFilter", inspectionCityFilter],
   ["voterGuides", voterGuides],
 ]) {
