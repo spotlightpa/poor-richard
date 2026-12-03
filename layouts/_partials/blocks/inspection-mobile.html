@@ -242,18 +242,13 @@
           aria-label="Priority level"
         >
           {{ range slice
-            (dict "icon" "diamond" "color" "text-red-7" "short" "High" "label" "High priority")
-            (dict "icon" "diamond" "color" "text-yellow" "short" "Mod" "label" "Moderate priority")
-            (dict "icon" "diamond" "color" "text-blue" "short" "Low" "label" "Low priority")
-            (dict "icon" "circle-check" "color" "text-election-green" "short" "None" "label" "No violations")
+            (dict "level" "high" "fill" "fill-red-7" "short" "High" "label" "High priority")
+            (dict "level" "moderate" "fill" "fill-yellow" "short" "Mod" "label" "Moderate priority")
+            (dict "level" "low" "fill" "fill-blue" "short" "Low" "label" "Low priority")
+            (dict "level" "none" "fill" "fill-election-green" "short" "None" "label" "No violations")
           }}
             <li class="flex items-center gap-1">
-              <svg
-                class="{{ .color }} h-3 w-3 flex-shrink-0 fill-current"
-                aria-hidden="true"
-              >
-                {{ partial "helper/svg.html" .icon }}
-              </svg>
+              {{ partial "blocks/inspection-priority-icon.html" (merge . (dict "class" "h-3 w-3")) }}
               <span aria-hidden="true">{{ .short }}</span>
               <span class="sr-only">{{ .label }}</span>
             </li>
