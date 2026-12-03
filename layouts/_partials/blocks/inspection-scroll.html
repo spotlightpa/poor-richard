@@ -1,208 +1,100 @@
-<div class="bg-white font-serif">
-  <div class="bg-g-3">
-    <div class="bg-g-3" x-data="inspectionsData()" x-init="init()">
-      {{ partial "inspections-data-loader.html" . }}
+<div class="bg-g-3 font-serif" x-data="inspectionsData()" x-init="init()">
+  {{ partial "inspections-data-loader.html" . }}
 
 
-      <div
-        id="search-results-banner"
-        class="hidden w-full border-b border-g-3 bg-white px-4 py-3.5 max-md:!hidden sm:px-8"
-      >
-        <div
-          class="flex flex-wrap items-center gap-x-2 gap-y-1.5"
-          x-data="{
-            sortLabels: {
-              'date-asc': 'Oldest first',
-              'count-desc': 'Most violations',
-              'count-asc': 'Fewest violations',
-              'alpha-asc': 'Name A–Z',
-              'alpha-desc': 'Name Z–A',
-            },
-            priorityLabels: {
-              high: 'High priority',
-              moderate: 'Moderate priority',
-              low: 'Low priority',
-              none: 'No violations',
-            },
-          }"
-        >
-          <p
-            id="search-results-text"
-            class="font-sans text-sm font-semibold text-g-9"
-            x-text="
+  <div
+    data-results-banner
+    class="hidden w-full border-b border-g-3 bg-white px-4 py-3.5 max-md:!hidden sm:px-8"
+  >
+    <div
+      class="flex flex-wrap items-center gap-x-2 gap-y-1.5"
+      x-data="inspectionsEmpty()"
+    >
+      <p
+        class="font-sans text-sm font-semibold text-g-9"
+        x-text="
               $store.inspections.filteredData.length.toLocaleString() +
               ($store.inspections.filteredData.length === 1 ? ' facility' : ' facilities')
             "
-          ></p>
-          <template
-            x-if="$store.inspections.searchQuery && $store.inspections.searchQuery.trim()"
-          >
-            <span
-              class="inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-g-2 pr-1 pl-2.5 font-sans text-sm font-semibold text-g-9"
-            >
-              <span
-                class="truncate"
-                x-text="'&ldquo;' + $store.inspections.searchQuery.trim() + '&rdquo;'"
-              ></span>
-              <button
-                type="button"
-                @click="$store.inspections.searchQuery = ''; window.dispatchEvent(new CustomEvent('inspections-clear-search'))"
-                class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-g-6 transition-colors hover:bg-g-3 hover:text-g-9 pointer-coarse:h-8 pointer-coarse:w-8"
-                :aria-label="'Clear search for ' + $store.inspections.searchQuery"
-              >
-                <svg class="h-2.5 w-2.5 fill-current" aria-hidden="true">
-                  <use href="#times-svg" />
-                </svg>
-              </button>
-            </span>
-          </template>
-          <template x-if="$store.inspections.currentCity">
-            <span
-              class="inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-g-2 pr-1 pl-2.5 font-sans text-sm font-semibold text-g-9"
-            >
-              <svg
-                class="h-3 w-3 flex-shrink-0 fill-current text-g-6"
-                aria-hidden="true"
-              >
-                <use href="#location-svg" />
-              </svg>
-              <span
-                class="truncate"
-                x-text="$store.inspections.currentCity"
-              ></span>
-              <button
-                type="button"
-                @click="$store.inspections.currentCity = ''"
-                class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-g-6 transition-colors hover:bg-g-3 hover:text-g-9 pointer-coarse:h-8 pointer-coarse:w-8"
-                :aria-label="'Remove ' + $store.inspections.currentCity"
-              >
-                <svg class="h-2.5 w-2.5 fill-current" aria-hidden="true">
-                  <use href="#times-svg" />
-                </svg>
-              </button>
-            </span>
-          </template>
-          <template x-if="$store.inspections.currentPriority">
-            <span
-              class="inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-g-2 pr-1 pl-2.5 font-sans text-sm font-semibold text-g-9"
-            >
-              <span
-                class="truncate"
-                x-text="priorityLabels[$store.inspections.currentPriority]"
-              ></span>
-              <button
-                type="button"
-                @click="$store.inspections.currentPriority = ''"
-                class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-g-6 transition-colors hover:bg-g-3 hover:text-g-9 pointer-coarse:h-8 pointer-coarse:w-8"
-                :aria-label="'Remove ' + priorityLabels[$store.inspections.currentPriority]"
-              >
-                <svg class="h-2.5 w-2.5 fill-current" aria-hidden="true">
-                  <use href="#times-svg" />
-                </svg>
-              </button>
-            </span>
-          </template>
-          <template x-if="sortLabels[$store.inspections.currentSort]">
-            <span
-              class="inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-g-2 pr-1 pl-2.5 font-sans text-sm font-semibold text-g-9"
-            >
-              <span
-                class="truncate"
-                x-text="'Sorted: ' + sortLabels[$store.inspections.currentSort]"
-              ></span>
-              <button
-                type="button"
-                @click="$store.inspections.currentSort = 'date-desc'"
-                class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-g-6 transition-colors hover:bg-g-3 hover:text-g-9 pointer-coarse:h-8 pointer-coarse:w-8"
-                :aria-label="'Reset sort to newest first'"
-              >
-                <svg class="h-2.5 w-2.5 fill-current" aria-hidden="true">
-                  <use href="#times-svg" />
-                </svg>
-              </button>
-            </span>
-          </template>
-        </div>
-        <div
-          class="mt-3 flex gap-2 rounded-xl bg-g-2 px-3 py-2.5 font-sans text-[13px] leading-snug text-g-8 md:hidden"
+      ></p>
+      <template x-for="c in filterChips" :key="c.key">
+        <span
+          class="inline-flex h-7 max-w-full items-center gap-1 rounded-full bg-g-2 pr-1 pl-2.5 font-sans text-sm font-semibold text-g-9"
         >
           <svg
-            class="mt-px h-4 w-4 flex-shrink-0 fill-current"
+            x-show="c.key === 'city'"
+            class="h-3 w-3 flex-shrink-0 fill-current text-g-6"
             aria-hidden="true"
           >
-            {{ partial "helper/svg.html" "circle-info" }}
+            {{ partial "helper/svg.html" "location" }}
           </svg>
-          <p>
-            Don't see a facility? Not all facilities are inspected by the Dept.
-            of Agriculture. Visit our
-            <a
-              href="#faq"
-              class="font-semibold text-blue-9 underline underline-offset-2 hover:no-underline"
-              >FAQ</a
-            >
-            for more.
-          </p>
-        </div>
-      </div>
-      <div class="inspections-mount space-y-3"></div>
+          <span class="truncate" x-text="c.label"></span>
+          <button
+            type="button"
+            @click="remove(c.key)"
+            class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-g-6 transition-colors hover:bg-g-3 hover:text-g-9 pointer-coarse:h-8 pointer-coarse:w-8"
+            :aria-label="c.ariaLabel"
+          >
+            <svg class="h-2.5 w-2.5 fill-current" aria-hidden="true">
+              {{ partial "helper/svg.html" "times" }}
+            </svg>
+          </button>
+        </span>
+      </template>
+    </div>
+  </div>
+  <div class="inspections-mount space-y-3"></div>
 
-      <div
-        id="no-results"
-        class="hidden w-full bg-white px-6 py-10 text-center shadow md:p-10"
-        aria-live="polite"
-        x-data="inspectionsEmpty()"
-      >
-        <div
-          class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-g-2"
-          aria-hidden="true"
-        >
-          <svg class="h-5 w-5 fill-g-6">
-            <use href="#search-svg" />
-          </svg>
-        </div>
-        <p
-          class="mt-4 font-serif text-xl font-bold break-words text-g-9"
-          x-text="heading"
-        ></p>
-        <p class="mt-2 font-serif text-[15px] text-g-7">
-          Try a different spelling, or remove a filter.
-        </p>
-        <div
-          x-show="chips.length"
-          class="mt-4 flex flex-wrap items-center justify-center gap-2 font-sans"
-        >
-          <template x-for="c in chips" :key="c.key">
-            <button
-              type="button"
-              @click="remove(c.key)"
-              class="inline-flex h-8 max-w-full items-center gap-1.5 rounded-full bg-white px-3 text-sm font-semibold text-g-9 shadow-[0_0_0_1px_rgba(0,0,0,0.12)] hover:bg-g-1"
-              :aria-label="'Remove ' + c.label"
-            >
-              <span class="truncate" x-text="c.label"></span>
-              <svg
-                class="h-2.5 w-2.5 flex-shrink-0 fill-g-6"
-                aria-hidden="true"
-              >
-                <use href="#times-svg" />
-              </svg>
-            </button>
-          </template>
-        </div>
+  <div
+    data-no-results
+    class="hidden w-full bg-white px-6 py-10 text-center shadow md:p-10"
+    aria-live="polite"
+    x-data="inspectionsEmpty()"
+  >
+    <div
+      class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-g-2"
+      aria-hidden="true"
+    >
+      <svg class="h-5 w-5 fill-g-6">
+        {{ partial "helper/svg.html" "search" }}
+      </svg>
+    </div>
+    <p
+      class="mt-4 font-serif text-xl font-bold break-words text-g-9"
+      x-text="heading"
+    ></p>
+    <p class="mt-2 font-serif text-[15px] text-g-7">
+      Try a different spelling, or remove a filter.
+    </p>
+    <div
+      x-show="chips.length"
+      class="mt-4 flex flex-wrap items-center justify-center gap-2 font-sans"
+    >
+      <template x-for="c in chips" :key="c.key">
         <button
           type="button"
-          x-show="suggestion"
-          @click="useSuggestion()"
-          class="mt-4 font-sans text-sm font-bold text-blue-9 underline-offset-2 hover:underline"
-          x-text="'Did you mean ' + suggestion + '?'"
-        ></button>
-        <p class="mx-auto mt-5 max-w-sm font-sans text-[13px] text-g-6">
-          Don’t see a facility? Not all facilities are inspected by the Dept. of
-          Agriculture.
-          <a href="#faq" class="font-semibold text-g-8 underline"
-            >Visit our FAQ</a
-          >
-        </p>
-      </div>
+          @click="remove(c.key)"
+          class="inline-flex h-8 max-w-full items-center gap-1.5 rounded-full bg-white px-3 text-sm font-semibold text-g-9 shadow-[0_0_0_1px_rgba(0,0,0,0.12)] hover:bg-g-1"
+          :aria-label="'Remove ' + c.label"
+        >
+          <span class="truncate" x-text="c.label"></span>
+          <svg class="h-2.5 w-2.5 flex-shrink-0 fill-g-6" aria-hidden="true">
+            {{ partial "helper/svg.html" "times" }}
+          </svg>
+        </button>
+      </template>
     </div>
+    <button
+      type="button"
+      x-show="suggestion"
+      @click="useSuggestion()"
+      class="mt-4 font-sans text-sm font-bold text-blue-9 underline-offset-2 hover:underline"
+      x-text="'Did you mean ' + suggestion + '?'"
+    ></button>
+    <p class="mx-auto mt-5 max-w-sm font-sans text-[13px] text-g-6">
+      Don't see a facility? Not all facilities are inspected by the Dept. of
+      Agriculture.
+      <a href="#faq" class="font-semibold text-g-8 underline">Visit our FAQ</a>
+    </p>
   </div>
 </div>

@@ -641,7 +641,9 @@ export default function inspectionsUI() {
       document
         .querySelectorAll(".pagination-controls")
         .forEach((el) => el.classList.add("hidden"));
-      document.getElementById("search-results-banner")?.classList.add("hidden");
+      document
+        .querySelectorAll("[data-results-banner]")
+        .forEach((el) => el.classList.add("hidden"));
 
       const lat = parseFloat(card.getAttribute("data-lat"));
       const lon = parseFloat(card.getAttribute("data-lon"));
@@ -720,7 +722,9 @@ export default function inspectionsUI() {
       if (!hasQParam) {
         window.location.hash = this.generateCardId(card);
       }
-      document.getElementById("no-results")?.classList.add("hidden");
+      document
+        .querySelectorAll("[data-no-results]")
+        .forEach((el) => el.classList.add("hidden"));
     },
 
     backToResults() {

@@ -520,8 +520,8 @@ export default function inspectionsData() {
     },
 
     updateSearchUI() {
-      const banners = document.querySelectorAll("#search-results-banner");
-      const noResults = document.querySelectorAll("#no-results");
+      const banners = document.querySelectorAll("[data-results-banner]");
+      const noResults = document.querySelectorAll("[data-no-results]");
 
       const hasAppliedSearch =
         !!(this.store.searchQuery && this.store.searchQuery.trim()) ||
@@ -633,7 +633,7 @@ export default function inspectionsData() {
         if (scrollTarget) {
           const banner = Array.from(
             document.querySelectorAll(
-              "#search-results-banner, [data-mobile-results]",
+              "[data-results-banner], [data-mobile-results]",
             ),
           ).find((b) => b.offsetParent !== null);
           const target = banner || scrollTarget;

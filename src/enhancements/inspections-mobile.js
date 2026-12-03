@@ -64,14 +64,36 @@ export function inspectionsEmpty() {
     get chips() {
       const st = this.store;
       const out = [];
-      if (this.query) out.push({ key: "query", label: `“${this.query}”` });
-      if (st.currentCity) out.push({ key: "city", label: st.currentCity });
-      if (st.currentPriority)
+      if (this.query)
         out.push({
-          key: "priority",
-          label: PRIORITY_LABELS[st.currentPriority] || st.currentPriority,
+          key: "query",
+          label: `“${this.query}”`,
+          ariaLabel: `Clear search for ${this.query}`,
         });
+      if (st.currentCity)
+        out.push({
+          key: "city",
+          label: st.currentCity,
+          ariaLabel: `Remove ${st.currentCity}`,
+        });
+      if (st.currentPriority) {
+        const label = PRIORITY_LABELS[st.currentPriority] || st.currentPriority;
+        out.push({ key: "priority", label, ariaLabel: `Remove ${label}` });
+      }
       return out;
+    },
+
+    get filterChips() {
+      const sort = this.store.currentSort;
+      if (!sort || sort === "date-desc") return this.chips;
+      return [
+        ...this.chips,
+        {
+          key: "sort",
+          label: `Sorted: ${SORT_LABELS[sort]}`,
+          ariaLabel: "Reset sort to newest first",
+        },
+      ];
     },
 
     get suggestion() {
@@ -95,6 +117,7 @@ export function inspectionsEmpty() {
       if (key === "query") clearQuery();
       if (key === "city") this.store.currentCity = "";
       if (key === "priority") this.store.currentPriority = "";
+      if (key === "sort") this.store.currentSort = "date-desc";
     },
 
     useSuggestion() {
