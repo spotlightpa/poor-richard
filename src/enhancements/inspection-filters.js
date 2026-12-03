@@ -5,19 +5,14 @@ import {
   normalizeString,
 } from "../utils/inspections.js";
 
-export function inspectionCityFilter({
-  labelPrefix = "",
-  emptyLabel = "All cities",
-  limit = 20,
-} = {}) {
+const CITY_OPTION_LIMIT = 20;
+
+export function inspectionCityFilter() {
   return {
     open: false,
     query: "",
     optionsAll: [],
     optionsShown: [],
-    limit,
-    labelPrefix,
-    emptyLabel,
 
     get store() {
       return Alpine.store("inspections");
@@ -28,7 +23,7 @@ export function inspectionCityFilter({
     },
 
     get selectedText() {
-      if (!this.selectedValue) return this.emptyLabel;
+      if (!this.selectedValue) return "";
 
       const selected = this.optionsAll.find((opt) => {
         return (
@@ -38,11 +33,6 @@ export function inspectionCityFilter({
       });
 
       return selected ? selected.text : this.selectedValue;
-    },
-
-    get label() {
-      const value = this.selectedText || this.emptyLabel;
-      return this.labelPrefix ? `${this.labelPrefix}${value}` : value;
     },
 
     init() {
@@ -66,7 +56,7 @@ export function inspectionCityFilter({
       this.optionsShown = filterDropdownOptions(
         this.optionsAll,
         this.query,
-        this.limit,
+        CITY_OPTION_LIMIT,
       );
     },
 
