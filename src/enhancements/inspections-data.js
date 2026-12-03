@@ -9,6 +9,7 @@ import {
   getRiskPriority,
   riskToColorAndBadge,
   generateInspectionCardId,
+  isDesktop,
 } from "../utils/inspections.js";
 import { scrollToStickyTop, stickyOffset } from "../utils/sticky-scroll.js";
 import {
@@ -230,10 +231,10 @@ export function countRisks(riskLevel) {
 }
 
 const TIP_SEGMENTS = [
-  { key: "high", color: "#D70000", cls: "text-red-7", label: "high" },
-  { key: "moderate", color: "#FFCB03", cls: "text-yellow", label: "moderate" },
-  { key: "low", color: "#009EDB", cls: "text-blue", label: "low" },
-  { key: "other", color: "#6b7280", cls: "text-g-7", label: "other" },
+  { key: "high", cls: "text-red-7" },
+  { key: "moderate", cls: "text-yellow" },
+  { key: "low", cls: "text-blue" },
+  { key: "other", cls: "text-g-7" },
 ];
 
 function donutSVG(counts, total) {
@@ -246,12 +247,12 @@ function donutSVG(counts, total) {
     .map((seg) => {
       const len = (counts[seg.key] / total) * c;
       const dash = Math.max(len - gap, 0.5);
-      const arc = `<circle cx="28" cy="28" r="${r}" fill="none" stroke="${seg.color}" stroke-width="8" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 28 28)" />`;
+      const arc = `<circle cx="28" cy="28" r="${r}" fill="none" stroke="currentColor" class="${seg.cls}" stroke-width="8" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 28 28)" />`;
       offset += len;
       return arc;
     })
     .join("");
-  return `<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" class="flex-shrink-0">${arcs}<text x="28" y="33" text-anchor="middle" font-family="Merriweather, Georgia, serif" font-weight="700" font-size="15" fill="#111">${total}</text></svg>`;
+  return `<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" class="flex-shrink-0">${arcs}<text x="28" y="33" text-anchor="middle" font-size="15" class="fill-black font-serif font-bold">${total}</text></svg>`;
 }
 
 function tooltipFacilityHTML(row) {
@@ -272,7 +273,7 @@ function tooltipFacilityHTML(row) {
         )
           .map(
             (seg) =>
-              `<li class="flex items-center gap-1.5"><svg class="h-2.5 w-2.5 flex-shrink-0 fill-current ${seg.cls}" aria-hidden="true"><use href="#diamond-svg" /></svg><span><b class="text-g-9">${counts[seg.key]}</b> ${seg.label}</span></li>`,
+              `<li class="flex items-center gap-1.5"><svg class="h-2.5 w-2.5 flex-shrink-0 fill-current ${seg.cls}" aria-hidden="true"><use href="#diamond-svg" /></svg><span><b class="text-g-9">${counts[seg.key]}</b> ${seg.key}</span></li>`,
           )
           .join("")}</ul></div>`;
   return `<div class="inspection-tip-item py-3 first:pt-0 last:pb-0">
@@ -639,7 +640,7 @@ export default function inspectionsData() {
           const target = banner || scrollTarget;
           const top = target.getBoundingClientRect().top;
           const inView =
-            window.innerWidth < 850 &&
+            !isDesktop() &&
             top >= stickyOffset() - 1 &&
             top < window.innerHeight * 0.6;
           if (!inView) scrollToStickyTop(target, { smooth: true });
@@ -825,17 +826,11 @@ export default function inspectionsData() {
     },
 
     handleHashOnMobile(hash) {
-      if (window.innerWidth >= 850) return;
-      const mobileMounts = Array.from(
-        document.querySelectorAll(".inspections-mount"),
-      ).filter(
-        (m) => m.classList.contains("space-y-3") && m.offsetParent !== null,
-      );
-      if (!mobileMounts.length) return;
+      if (isDesktop()) return;
+      const mount = this.getMountPoints().find((m) => m.offsetParent !== null);
+      if (!mount) return;
 
-      const cards = mobileMounts[0].querySelectorAll(
-        '[data-card="inspection"]',
-      );
+      const cards = mount.querySelectorAll('[data-card="inspection"]');
       for (const card of cards) {
         const first =
           JSON.parse(card.getAttribute("data-all-inspections") || "[]")[0] ||

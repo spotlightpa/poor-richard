@@ -1,4 +1,5 @@
 import { SORT_LABELS } from "./inspections-mobile.js";
+import { isDesktop } from "../utils/inspections.js";
 
 const FIT_LEVELS = [
   [],
@@ -29,7 +30,7 @@ export function trackerHeader() {
     },
 
     syncOffset() {
-      const desktop = window.matchMedia("(min-width: 850px)").matches;
+      const desktop = isDesktop();
       const h = this.$el.offsetHeight;
       const w = this.$el.offsetWidth;
       const spacer = this.$el.nextElementSibling;

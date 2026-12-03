@@ -7,6 +7,8 @@ import {
   normalizeString,
   cityKey,
   simplifyAddress,
+  DESKTOP_QUERY,
+  isDesktop,
 } from "../utils/inspections.js";
 import { scrollToStickyTop, stickyOffset } from "../utils/sticky-scroll.js";
 import {
@@ -174,7 +176,7 @@ export function searchUI() {
       } else {
         this.closeSuggest();
         this.doSearch();
-        if (window.innerWidth < 850) this.$refs.input?.blur();
+        if (!isDesktop()) this.$refs.input?.blur();
       }
     },
 
@@ -191,7 +193,7 @@ export function searchUI() {
         this.q = "";
         store.searchQuery = "";
         store.currentCity = s.name;
-        if (window.innerWidth < 850) this.$refs.input?.blur();
+        if (!isDesktop()) this.$refs.input?.blur();
         return;
       }
       if (cityKey(store.currentCity) !== s.city) store.currentCity = "";
@@ -201,12 +203,12 @@ export function searchUI() {
         new CustomEvent("inspections-facility-chosen", { detail: chosen }),
       );
       if (chosen.handled) {
-        if (window.innerWidth < 850) this.$refs.input?.blur();
+        if (!isDesktop()) this.$refs.input?.blur();
         this.doSearch(s.name);
         return;
       }
       window.dispatchEvent(new CustomEvent("inspections-show-list"));
-      if (window.innerWidth < 850) this.$refs.input?.blur();
+      if (!isDesktop()) this.$refs.input?.blur();
       let opened = false;
       const openCard = () => {
         if (!opened) opened = openFacilityCard(s.id);
@@ -414,7 +416,7 @@ export default function inspectionsUI() {
       });
 
       window
-        .matchMedia("(min-width: 850px)")
+        .matchMedia(DESKTOP_QUERY)
         .addEventListener("change", () =>
           requestAnimationFrame(() => this.syncDetailToViewport()),
         );
@@ -547,7 +549,7 @@ export default function inspectionsUI() {
     },
 
     checkHashAndOpenCard() {
-      if (window.innerWidth < 850) return;
+      if (!isDesktop()) return;
       const hash = window.location.hash.slice(1);
       const qParam =
         new URLSearchParams(window.location.search).get("facility") || "";
@@ -635,7 +637,7 @@ export default function inspectionsUI() {
 
     openDetails(card) {
       this.returnTop =
-        window.innerWidth < 850 && card.closest(".inspections-mount")
+        !isDesktop() && card.closest(".inspections-mount")
           ? card.getBoundingClientRect().top
           : null;
       document
@@ -770,12 +772,11 @@ export default function inspectionsUI() {
       const container = mount
         ? mount.closest(".border-r") || mount.parentElement
         : null;
-      const mobileResults =
-        window.innerWidth < 850
-          ? Array.from(document.querySelectorAll("[data-mobile-results]")).find(
-              (el) => el.offsetParent !== null,
-            )
-          : null;
+      const mobileResults = !isDesktop()
+        ? Array.from(document.querySelectorAll("[data-mobile-results]")).find(
+            (el) => el.offsetParent !== null,
+          )
+        : null;
       const returnTop = this.returnTop;
       this.returnTop = null;
       if (mobileResults && returnTop != null && mount) {
@@ -827,7 +828,7 @@ export default function inspectionsUI() {
         .querySelector(".detail-content")
         ?.closest('[data-card="inspection"]');
       if (!card) return;
-      const mobile = window.innerWidth < 850;
+      const mobile = !isDesktop();
       const mount = Array.from(
         document.querySelectorAll(".inspections-mount"),
       ).find((m) => !!m.closest("[data-mobile-tracker]") === mobile);

@@ -6,6 +6,8 @@ import {
   normalizeString,
   parseInspectionDate,
   simplifyAddress,
+  DESKTOP_QUERY,
+  isDesktop,
 } from "../utils/inspections.js";
 import { countRisks, createInspectionCard } from "./inspections-data.js";
 import { AREA_LIMIT, createAreaMap } from "./inspections-area-map.js";
@@ -266,7 +268,7 @@ export default function inspectionsMobile() {
         requestAnimationFrame(() => scrollToStickyTop(this.$refs.map));
       });
       window.addEventListener("inspections-facility-chosen", (e) => {
-        if (this.view !== "map" || window.innerWidth >= 850) return;
+        if (this.view !== "map" || isDesktop()) return;
         e.detail.handled = true;
         this._pendingDetail = e.detail.id;
         this.closeSheet();
@@ -279,14 +281,12 @@ export default function inspectionsMobile() {
         if (e.detail?.id === this.mapId) this.setupArea(e.detail.map);
       });
       this.$watch("store.sortedFilteredData", () => this.refreshArea(true));
-      window
-        .matchMedia("(min-width: 850px)")
-        .addEventListener("change", (e) => {
-          if (!e.matches) return;
-          this.closeMapDetail();
-          this.closeSort(false);
-          this.closeSheet(false);
-        });
+      window.matchMedia(DESKTOP_QUERY).addEventListener("change", (e) => {
+        if (!e.matches) return;
+        this.closeMapDetail();
+        this.closeSort(false);
+        this.closeSheet(false);
+      });
       schedule();
     },
 

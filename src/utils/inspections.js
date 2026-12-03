@@ -1,4 +1,9 @@
 export const ITEMS_PER_PAGE = 10;
+export const DESKTOP_QUERY = "(min-width: 850px)";
+
+export function isDesktop() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
 
 const HTML_ESCAPE_LOOKUP = {
   "&": "&amp;",

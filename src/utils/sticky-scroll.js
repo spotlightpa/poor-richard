@@ -1,8 +1,9 @@
+import { isDesktop } from "./inspections.js";
+
 export function stickyOffset() {
   const nav = document.querySelector("header.sticky");
   let offset = nav ? nav.getBoundingClientRect().height : 0;
-  const desktop = window.matchMedia("(min-width: 850px)").matches;
-  if (desktop) {
+  if (isDesktop()) {
     const bar = document.querySelector("[data-tracker-header]");
     if (bar) offset += Number(bar.dataset.pinnedH) || 66;
   } else {
