@@ -29,6 +29,7 @@ import inspectionsData from "../enhancements/inspections-data.js";
 import inspectionsModal from "../enhancements/inspections-modal.js";
 import inspectionsMobile, {
   inspectionsEmpty,
+  SORT_LABELS,
 } from "../enhancements/inspections-mobile.js";
 import {
   inspectionsSidebar,
@@ -106,17 +107,9 @@ function storedSort() {
     "risk-asc": "count-asc",
     alphabetical: "alpha-asc",
   };
-  const valid = [
-    "date-desc",
-    "date-asc",
-    "count-desc",
-    "count-asc",
-    "alpha-asc",
-    "alpha-desc",
-  ];
   const saved = localStorage.getItem("inspections-sort") || "";
   const value = legacy[saved] || saved;
-  return valid.includes(value) ? value : "date-desc";
+  return Object.hasOwn(SORT_LABELS, value) ? value : "date-desc";
 }
 
 Alpine.store("inspections", {
@@ -149,6 +142,7 @@ Alpine.plugin(collapse);
 import swipe from "../utils/swipe.js";
 
 Alpine.plugin(swipe);
+
 import { relativeDate } from "../utils/format-date.js";
 
 Alpine.magic("relativeDate", () => (date) => relativeDate(date));
