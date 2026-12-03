@@ -15,6 +15,10 @@
       </p>
     {{ end }}
     {{ $placeholder := .Param "search-placeholder" }}
+    {{ $alertsURL := "/restaurant-inspections/alerts/" }}
+    {{ with site.GetPage "/interactives/restaurant-inspections-alerts" }}
+      {{ $alertsURL = .RelPermalink }}
+    {{ end }}
     <div class="mt-4">
       {{ partial "blocks/mobile-search-field.html" (dict "ref" "headerField" "placeholder" $placeholder) }}
     </div>
@@ -37,14 +41,14 @@
         {{ partial "blocks/mobile-search-field.html" (dict "ref" "barField" "placeholder" $placeholder) }}
       </div>
       <a
-        href="/restaurant-inspections/alerts/"
-        :href="'/restaurant-inspections/alerts/' + ($store.inspections.currentCity ? '?city=' + encodeURIComponent($store.inspections.currentCity) : '')"
+        href="{{ $alertsURL }}"
+        :href="'{{ $alertsURL }}' + ($store.inspections.currentCity ? '?city=' + encodeURIComponent($store.inspections.currentCity) : '')"
         class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-blue-2 text-blue-9 hover:bg-blue-1 focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none"
         :aria-label="$store.inspections.currentCity ? 'Get alerts for ' + $store.inspections.currentCity : 'Get alerts'"
         aria-label="Get alerts"
       >
         <svg class="h-[18px] w-[18px] fill-current" aria-hidden="true">
-          <use href="#bell-svg" />
+          {{ partial "helper/svg.html" "bell" }}
         </svg>
       </a>
     </div>
@@ -57,7 +61,7 @@
     x-ref="list"
     data-view-pane="list"
     x-show="view === 'list'"
-    class="group/list min-h-svh"
+    class="group/list"
     :class="{ 'min-h-svh': !$store.inspections.allData.length }"
   >
     <div
@@ -77,7 +81,7 @@
           aria-label="Reset sort to newest first"
         >
           <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
-            <use href="#rotate-left-svg" />
+            {{ partial "helper/svg.html" "rotate-left" }}
           </svg>
           Reset
         </button>
@@ -91,11 +95,11 @@
           class="ml-auto flex min-h-5 flex-shrink-0 items-center gap-1.5 font-semibold text-g-9 focus-visible:ring-2 focus-visible:ring-g-5 focus-visible:outline-none"
         >
           <svg class="h-3 w-3 fill-current" aria-hidden="true">
-            <use href="#sort-svg" />
+            {{ partial "helper/svg.html" "sort" }}
           </svg>
           <span x-text="sortLabel"></span>
           <svg class="h-2.5 w-2.5 fill-g-6" aria-hidden="true">
-            <use href="#chevron-svg" />
+            {{ partial "helper/svg.html" "chevron" }}
           </svg>
         </button>
       </div>
@@ -116,7 +120,7 @@
             class="h-2.5 w-2.5 flex-shrink-0 fill-current opacity-70"
             aria-hidden="true"
           >
-            <use href="#times-svg" />
+            {{ partial "helper/svg.html" "times" }}
           </svg>
         </button>
         <button
@@ -127,14 +131,14 @@
           :aria-label="'Remove city ' + $store.inspections.currentCity"
         >
           <svg class="h-3 w-3 flex-shrink-0 fill-current" aria-hidden="true">
-            <use href="#location-svg" />
+            {{ partial "helper/svg.html" "location" }}
           </svg>
           <span class="truncate" x-text="$store.inspections.currentCity"></span>
           <svg
             class="h-2.5 w-2.5 flex-shrink-0 fill-current opacity-70"
             aria-hidden="true"
           >
-            <use href="#times-svg" />
+            {{ partial "helper/svg.html" "times" }}
           </svg>
         </button>
         <button
@@ -149,7 +153,7 @@
             class="h-2.5 w-2.5 flex-shrink-0 fill-current opacity-70"
             aria-hidden="true"
           >
-            <use href="#times-svg" />
+            {{ partial "helper/svg.html" "times" }}
           </svg>
         </button>
         <button
@@ -162,10 +166,6 @@
         </button>
       </div>
     </div>
-    {{ $alertsURL := "/restaurant-inspections/alerts/" }}
-    {{ with site.GetPage "/interactives/restaurant-inspections-alerts" }}
-      {{ $alertsURL = .RelPermalink }}
-    {{ end }}
     <a
       x-show="!loaded || $store.inspections.filteredData.length"
       href="{{ $alertsURL }}?mode=city"
@@ -177,23 +177,23 @@
         aria-hidden="true"
       >
         <svg class="h-[18px] w-[18px] fill-current">
-          <use href="#bell-svg" />
+          {{ partial "helper/svg.html" "bell" }}
         </svg>
       </span>
       <span class="min-w-0 flex-1">
         <span
           class="block text-base leading-snug font-bold"
-          x-text="$store.inspections.currentCity ? 'Get alerts for ' + $store.inspections.currentCity : 'Get alerts by city'"
-          >Get alerts by city</span
+          x-text="$store.inspections.currentCity ? 'Get alerts for ' + $store.inspections.currentCity : 'Get alerts for your area'"
+          >Get alerts for your area</span
         >
         <span
           class="mt-0.5 block text-sm leading-snug text-blue-8"
-          x-text="$store.inspections.currentCity ? 'Know when its restaurants are inspected.' : 'Know when restaurants in your city are inspected.'"
-          >Know when restaurants in your city are inspected.</span
+          x-text="$store.inspections.currentCity ? 'Know when facilities there are inspected.' : 'Know when facilities near you are inspected.'"
+          >Know when facilities near you are inspected.</span
         >
       </span>
       <svg class="h-4 w-4 flex-shrink-0 fill-current" aria-hidden="true">
-        <use href="#chevron-right-svg" />
+        {{ partial "helper/svg.html" "chevron-right" }}
       </svg>
     </a>
     {{ partial "blocks/inspection-scroll.html" . }}
@@ -243,88 +243,23 @@
           class="flex min-w-0 flex-1 items-center justify-evenly gap-1.5 font-bold"
           aria-label="Priority level"
         >
-          <li class="flex items-center gap-1">
-            <svg
-              width="11"
-              height="11"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              class="flex-shrink-0"
-            >
-              <path
-                d="M12 2L22 12L12 22L2 12Z"
-                fill="#D70000"
-                stroke="#ffffff"
-                stroke-width="2"
-              />
-            </svg>
-            <span aria-hidden="true">High</span>
-            <span class="sr-only">High priority</span>
-          </li>
-          <li class="flex items-center gap-1">
-            <svg
-              width="11"
-              height="11"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              class="flex-shrink-0"
-            >
-              <path
-                d="M12 2L22 12L12 22L2 12Z"
-                fill="#FFCB03"
-                stroke="#ffffff"
-                stroke-width="2"
-              />
-            </svg>
-            <span aria-hidden="true">Mod</span>
-            <span class="sr-only">Moderate priority</span>
-          </li>
-          <li class="flex items-center gap-1">
-            <svg
-              width="11"
-              height="11"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              class="flex-shrink-0"
-            >
-              <path
-                d="M12 2L22 12L12 22L2 12Z"
-                fill="#009EDB"
-                stroke="#ffffff"
-                stroke-width="2"
-              />
-            </svg>
-            <span aria-hidden="true">Low</span>
-            <span class="sr-only">Low priority</span>
-          </li>
-          <li class="flex items-center gap-1">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              class="flex-shrink-0"
-            >
-              <circle
-                cx="12"
-                cy="12"
-                r="10"
-                fill="#1b998b"
-                stroke="#ffffff"
-                stroke-width="2"
-              />
-              <path
-                d="M9 12l2 2 4-4"
-                stroke="#ffffff"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                fill="none"
-              />
-            </svg>
-            <span aria-hidden="true">None</span>
-            <span class="sr-only">No violations</span>
-          </li>
+          {{ range slice
+            (dict "icon" "diamond" "color" "text-red-7" "short" "High" "label" "High priority")
+            (dict "icon" "diamond" "color" "text-yellow" "short" "Mod" "label" "Moderate priority")
+            (dict "icon" "diamond" "color" "text-blue" "short" "Low" "label" "Low priority")
+            (dict "icon" "circle-check" "color" "text-election-green" "short" "None" "label" "No violations")
+          }}
+            <li class="flex items-center gap-1">
+              <svg
+                class="{{ .color }} h-3 w-3 flex-shrink-0 fill-current"
+                aria-hidden="true"
+              >
+                {{ partial "helper/svg.html" .icon }}
+              </svg>
+              <span aria-hidden="true">{{ .short }}</span>
+              <span class="sr-only">{{ .label }}</span>
+            </li>
+          {{ end }}
         </ul>
       </div>
     </div>
@@ -372,7 +307,7 @@
                     :class="{ 'text-red-7': line.level === 'high', 'text-yellow': line.level === 'moderate', 'text-blue': line.level === 'low', 'text-g-7': line.level === 'other' }"
                     aria-hidden="true"
                   >
-                    <use href="#diamond-svg" />
+                    {{ partial "helper/svg.html" "diamond" }}
                   </svg>
                   <span
                     class="[@media(max-height:500px)]:hidden"
@@ -389,7 +324,7 @@
                   class="h-[18px] w-[18px] flex-shrink-0 fill-current text-election-green"
                   aria-hidden="true"
                 >
-                  <use href="#circle-check-svg" />
+                  {{ partial "helper/svg.html" "circle-check" }}
                 </svg>
                 0 violations
               </li>
@@ -405,7 +340,7 @@
               >
                 Read more
                 <svg class="h-3 w-3 fill-current" aria-hidden="true">
-                  <use href="#chevron-right-svg" />
+                  {{ partial "helper/svg.html" "chevron-right" }}
                 </svg>
               </button>
               <button
@@ -415,7 +350,7 @@
                 class="flex h-10 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-blue-2/80 text-blue-9 hover:bg-blue-2 [@media(max-height:500px)]:h-9"
               >
                 <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
-                  <use href="#bell-svg" />
+                  {{ partial "helper/svg.html" "bell" }}
                 </svg>
               </button>
             </div>
@@ -439,10 +374,7 @@
   </div>
   <div x-ref="end" aria-hidden="true"></div>
 
-  {{ partial "blocks/search-sheet.html" (dict
-    "placeholder" $placeholder
-    )
-  }}
+  {{ partial "blocks/search-sheet.html" (dict "placeholder" $placeholder) }}
 
 
   <div
@@ -511,18 +443,10 @@
             <span x-text="o.label"></span>
             <svg
               x-show="$store.inspections.currentSort === o.value"
-              class="h-5 w-5 flex-shrink-0 text-yellow"
-              viewBox="0 0 24 24"
+              class="h-5 w-5 flex-shrink-0 fill-current text-yellow"
               aria-hidden="true"
             >
-              <path
-                d="M5 12.5l4.5 4.5L19 7.5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
+              {{ partial "helper/svg.html" "check" }}
             </svg>
           </button>
         </template>
