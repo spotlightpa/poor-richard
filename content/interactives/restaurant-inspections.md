@@ -31,7 +31,6 @@ twitter-title = "Pennsylvania Restaurant Safety Tracker"
 [data]
 skeleton = true
 source = "https://interactives.data.spotlightpa.org/2025/restaurant-inspections/inspections.csv.gz"
-popup = false
 cacheVersion = 1
 maxCacheAge = 24
 delimiter = ","
