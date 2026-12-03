@@ -30,11 +30,8 @@
           : "top-left",
       attributionCompact: opts?.attributionCompact ?? true,
       markers: Array.isArray(opts?.markers) ? opts.markers : [],
-      hoverPopups: opts?.hoverPopups ?? true,
       cooperativeGestures: opts?.cooperativeGestures ?? true,
-      selectOnClick: opts?.selectOnClick ?? false,
       externalMarkers: opts?.externalMarkers ?? false,
-      _selectedEl: null,
 
       map: null,
       _io: null,
@@ -89,7 +86,7 @@
         window.addEventListener("inspections:flyTo", this._flyToHandler);
 
         this._zoomToMarkerHandler = (e) => {
-          if (this.selectOnClick) return;
+          if (this.externalMarkers) return;
           const { lat, lon } = e.detail || {};
           if (typeof lat !== "number" || typeof lon !== "number" || !this.map)
             return;
@@ -172,7 +169,7 @@
         window.addEventListener("map:zoomToMarker", this._zoomToMarkerHandler);
 
         this._restoreMapHandler = () => {
-          if (this.selectOnClick) return;
+          if (this.externalMarkers) return;
           if (!this.map || !this._savedMapState) return;
 
           try {
@@ -212,7 +209,7 @@
         };
         window.addEventListener("map:restoreView", this._restoreMapHandler);
 
-        window.addEventListener("map:refit", () => {
+        this._refitHandler = () => {
           if (!this.map || this._savedMapState || !this.hasSize()) return;
           if (!this._markerInstances.length) return;
           const bounds = new maplibregl.LngLatBounds();
@@ -223,7 +220,8 @@
             maxZoom: 12,
             duration: 300,
           });
-        });
+        };
+        window.addEventListener("map:refit", this._refitHandler);
 
         window.addEventListener("update-map-markers", (e) => {
           const markers = e.detail?.markers;
@@ -438,19 +436,6 @@
             }
           });
 
-          if (this.selectOnClick) {
-            this.map.on("click", (e) => {
-              if (e.originalEvent?.target?.closest?.(".maplibregl-marker"))
-                return;
-              this.clearSelection();
-              window.dispatchEvent(
-                new CustomEvent("map:background-click", {
-                  detail: { mapId: this.id },
-                }),
-              );
-            });
-          }
-
           this.map.on("error", () => {});
 
           const ro = new ResizeObserver(() => {
@@ -485,7 +470,7 @@
       },
 
       _bindMarker(markerEl, m) {
-        if (m.popupHTML && this.hoverPopups) {
+        if (m.popupHTML) {
           const popup = new maplibregl.Popup({
             closeButton: false,
             closeOnClick: false,
@@ -504,40 +489,12 @@
 
         if (!m.inspectionId) return;
         markerEl.addEventListener("click", () => {
-          if (!this.selectOnClick) {
-            window.dispatchEvent(
-              new CustomEvent("marker-click", {
-                detail: { id: m.inspectionId },
-              }),
-            );
-            return;
-          }
-          this.select(markerEl);
           window.dispatchEvent(
-            new CustomEvent("map:marker-select", {
-              detail: { id: m.inspectionId, mapId: this.id },
+            new CustomEvent("marker-click", {
+              detail: { id: m.inspectionId },
             }),
           );
         });
-      },
-
-      select(markerEl) {
-        this.clearSelection();
-        this._selectedEl = markerEl;
-        markerEl.style.zIndex = "5";
-        const icon = markerEl.firstElementChild;
-        if (icon) {
-          icon.style.transformOrigin = "50% 100%";
-          icon.style.transform = "scale(1.35)";
-        }
-      },
-
-      clearSelection() {
-        const el = this._selectedEl;
-        if (!el) return;
-        el.style.zIndex = "";
-        if (el.firstElementChild) el.firstElementChild.style.transform = "";
-        this._selectedEl = null;
       },
 
       updateMarkers(newMarkers) {
@@ -556,7 +513,6 @@
           this._markerInstances.forEach((m) => m.remove());
         }
         this._markerInstances = [];
-        this._selectedEl = null;
 
         newMarkers.forEach((m) => {
           if (typeof m?.lon !== "number" || typeof m?.lat !== "number") return;
@@ -650,6 +606,9 @@
             "map:zoomToMarker",
             this._zoomToMarkerHandler,
           );
+        }
+        if (this._refitHandler) {
+          window.removeEventListener("map:refit", this._refitHandler);
         }
         if (this._restoreMapHandler) {
           window.removeEventListener(
