@@ -26,6 +26,7 @@ blurb = "A free, searchable database and alert system that makes Pennsylvania's 
 description = "A free, searchable database and alert system that makes Pennsylvania's public inspection data for retail food facilities easy to understand and explore."
 image = "2026/11/01ng-bxtk-11jy-r19v.png"
 image-credit = "Spotlight PA"
+image-description = "PA Restaurant Safety Tracker: search favorite places, understand violations and get real-time alerts"
 og-title = "Pennsylvania Restaurant Safety Tracker"
 title-tag = "Pennsylvania Restaurant Safety Tracker"
 twitter-title = "Pennsylvania Restaurant Safety Tracker"

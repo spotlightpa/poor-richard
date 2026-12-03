@@ -15,6 +15,7 @@ blurb = "Sign up for free alerts from Spotlight PA's Pennsylvania Restaurant Saf
 description = "Sign up for free alerts from Spotlight PA's Pennsylvania Restaurant Safety Tracker."
 image = "2026/11/01ng-bxtm-37pc-ykg4.png"
 image-credit = "Spotlight PA"
+image-description = "PA Restaurant Safety Alerts: search favorite places, sign up for alerts and get notified in real time"
 og-title = "Restaurant Inspection Alerts"
 title-tag = "Restaurant Inspection Alerts"
 twitter-title = "Restaurant Inspection Alerts"
