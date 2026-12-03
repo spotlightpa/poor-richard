@@ -1,6 +1,6 @@
 export const AREA_LIMIT = 1500;
 
-export const LEVEL_COLORS = {
+const LEVEL_COLORS = {
   high: "#D70000",
   moderate: "#FFCB03",
   low: "#009EDB",
@@ -8,6 +8,16 @@ export const LEVEL_COLORS = {
 };
 
 const LEVELS = ["high", "moderate", "low", "none"];
+
+const emptyLevels = () => ({ high: 0, moderate: 0, low: 0, none: 0 });
+
+function toCluster(item) {
+  if (item.count !== 1) return;
+  item.levels = emptyLevels();
+  item.levels[item.point.w] = 1;
+  item.west = item.east = item.point.lon;
+  item.south = item.north = item.point.lat;
+}
 
 function pinSVG(level, selected) {
   const color = LEVEL_COLORS[level] || LEVEL_COLORS.none;
@@ -144,6 +154,7 @@ export function createAreaMap(map, { onPick }) {
     if (!width || !height) return null;
     const { zoom, world, ox, oy } = project();
     const merge = zoom < MERGE_BELOW_ZOOM;
+    const clusterKey = (key) => `c${zoom.toFixed(3)}:${key}`;
     const cells = new Map();
     const items = [];
     for (const p of points) {
@@ -165,7 +176,7 @@ export function createAreaMap(map, { onPick }) {
           count: 0,
           sx: 0,
           sy: 0,
-          levels: { high: 0, moderate: 0, low: 0, none: 0 },
+          levels: emptyLevels(),
           west: p.lon,
           east: p.lon,
           south: p.lat,
@@ -187,7 +198,7 @@ export function createAreaMap(map, { onPick }) {
       c.x = c.sx / c.count;
       c.y = c.sy / c.count;
       c.r = c.count === 1 ? 13 : clusterSize(c.count) / 2;
-      c.key = c.count === 1 ? `p${c.point.id}` : `c${zoom.toFixed(3)}:${c.key}`;
+      c.key = c.count === 1 ? `p${c.point.id}` : clusterKey(c.key);
       items.push(c);
     }
     if (!merge) return items;
@@ -215,18 +226,8 @@ export function createAreaMap(map, { onPick }) {
           continue;
         }
         changed = true;
-        if (hit.count === 1) {
-          hit.levels = { high: 0, moderate: 0, low: 0, none: 0 };
-          hit.levels[hit.point.w] = 1;
-          hit.west = hit.east = hit.point.lon;
-          hit.south = hit.north = hit.point.lat;
-        }
-        if (item.count === 1) {
-          item.levels = { high: 0, moderate: 0, low: 0, none: 0 };
-          item.levels[item.point.w] = 1;
-          item.west = item.east = item.point.lon;
-          item.south = item.north = item.point.lat;
-        }
+        toCluster(hit);
+        toCluster(item);
         hit.count += item.count;
         LEVELS.forEach((k) => (hit.levels[k] += item.levels[k]));
         hit.west = Math.min(hit.west, item.west);
@@ -234,7 +235,7 @@ export function createAreaMap(map, { onPick }) {
         hit.south = Math.min(hit.south, item.south);
         hit.north = Math.max(hit.north, item.north);
         hit.r = clusterSize(hit.count) / 2;
-        hit.key = `${hit.key.startsWith("c") ? hit.key : `c${zoom.toFixed(3)}:${hit.key}`}+${item.key}`;
+        hit.key = `${hit.key.startsWith("c") ? hit.key : clusterKey(hit.key)}+${item.key}`;
       }
       placed = next;
       if (!changed) break;
