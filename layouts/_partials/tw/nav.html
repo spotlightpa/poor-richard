@@ -2,19 +2,14 @@
   <span class="m-4 font-sans font-bold underline"> Skip to main content </span>
 </a>
 
-{{ $collapsed := .Param "suppress-expanded-header" }}
+{{ $collapsed := .Param "suppress-expanded-header" | default false }}
 <div
-  class="{{ if $collapsed }}
-    shadow-lg sm:h-16 md:h-[73px]
-  {{ else }}
-    sm:h-[145px] md:h-[165px]
-  {{ end }} top-0 border-b border-black bg-beige font-sans transition-all print:hidden"
-  x-data="{ isOpen: false, forceCollapsed: {{ if $collapsed }}
-    true
-  {{ else }}
-    false
-  {{ end }} }"
-  :class="{ 'shadow-lg sm:h-16 md:h-[73px]': forceCollapsed || !atTop, 'sm:mb-[81px] md:mb-[93px]': !forceCollapsed && !atTop, 'sm:h-[145px] md:h-[165px] transition-all': !forceCollapsed && atTop }"
+  class="{{ cond $collapsed "shadow-lg sm:h-16 md:h-[73px]" "sm:h-[145px] md:h-[165px]" }} top-0 border-b border-black bg-beige font-sans transition-all print:hidden"
+  x-data="{ isOpen: false }"
+  {{ if not $collapsed }}
+    :class="{ 'shadow-lg sm:h-16 md:h-[73px] sm:mb-[81px] md:mb-[93px]': !atTop,
+    'sm:h-[145px] md:h-[165px] transition-all': atTop }"
+  {{ end }}
   data-ga-category="top-banner"
   data-fru-campaign="navbar"
   aria-labelledby="top"
@@ -30,7 +25,7 @@
         {{ if not $collapsed }}
           <svg
             class="-sm:mr-1 h-8 w-32 pb-[2px] sm:h-12 sm:w-52 md:mr-0 md:h-12 md:w-48 lg:h-14 lg:w-60"
-            x-show="!forceCollapsed && atTop"
+            x-show="atTop"
             x-transition:enter="transition ease-out duration-150"
             x-transition:enter-start="opacity-0 scale-10"
             x-transition:enter-end="opacity-100 scale-100"
@@ -247,7 +242,7 @@
     {{ if not $collapsed }}
       <p
         class="order-1 -mx-3 mt-2 -mb-3 w-screen border-t border-b border-black bg-white py-3 text-center text-xs font-extrabold tracking-wide sm:m-0 sm:flex sm:justify-center sm:border-0 sm:bg-transparent md:text-base xl:text-base print:hidden"
-        x-show="!forceCollapsed && atTop"
+        x-show="atTop"
         x-transition:enter="transition ease-out duration-150"
         x-transition:enter-start="opacity-0 scale-10"
         x-transition:enter-end="opacity-100 scale-100"
@@ -263,7 +258,7 @@
   {{ if not $collapsed }}
     <nav
       class="hidden h-11 border-t bg-white font-sans sm:block print:hidden"
-      x-show="!forceCollapsed && atTop"
+      x-show="atTop"
       x-transition:enter="transition ease-out duration-150"
       x-transition:enter-start="opacity-0 scale-10"
       x-transition:enter-end="opacity-100 scale-100"
