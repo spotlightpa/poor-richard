@@ -9,6 +9,7 @@ import {
   simplifyAddress,
   DESKTOP_QUERY,
   isDesktop,
+  reverseGeocode,
 } from "../utils/inspections.js";
 import { clearAllFilters } from "./inspections-mobile.js";
 import { scrollToStickyTop, stickyOffset } from "../utils/sticky-scroll.js";
@@ -292,35 +293,10 @@ export function searchUI() {
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           try {
-            const { latitude: lat, longitude: lon } = pos.coords;
-            const res = await fetch(
-              `https://viz-sample-ballot-2024.data.spotlightpa.org/api/geolocate?latlng=${encodeURIComponent(lat)},${encodeURIComponent(lon)}`,
+            const { city, zip, state } = await reverseGeocode(
+              pos.coords.latitude,
+              pos.coords.longitude,
             );
-            if (!res.ok) throw new Error("Reverse geocode failed");
-            const data = await res.json();
-            if (data.status !== "OK" || !data.results?.length)
-              throw new Error("No results");
-            const components = data.results[0].address_components || [];
-            let city = "",
-              zip = "",
-              state = "";
-            for (const c of components) {
-              if (!city && c.types.includes("locality")) city = c.long_name;
-              if (!zip && c.types.includes("postal_code")) zip = c.short_name;
-              if (!state && c.types.includes("administrative_area_level_1"))
-                state = c.short_name;
-            }
-            if (!city) {
-              for (const c of components) {
-                if (
-                  c.types.includes("sublocality") ||
-                  c.types.includes("administrative_area_level_3")
-                ) {
-                  city = c.long_name;
-                  break;
-                }
-              }
-            }
             if (state !== "PA") {
               alert(
                 "This tool covers Pennsylvania only. Your location appears to be outside PA.",
@@ -395,10 +371,6 @@ export default function inspectionsUI() {
     },
     set searchQuery(val) {
       this.store.searchQuery = val;
-    },
-
-    get totalResults() {
-      return this.store.filteredData.length;
     },
 
     get hasResults() {
@@ -623,10 +595,6 @@ export default function inspectionsUI() {
     async requestAlerts(detail) {
       if (await quickToggleAlert(detail)) return;
       window.dispatchEvent(new CustomEvent("open-alerts-modal", { detail }));
-    },
-
-    jsStringAttr(s) {
-      return JSON.stringify(String(s ?? "")).replace(/"/g, "&quot;");
     },
 
     openDetails(card) {

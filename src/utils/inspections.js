@@ -10,6 +10,26 @@ export function hasActiveFilters(store) {
   );
 }
 
+export async function reverseGeocode(lat, lon) {
+  const res = await fetch(
+    `https://viz-sample-ballot-2024.data.spotlightpa.org/api/geolocate?latlng=${encodeURIComponent(lat)},${encodeURIComponent(lon)}`,
+  );
+  if (!res.ok) throw new Error("Reverse geocode failed");
+  const data = await res.json();
+  if (data.status !== "OK" || !data.results?.length)
+    throw new Error("No results");
+  const components = data.results[0].address_components || [];
+  const find = (...types) =>
+    components.find((c) => types.some((t) => c.types.includes(t)));
+  return {
+    city:
+      (find("locality") || find("sublocality", "administrative_area_level_3"))
+        ?.long_name || "",
+    zip: find("postal_code")?.short_name || "",
+    state: find("administrative_area_level_1")?.short_name || "",
+  };
+}
+
 export function isDesktop() {
   return window.matchMedia(DESKTOP_QUERY).matches;
 }

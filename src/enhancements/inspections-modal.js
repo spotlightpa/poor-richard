@@ -3,6 +3,7 @@ import {
   generateFacilitySlug,
   generateInspectionCardId,
   simplifyAddress,
+  reverseGeocode,
 } from "../utils/inspections.js";
 import { buildCityList } from "./inspections-data.js";
 import { markAdded, rememberedContact } from "../utils/quick-alerts.js";
@@ -533,34 +534,11 @@ export default function inspectionsModal({ page = false } = {}) {
             timeout: 8000,
           }),
         );
-        const { latitude, longitude } = pos.coords;
-        const res = await fetch(
-          `https://viz-sample-ballot-2024.data.spotlightpa.org/api/geolocate?latlng=${encodeURIComponent(latitude)},${encodeURIComponent(longitude)}`,
+        const { city } = await reverseGeocode(
+          pos.coords.latitude,
+          pos.coords.longitude,
         );
-        const data = await res.json();
-        const results =
-          data.status === "OK" && data.results ? data.results : [];
-        const components = results[0]?.address_components || [];
-
-        let detected = "";
-        for (const c of components) {
-          if (c.types.includes("locality")) {
-            detected = c.long_name;
-            break;
-          }
-        }
-        if (!detected) {
-          for (const c of components) {
-            if (
-              c.types.includes("sublocality") ||
-              c.types.includes("administrative_area_level_3")
-            ) {
-              detected = c.long_name;
-              break;
-            }
-          }
-        }
-        return detected ? this.matchCity(detected) : null;
+        return city ? this.matchCity(city) : null;
       } catch {
         return null;
       }
