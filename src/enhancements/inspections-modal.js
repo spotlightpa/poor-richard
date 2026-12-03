@@ -89,17 +89,8 @@ export default function inspectionsModal({ page = false } = {}) {
     locatingCity: false,
     locateError: "",
     userCity: "",
-    cityFacilities: [],
-    selectedFacilities: {},
-    facilitiesOpen: false,
-    detectingCity: false,
-    cityNotFound: false,
     citySearchQuery: "",
     cityDropdownOpen: false,
-
-    get selectedCount() {
-      return Object.values(this.selectedFacilities).filter(Boolean).length;
-    },
 
     get facilityResults() {
       const q = normalizeString(this.facilitySearchQuery);
@@ -139,26 +130,6 @@ export default function inspectionsModal({ page = false } = {}) {
         this.errorMessage = "";
         this.citySubscribeSummary = null;
         document.body.style.overflow = "hidden";
-      });
-
-      window.addEventListener("open-city-alerts-modal", (e) => {
-        const city = e.detail?.city || "";
-        this.open = true;
-        this.mode = "city";
-        this.step = "form";
-        this.email = localStorage.getItem("alerts-remembered-email") || "";
-        this.phone = localStorage.getItem("alerts-remembered-phone") || "";
-        this.rememberMe = !!(this.email || this.phone);
-        this.submitting = false;
-        this.errorMessage = "";
-        this.citySubscribeSummary = null;
-        this.resetCity();
-        document.body.style.overflow = "hidden";
-        this.$nextTick(() => {
-          if (!city) return this.detectCity();
-          this.detectingCity = false;
-          this.selectCity(city);
-        });
       });
 
       if (this.page) this.initPage();
@@ -212,29 +183,10 @@ export default function inspectionsModal({ page = false } = {}) {
       }
     },
 
-    resetCity() {
-      this.userCity = "";
-      this.cityFacilities = [];
-      this.selectedFacilities = {};
-      this.facilitiesOpen = false;
-      this.detectingCity = true;
-      this.cityNotFound = false;
-      this.citySearchQuery = "";
-      this.cityDropdownOpen = false;
-    },
-
-    startCityDetection() {
-      this.resetCity();
-      this.$nextTick(() => this.detectCity());
-    },
-
     switchMode(mode) {
       if (this.mode === mode) return;
       this.mode = mode;
       this.errorMessage = "";
-      if (mode === "city" && this.dataReady && !this.userCity && !this.page) {
-        this.startCityDetection();
-      }
     },
 
     addRestaurant(f) {
@@ -614,18 +566,6 @@ export default function inspectionsModal({ page = false } = {}) {
       }
     },
 
-    async detectCity() {
-      const match = await this.geolocateCity();
-      if (match) {
-        this.userCity = match;
-        this.cityNotFound = false;
-        this.loadCityFacilities(match);
-      } else {
-        this.cityNotFound = true;
-      }
-      this.detectingCity = false;
-    },
-
     matchCity(detected) {
       const nd = normalizeString(detected);
       const cities = window.__inspectionsCities || [];
@@ -640,14 +580,6 @@ export default function inspectionsModal({ page = false } = {}) {
           nd.includes(normalizeString(c.text)),
       );
       return partial ? partial.text : null;
-    },
-
-    selectCity(cityText) {
-      this.userCity = cityText;
-      this.cityNotFound = false;
-      this.cityDropdownOpen = false;
-      this.citySearchQuery = "";
-      this.loadCityFacilities(cityText);
     },
 
     facilitiesForCity(city) {
@@ -673,30 +605,9 @@ export default function inspectionsModal({ page = false } = {}) {
       );
     },
 
-    loadCityFacilities(city) {
-      this.cityFacilities = this.facilitiesForCity(city);
-      const sel = {};
-      this.cityFacilities.forEach((f) => {
-        sel[f.id] = true;
-      });
-      this.selectedFacilities = sel;
-    },
-
-    toggleFacility(id) {
-      this.selectedFacilities[id] = !this.selectedFacilities[id];
-    },
-
-    toggleAllFacilities(checked) {
-      const updated = {};
-      this.cityFacilities.forEach((f) => {
-        updated[f.id] = checked;
-      });
-      this.selectedFacilities = updated;
-    },
-
     async submitSignup() {
       if (!this.email && !this.phone) {
-        alert("Please provide an email address or phone number.");
+        this.errorMessage = "Please provide an email address or phone number.";
         return;
       }
       this.submitting = true;
@@ -724,24 +635,16 @@ export default function inspectionsModal({ page = false } = {}) {
       }
 
       try {
-        const payload =
-          this.mode === "city"
-            ? {
-                email: this.email,
-                phone: this.phone,
-                method: this.method,
-                city: this.userCity,
-              }
-            : {
-                email: this.email,
-                phone: this.phone,
-                method: this.method,
-                facilityId: this.facilityId,
-                facilityName: this.facilityName,
-                facilityAddress: this.facilityAddress,
-              };
+        const payload = {
+          email: this.email,
+          phone: this.phone,
+          method: this.method,
+          facilityId: this.facilityId,
+          facilityName: this.facilityName,
+          facilityAddress: this.facilityAddress,
+        };
 
-        if (this.mode === "city" && this.page) {
+        if (this.mode === "city") {
           this.userCity = this.citiesLabel;
           const seen = new Set();
           const items = [];
@@ -758,20 +661,6 @@ export default function inspectionsModal({ page = false } = {}) {
             });
           });
           await this.subscribeMany(items, { ...payload, city: this.userCity });
-          this.finishSignup();
-        } else if (this.mode === "city") {
-          const items = Object.entries(this.selectedFacilities)
-            .filter(([, v]) => v)
-            .map(([id]) => {
-              const m = this.cityFacilities.find((f) => f.id === id);
-              return {
-                id,
-                facilityName: m ? m.facilityName : id,
-                facilityAddress: m?.facilityAddress || "",
-                displayName: m ? m.name : "",
-              };
-            });
-          await this.subscribeMany(items, payload);
           this.finishSignup();
         } else if (this.page && this.restaurants.length > 1) {
           const items = this.restaurants.map((r) => ({
