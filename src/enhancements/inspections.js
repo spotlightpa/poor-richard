@@ -707,7 +707,7 @@ export default function inspectionsUI() {
       detail.classList.add("flex", "flex-col", "flex-1");
 
       detail
-        .querySelector('[data-action="back-to-results"]')
+        .querySelector("[data-detail-heading]")
         ?.focus({ preventScroll: true });
 
       const container = mount
@@ -927,7 +927,7 @@ export default function inspectionsUI() {
         </button>
         <div class="flex items-start justify-between gap-6 py-4 pr-4 sm:pr-6">
           <div class="min-w-0 flex-1">
-            <h2 class="text-3xl font-bold text-black break-words">${escapeHTML(title)}</h2>
+            <h2 tabindex="-1" data-detail-heading class="text-3xl font-bold text-black break-words focus:outline-none">${escapeHTML(title)}</h2>
             ${location ? `<div class="mt-2 space-y-1 text-g-6"><div class="flex items-center gap-1"><svg class="h-4 w-4 flex-shrink-0 fill-g-7" aria-hidden="true"><use href="#map-pin-svg" /></svg><span>${escapeHTML(location)}</span></div></div>` : ""}
             <div class="mt-4 @container">
               <div class="flex items-center gap-2">
