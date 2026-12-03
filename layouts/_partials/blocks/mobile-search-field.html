@@ -14,7 +14,7 @@
       class="h-[18px] w-[18px] flex-shrink-0 fill-current"
       aria-hidden="true"
     >
-      <use href="#search-svg" />
+      {{ partial "helper/svg.html" "search" }}
     </svg>
     <span
       x-show="query || $store.inspections.currentCity"
@@ -41,7 +41,7 @@
       class="flex h-5 w-5 items-center justify-center rounded-full bg-[#636366] text-[#1c1c1e]"
     >
       <svg class="h-2.5 w-2.5 fill-current" aria-hidden="true">
-        <use href="#times-svg" />
+        {{ partial "helper/svg.html" "times" }}
       </svg>
     </span>
   </button>
@@ -60,7 +60,7 @@
     class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-[#d1d1d6] hover:text-white disabled:cursor-wait"
   >
     <svg x-show="!locating" class="h-4 w-4 fill-current" aria-hidden="true">
-      <use href="#crosshairs-svg" />
+      {{ partial "helper/svg.html" "crosshairs" }}
     </svg>
     <svg
       x-show="locating"
@@ -68,7 +68,7 @@
       class="h-4 w-4 animate-spin fill-current"
       aria-hidden="true"
     >
-      <use href="#circle-notch-svg" />
+      {{ partial "helper/svg.html" "circle-notch" }}
     </svg>
   </button>
 </div>
