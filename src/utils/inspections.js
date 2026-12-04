@@ -1,3 +1,39 @@
+export const ITEMS_PER_PAGE = 10;
+export const DESKTOP_QUERY = "(min-width: 850px)";
+
+export function hasActiveFilters(store) {
+  return !!(
+    (store.searchQuery || "").trim() ||
+    (store.currentCity || "").trim() ||
+    store.currentPriority ||
+    (store.currentSort && store.currentSort !== "date-desc")
+  );
+}
+
+export async function reverseGeocode(lat, lon) {
+  const res = await fetch(
+    `https://viz-sample-ballot-2024.data.spotlightpa.org/api/geolocate?latlng=${encodeURIComponent(lat)},${encodeURIComponent(lon)}`,
+  );
+  if (!res.ok) throw new Error("Reverse geocode failed");
+  const data = await res.json();
+  if (data.status !== "OK" || !data.results?.length)
+    throw new Error("No results");
+  const components = data.results[0].address_components || [];
+  const find = (...types) =>
+    components.find((c) => types.some((t) => c.types.includes(t)));
+  return {
+    city:
+      (find("locality") || find("sublocality", "administrative_area_level_3"))
+        ?.long_name || "",
+    zip: find("postal_code")?.short_name || "",
+    state: find("administrative_area_level_1")?.short_name || "",
+  };
+}
+
+export function isDesktop() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
+
 const HTML_ESCAPE_LOOKUP = {
   "&": "&amp;",
   "<": "&lt;",
@@ -13,10 +49,21 @@ export function escapeHTML(str) {
 
 export function normalizeString(str) {
   return (str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, "")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+const CITY_WORDS = { st: "saint", mt: "mount", ft: "fort", twp: "township" };
+
+export function cityKey(str) {
+  return normalizeString(str)
+    .split(" ")
+    .map((w) => CITY_WORDS[w] || w)
+    .join("");
 }
 
 export function levenshtein(a, b) {
@@ -62,20 +109,6 @@ export function parseInspectionDate(str) {
 
   const d = new Date(s);
   return isNaN(d.getTime()) ? new Date(0) : d;
-}
-
-export function getRiskScore(riskLevel) {
-  if (!riskLevel) return 0;
-
-  let score = 0;
-  riskLevel.split(/[|,]/).forEach((r) => {
-    r = r.trim().toLowerCase();
-    if (r === "high risk") score += 25;
-    else if (r === "moderate risk") score += 10;
-    else if (r === "low risk") score += 3;
-  });
-
-  return score;
 }
 
 export function simplifyAddress(fullAddress) {
