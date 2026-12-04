@@ -575,21 +575,35 @@ export default function inspectionsUI() {
     },
 
     async copyShareLink(btn) {
-      const original = btn.getAttribute("aria-label") || "Copy link";
-      let message = "Link copied!";
+      const label = btn.querySelector("[data-copy-label]");
+      const icon = btn.querySelector("use");
+      const original = {
+        aria: btn.getAttribute("aria-label"),
+        title: btn.getAttribute("title"),
+        text: label?.textContent,
+        icon: icon?.getAttribute("href"),
+      };
+      let copied = true;
       try {
         await navigator.clipboard.writeText(btn.dataset.shareUrl);
       } catch {
-        message = "Couldn't copy";
+        copied = false;
       }
-      btn.setAttribute("aria-label", message);
-      btn.setAttribute("title", message);
-      btn.dataset.copied = "true";
+      const message = copied ? "Link copied!" : "Couldn't copy";
+      if (original.aria) btn.setAttribute("aria-label", message);
+      if (original.title) btn.setAttribute("title", message);
+      if (label) label.textContent = message;
+      if (copied) {
+        icon?.setAttribute("href", "#check-svg");
+        btn.dataset.copied = "true";
+      }
       setTimeout(() => {
-        btn.setAttribute("aria-label", original);
-        btn.setAttribute("title", original);
+        if (original.aria) btn.setAttribute("aria-label", original.aria);
+        if (original.title) btn.setAttribute("title", original.title);
+        if (label) label.textContent = original.text;
+        if (original.icon) icon.setAttribute("href", original.icon);
         delete btn.dataset.copied;
-      }, 1500);
+      }, 2000);
     },
 
     async requestAlerts(detail) {
@@ -907,7 +921,7 @@ export default function inspectionsUI() {
                     <a role="menuitem" href="mailto:?subject=${encodeURIComponent("Inspection report: " + title)}&body=${encodeURIComponent(facilityUrl)}" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left font-sans text-sm font-semibold text-g-9 hover:bg-g-2 focus-visible:bg-g-2 focus-visible:outline-none"><svg class="h-4 w-4 fill-current" aria-hidden="true"><use href="#envelope-svg" /></svg>Email</a>
                     <a role="menuitem" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(facilityUrl)}" target="_blank" rel="noopener" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left font-sans text-sm font-semibold text-g-9 hover:bg-g-2 focus-visible:bg-g-2 focus-visible:outline-none"><svg class="h-4 w-4 fill-current" aria-hidden="true"><use href="#fb-svg" /></svg>Facebook</a>
                     <a role="menuitem" href="https://twitter.com/intent/tweet?url=${encodeURIComponent(facilityUrl)}&text=${encodeURIComponent("Inspection report: " + title)}" target="_blank" rel="noopener" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left font-sans text-sm font-semibold text-g-9 hover:bg-g-2 focus-visible:bg-g-2 focus-visible:outline-none"><svg class="h-4 w-4 fill-current" aria-hidden="true"><use href="#twitter-svg" /></svg>X</a>
-                    <button type="button" role="menuitem" data-action="copy-link" data-share-url="${escapeHTML(facilityUrl)}" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left font-sans text-sm font-semibold text-g-9 hover:bg-g-2 focus-visible:bg-g-2 focus-visible:outline-none data-[copied=true]:text-election-green-darkest"><svg class="h-4 w-4 fill-current" aria-hidden="true"><use href="#share-svg" /></svg>Copy link</button>
+                    <button type="button" role="menuitem" data-action="copy-link" data-share-url="${escapeHTML(facilityUrl)}" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left font-sans text-sm font-semibold text-g-9 hover:bg-g-2 focus-visible:bg-g-2 focus-visible:outline-none data-[copied=true]:bg-election-green-lightest data-[copied=true]:text-election-green-darkest"><svg class="h-4 w-4 fill-current" aria-hidden="true"><use href="#share-svg" /></svg><span data-copy-label>Copy link</span></button>
                   </div>
                 </div>
               </div>
