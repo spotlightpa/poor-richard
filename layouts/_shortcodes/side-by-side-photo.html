@@ -1,0 +1,16 @@
+{{ partial "tw/image-block.html" (dict
+  "filename" (.Get "src" | htmlUnescape)
+  "credit" (.Get "credit" | htmlUnescape)
+  "description" (.Get "description" | htmlUnescape)
+  "caption" (.Get "caption" | htmlUnescape)
+  "widthRatio" (.Get "width-ratio" | default 3 | int)
+  "heightRatio" (.Get "height-ratio" | default 2 | int)
+  "widths" (slice 669 1338)
+  "sizeHint" "669px"
+  "rounded-sm" true
+  "gravity" (.Get "focus")
+  "absURL" true
+  "creditClass" "mt-2 text-g-8 text-sm"
+  "inlineCredit" true
+  )
+}}
