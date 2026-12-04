@@ -74,25 +74,12 @@
         </p>
         <button
           type="button"
-          disabled
-          :disabled="!sortChanged"
-          @click="resetSort()"
-          class="flex items-center gap-1.5 font-semibold text-blue-9 hover:underline focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none disabled:cursor-default disabled:text-g-4 disabled:no-underline"
-          aria-label="Reset sort to newest first"
-        >
-          <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
-            {{ partial "helper/svg.html" "rotate-left" }}
-          </svg>
-          Reset
-        </button>
-        <button
-          type="button"
           x-ref="sortTrigger"
           @click="openSort()"
           aria-haspopup="dialog"
           :aria-expanded="sortOpen"
           :aria-label="'Sort by: ' + sortLabel"
-          class="ml-auto flex min-h-5 flex-shrink-0 items-center gap-1.5 font-semibold text-g-9 focus-visible:ring-2 focus-visible:ring-g-5 focus-visible:outline-none"
+          class="flex min-h-5 flex-shrink-0 items-center gap-1.5 font-semibold text-g-9 focus-visible:ring-2 focus-visible:ring-g-5 focus-visible:outline-none"
         >
           <svg class="h-3 w-3 fill-current" aria-hidden="true">
             {{ partial "helper/svg.html" "sort" }}
@@ -101,6 +88,17 @@
           <svg class="h-2.5 w-2.5 fill-g-6" aria-hidden="true">
             {{ partial "helper/svg.html" "chevron" }}
           </svg>
+        </button>
+        <button
+          type="button"
+          @click="clearAll()"
+          :disabled="!hasActive"
+          class="flex items-center gap-1.5 rounded text-sm font-semibold text-blue-9 transition-colors hover:underline disabled:cursor-default disabled:text-g-4 disabled:no-underline"
+        >
+          <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
+            {{ partial "helper/svg.html" "rotate-left" }}
+          </svg>
+          Reset
         </button>
       </div>
       <div
@@ -155,14 +153,6 @@
           >
             {{ partial "helper/svg.html" "times" }}
           </svg>
-        </button>
-        <button
-          type="button"
-          x-show="hasActive"
-          @click="clearAll()"
-          class="ml-auto min-h-8 px-1 text-[13px] font-semibold text-g-7 hover:text-g-9"
-        >
-          Clear all
         </button>
       </div>
     </div>
