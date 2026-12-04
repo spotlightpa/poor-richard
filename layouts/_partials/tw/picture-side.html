@@ -1,0 +1,46 @@
+{{ $imgOpts := dict
+  "filename" (.ctx.Get "src" | htmlUnescape)
+  "credit" (.ctx.Get "credit" | htmlUnescape)
+  "description" (.ctx.Get "description" | htmlUnescape)
+  "caption" (.ctx.Get "caption" | htmlUnescape)
+  "widthRatio" (.ctx.Get "width-ratio" | default 3 | int)
+  "heightRatio" (.ctx.Get "height-ratio" | default 2 | int)
+  "widths" (slice 669 1338)
+  "sizeHint" "669px"
+  "rounded-sm" true
+  "gravity" (.ctx.Get "focus")
+  "absURL" true
+}}
+{{ $isRight := eq .side "right" }}
+
+{{ if eq .ctx.Page.Layout "featured" }}
+  <aside
+    class="{{ cond $isRight "float-right sm:pl-10 lg:-mr-40" "float-left sm:pr-8 lg:-ml-32" }} relative mb-4 w-full py-4 font-sans text-sm sm:mb-0 sm:max-w-xs lg:float-offset"
+    data-ga-category="inline:sidebar"
+  >
+    <div class="content-aside relative">
+      <div class="my-12" data-ga-category="picture">
+        {{ partial "tw/image-block.html" (merge $imgOpts (dict
+          "captionClass" "mt-4 max-w-content mx-auto text-g-8 text-sm"
+          ))
+        }}
+      </div>
+    </div>
+  </aside>
+{{ else }}
+  {{ $sizeClasses := dict
+    "small" "sm:w-1/3"
+    "medium" "sm:w-1/2"
+    "large" "sm:w-2/3"
+  }}
+  <div
+    class="{{ cond $isRight "sm:float-right sm:pl-8" "sm:float-left sm:pr-8" }} {{ index $sizeClasses (.ctx.Get "size" | lower) | default "sm:w-1/2" }} clear-both my-8 w-full sm:mt-0 sm:mb-3"
+    data-ga-category="inline:picture-{{ .side }}"
+  >
+    {{ partial "tw/image-block.html" (merge $imgOpts (dict
+      "creditClass" "mt-2 text-g-8 text-sm"
+      "inlineCredit" true
+      ))
+    }}
+  </div>
+{{ end }}
