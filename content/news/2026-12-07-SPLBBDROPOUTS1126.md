@@ -46,7 +46,7 @@ The withdrawals affect only about 5% of the more than 130,000 locations across P
 
 “This program and law was enacted with such fanfare and it’s a shame — but not necessarily surprising — here we are today just getting started,” said Carol Mattey, a broadband consultant who previously worked at the Federal Communications Commission.
 
-{{<picture caption="A Pennsylvania Broadband Development Authority map shows locations across the state that are affected by companies withdrawing from the federal broadband grant program." credit="Screenshot" description="A map of Pennsylvania shows blue dots and clusters in certain counties." height-ratio="791" src="2026/12/01nh-3trb-3xev-ddst.png" width-ratio="750">}}
+{{<picture caption="A Pennsylvania Broadband Development Authority map shows locations across the state that are affected by companies withdrawing from the federal broadband grant program." credit="Screenshot" description="A map of Pennsylvania shows blue dots and clusters in certain counties." height-ratio="337" src="2026/12/01nh-3trb-3xev-ddst.png" width-ratio="600">}}
 
 In a statement, a spokesperson for the state Broadband Development Authority told Spotlight PA the agency “remains committed to ensuring that locations affected by project withdrawals are not left behind.” State officials do not anticipate “significant additional delays” in reassigning those locations, so long as the federal government approves the proposed changes “in a timely manner,” the spokesperson said.
 
