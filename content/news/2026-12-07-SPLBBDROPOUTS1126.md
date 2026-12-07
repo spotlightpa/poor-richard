@@ -33,9 +33,7 @@ For internet service providers, giving up grant awards means walking away from y
 
 The funding comes from a <a href="https://www.ntia.gov/funding-programs/high-speed-internet-programs/broadband-equity-access-and-deployment-bead-program">$42.45 billion program</a> — the largest-ever federal investment in broadband —&nbsp;created in 2021 with bipartisan support and an ambitious goal to bring high-speed internet to every home and business in the U.S.
 
-After a new presidential administration, <a href="https://www.spotlightpa.org/news/2026/03/pennsylvania-federal-broadband-cost-cutting-satellite-rural-affairs/">major policy changes</a>, and a<a href="https://www.spotlightpa.org/news/2026/03/pennsylvania-federal-broadband-prevailing-wage-rural-issues/"> clash over state labor law</a>,
-
-the federal government <a href="https://broadband.pa.gov/shapiro-administration-plan-to-drive-out-more-than-711-million-to-connect-every-pennsylvanian-to-high-speed-internet-approved-by-ntia/">approved</a> Pennsylvania’s $711 million spending plan in April. That <a href="https://www.spotlightpa.org/news/2026/05/pennsylvania-broadband-grant-federal-approval-next-rural-issues/">cleared the way</a> for the state to sign contracts with companies that had won grants.
+After a new presidential administration, <a href="https://www.spotlightpa.org/news/2026/03/pennsylvania-federal-broadband-cost-cutting-satellite-rural-affairs/">major policy changes</a>, and a<a href="https://www.spotlightpa.org/news/2026/03/pennsylvania-federal-broadband-prevailing-wage-rural-issues/"> clash over state labor law</a>, the federal government <a href="https://broadband.pa.gov/shapiro-administration-plan-to-drive-out-more-than-711-million-to-connect-every-pennsylvanian-to-high-speed-internet-approved-by-ntia/">approved</a> Pennsylvania’s $711 million spending plan in April. That <a href="https://www.spotlightpa.org/news/2026/05/pennsylvania-broadband-grant-federal-approval-next-rural-issues/">cleared the way</a> for the state to sign contracts with companies that had won grants.
 
 {{<embed/newsletter>}}
 
