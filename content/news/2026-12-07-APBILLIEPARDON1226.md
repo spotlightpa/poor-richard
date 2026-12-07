@@ -17,7 +17,7 @@ river-exclude = false
 slug = "billie-holiday-pardon-trump-jazz-commutations-philadelphia-culture"
 suppress-ads = false
 suppress-date = false
-title = "Billie Pardon receives posthumous pardon for 1947 drug conviction"
+title = "Billie Holiday receives posthumous pardon for 1947 drug conviction"
 title-tag = "Trump issues posthumous pardon for Billie Holiday"
 topics = ["Culture"]
 +++
