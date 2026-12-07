@@ -145,7 +145,7 @@
             :placeholder="errorState ? 'Not found, try again' : {{ $searchText | jsonify }}"
             :disabled="isSearching || isLocating"
             :class="searchUseLocation ? '' : 'pl-4'"
-            class="w-full bg-transparent py-3 font-sans text-sm text-g-9 placeholder-g-5 focus:outline-none disabled:opacity-60"
+            class="w-full bg-transparent py-3 font-sans text-base text-g-9 placeholder-g-5 focus:outline-none disabled:opacity-60 md:text-sm"
           />
           <svg
             class="mr-3 h-4 w-4 flex-shrink-0 animate-spin fill-current text-g-5"
