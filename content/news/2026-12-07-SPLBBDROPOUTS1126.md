@@ -45,13 +45,13 @@ The withdrawals affect only about 5% of the more than 130,000 locations across P
 
 “This program and law was enacted with such fanfare and it’s a shame — but not necessarily surprising — here we are today just getting started,” said Carol Mattey, a broadband consultant who previously worked at the Federal Communications Commission.
 
-{{<picture caption="A Pennsylvania Broadband Development Authority map shows locations across the state that are affected by companies withdrawing from the federal broadband grant program." credit="Screenshot" description="A map of Pennsylvania shows blue dots and clusters in certain counties." height-ratio="337" src="2026/12/01nh-3trb-3xev-ddst.png" width-ratio="600">}}
-
 In a statement, a spokesperson for the state Broadband Development Authority told Spotlight PA the agency “remains committed to ensuring that locations affected by project withdrawals are not left behind.” State officials do not anticipate “significant additional delays” in reassigning those locations, so long as the federal government approves the proposed changes “in a timely manner,” the spokesperson said.
 
 That’s been an issue before. The federal agency overseeing the program, the National Telecommunications and Information Administration (NTIA), <a href="https://www.spotlightpa.org/news/2026/01/pennsylvania-broadband-spending-federal-approval-rural-issues/">missed its own deadline</a> to approve Pennsylvania’s original spending plan and <a href="https://broadbandbreakfast.com/more-non-deployment-guidance-not-coming-soon-ntia-says/">repeatedly delayed</a> releasing guidance on how states can spend hundreds of millions of dollars in leftover money.
 
 A spokesperson for the federal agency told Spotlight PA via email it has a process in place to “quickly replace” companies that drop out, adding that the program “is on track to deliver on its promise.”
+
+{{<picture caption="A Pennsylvania Broadband Development Authority map shows locations across the state that are affected by companies withdrawing from the federal broadband grant program." credit="Screenshot" description="A map of Pennsylvania shows blue dots and clusters in certain counties." height-ratio="337" src="2026/12/01nh-3trb-3xev-ddst.png" width-ratio="600">}}
 
 Adding to the uncertainty, satellite internet provider SpaceX is <a href="http://broadbandbreakfast.com/spacex-declines-bead-winnings-wants-to-serve-locations-at-no-cost/">turning down</a> all of the grant funding it was awarded across the country, the news outlet Broadband Breakfast reported.
 
