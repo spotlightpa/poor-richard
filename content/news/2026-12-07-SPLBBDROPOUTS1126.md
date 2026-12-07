@@ -6,7 +6,6 @@ description = "The move could delay high-speed internet access in parts of sever
 draft = false
 feed-exclude = false
 image = "2026/12/01nh-5r31-3a3q-hhz0.jpeg"
-image-caption = "Pennsylvania Broadband Development Authority Executive Director Brandon Carson spoke at an October news conference to announce grant awards to expand high-speed internet access."
 image-credit = "Commonwealth Media Services"
 image-description = "Pennsylvania Broadband Development Authority Executive Director Brandon Carson spoke at an October news conference to announce grant awards to expand high-speed internet access."
 image-gravity = "we"
