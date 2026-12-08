@@ -337,6 +337,20 @@
       "categoryRank": "4"
     },
     {
+      "display": "William Clapper",
+      "sort": "Clapper",
+      "url": "",
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
+    },
+    {
+      "display": "Daniel Cohen",
+      "sort": "Cohen",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
       "display": "Jane and David Conley",
       "sort": "Conley",
       "url": "",
@@ -393,7 +407,7 @@
       "categoryRank": "6"
     },
     {
-      "display": "Mark Dodel",
+      "display": "Mark Dodel and Dr. Patricia Rylko",
       "sort": "Dodel",
       "url": "",
       "category": "$1,000-$2,499",
@@ -617,6 +631,13 @@
       "categoryRank": "6"
     },
     {
+      "display": "Patricia Hall and Frank Huppe",
+      "sort": "Hall",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
       "display": "Katie Hannon",
       "sort": "Hannon",
       "url": "",
@@ -781,8 +802,8 @@
       "display": "Nancy Kear-Johnson",
       "sort": "Kear",
       "url": "",
-      "category": "$1,000-$2,499",
-      "categoryRank": "6"
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
     },
     {
       "display": "Harry Keeney",
@@ -988,8 +1009,22 @@
       "categoryRank": "6"
     },
     {
+      "display": "Duncan Meldrum",
+      "sort": "Meldrum",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
       "display": "Howard Miska",
       "sort": "Miska",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
+      "display": "Andrea Miller",
+      "sort": "Miller",
       "url": "",
       "category": "$1,000-$2,499",
       "categoryRank": "6"
@@ -1011,6 +1046,13 @@
     {
       "display": "Mario Milletti",
       "sort": "Milletti",
+      "url": "",
+      "category": "$5,000-$9,999",
+      "categoryRank": "4"
+    },
+    {
+      "display": "Timothy Miksiewicz",
+      "sort": "Miksiewicz",
       "url": "",
       "category": "$5,000-$9,999",
       "categoryRank": "4"
@@ -1046,6 +1088,13 @@
     {
       "display": "W. Michael Nailor",
       "sort": "Nailor",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
+      "display": "Janet Necessary",
+      "sort": "Necessary",
       "url": "",
       "category": "$1,000-$2,499",
       "categoryRank": "6"
@@ -1088,13 +1137,6 @@
     {
       "display": "Mary Okolowicz",
       "sort": "Okolowicz",
-      "url": "",
-      "category": "$1,000-$2,499",
-      "categoryRank": "6"
-    },
-    {
-      "display": "David Ottaway",
-      "sort": "Ottaway",
       "url": "",
       "category": "$1,000-$2,499",
       "categoryRank": "6"
@@ -1495,8 +1537,8 @@
       "display": "Elizabeth and Frank Verterano",
       "sort": "Verterano",
       "url": "",
-      "category": "$1,000-$2,499",
-      "categoryRank": "6"
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
     },
     {
       "display": "Robert and Dianne Vickery",
@@ -1609,6 +1651,13 @@
       "url": "",
       "category": "$5,000-$9,999",
       "categoryRank": "4"
+    },
+    {
+      "display": "Richard Woosnam",
+      "sort": "Woosnam",
+      "url": "",
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
     },
     {
       "display": "Phyllis Wright",
