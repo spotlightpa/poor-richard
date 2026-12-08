@@ -9,6 +9,8 @@ import {
   DESKTOP_QUERY,
   isDesktop,
   hasActiveFilters,
+  lockPageScroll,
+  unlockPageScroll,
 } from "../utils/inspections.js";
 import { countRisks, createInspectionCard } from "./inspections-data.js";
 import { AREA_LIMIT, createAreaMap } from "./inspections-area-map.js";
@@ -223,13 +225,11 @@ export default function inspectionsMobile() {
       };
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
-      const realignSheet = () => {
-        if (this.sheetOpen) requestAnimationFrame(() => this.positionSheet());
+      const fitSheet = () => {
+        if (this.sheetOpen) this.fitSheetToViewport();
       };
-      window.addEventListener("scroll", realignSheet, { passive: true });
-      window.addEventListener("resize", realignSheet);
-      window.visualViewport?.addEventListener("resize", realignSheet);
-      window.visualViewport?.addEventListener("scroll", realignSheet);
+      window.visualViewport?.addEventListener("resize", fitSheet);
+      window.visualViewport?.addEventListener("scroll", fitSheet);
       new ResizeObserver(() => {
         document.documentElement.style.setProperty(
           "--mobile-bar-h",
@@ -385,32 +385,28 @@ export default function inspectionsMobile() {
       }
     },
 
-    positionSheet() {
-      const r = this._sheetAnchor.getBoundingClientRect();
+    // Keep the sheet inside the visible area while the iOS keyboard is open.
+    fitSheetToViewport() {
+      const vv = window.visualViewport;
+      if (!vv) return;
       const sheet = this.$refs.sheet;
-      sheet.style.setProperty("--search-top", `${Math.max(0, r.top)}px`);
-      sheet.style.setProperty("--search-left", `${r.left}px`);
-      sheet.style.setProperty("--search-right", `${r.left}px`);
+      sheet.style.setProperty("--sheet-top", `${vv.offsetTop}px`);
+      sheet.style.setProperty("--sheet-h", `${vv.height}px`);
     },
 
-    openSheet(field) {
+    openSheet() {
       if (this.sheetOpen) return;
-      this._sheetAnchor =
-        field || (this.showBar ? this.$refs.barField : this.$refs.headerField);
-      if (this._sheetAnchor === this.$refs.headerField) {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
-      this.positionSheet();
       const sheet = this.$refs.sheet;
       const replacing = this.sortOpen;
       if (replacing) this.closeSort(false);
       this._opener = replacing ? this._sortOpener : document.activeElement;
+      lockPageScroll();
+      this.fitSheetToViewport();
       sheet.inert = false;
       const input = sheet.querySelector("input");
       input?.focus({ preventScroll: true });
       input?.select();
       this.sheetOpen = true;
-      document.documentElement.classList.add("overflow-hidden");
     },
 
     closeSheet(refocus = true) {
@@ -419,10 +415,10 @@ export default function inspectionsMobile() {
       sheet.querySelector("input")?.blur();
       this.sheetOpen = false;
       sheet.inert = true;
+      unlockPageScroll();
       if (refocus) {
         this.$nextTick(() => this._opener?.focus({ preventScroll: true }));
       }
-      document.documentElement.classList.remove("overflow-hidden");
       window.dispatchEvent(
         new CustomEvent("inspections-apply-search", {
           detail: { value: this.store.searchQuery || "" },
@@ -463,9 +459,7 @@ export default function inspectionsMobile() {
       if (!this.sortOpen) return;
       this.sortOpen = false;
       this.$refs.sortSheet.inert = true;
-      if (!this.sheetOpen) {
-        document.documentElement.classList.remove("overflow-hidden");
-      }
+      document.documentElement.classList.remove("overflow-hidden");
       if (refocus) {
         this.$nextTick(() => this._sortOpener?.focus({ preventScroll: true }));
       }

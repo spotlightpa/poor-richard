@@ -20,7 +20,7 @@
       {{ $alertsURL = .RelPermalink }}
     {{ end }}
     <div class="mt-4">
-      {{ partial "blocks/mobile-search-field.html" (dict "ref" "headerField" "placeholder" $placeholder) }}
+      {{ partial "blocks/mobile-search-field.html" (dict "placeholder" $placeholder) }}
     </div>
     <div class="mt-3">
       {{ partial "blocks/inspection-view-toggle.html" (dict "compact" false) }}
@@ -38,7 +38,7 @@
   >
     <div class="flex items-center gap-3">
       <div class="min-w-0 flex-1">
-        {{ partial "blocks/mobile-search-field.html" (dict "ref" "barField" "placeholder" $placeholder) }}
+        {{ partial "blocks/mobile-search-field.html" (dict "placeholder" $placeholder) }}
       </div>
       <a
         href="{{ $alertsURL }}"

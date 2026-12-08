@@ -1,11 +1,9 @@
 <div
-  x-ref="{{ .ref }}"
-  data-search-field
   class="flex h-11 items-center gap-2 rounded-xl bg-[#3a3a3c] pr-1.5 font-sans focus-within:ring-2 focus-within:ring-white/60"
 >
   <button
     type="button"
-    @click="openSheet($el.closest('[data-search-field]'))"
+    @click="openSheet()"
     aria-haspopup="dialog"
     aria-label="Search facilities"
     class="@container flex h-full min-w-0 flex-1 items-center gap-2 pl-4 text-left text-base text-[#aeaeb2] focus:outline-none"

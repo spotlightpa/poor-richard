@@ -257,3 +257,25 @@ export function filterDropdownOptions(options, query, limit = 20) {
 
   return fuzzyMatches;
 }
+
+// iOS Safari ignores overflow: hidden on <html> for touch scrolling, so pin
+// <body> in place while the search sheet is open and restore the position.
+const LOCK_PROPS = ["position", "top", "left", "right"];
+let lockedScrollY = null;
+
+export function lockPageScroll() {
+  if (lockedScrollY !== null) return;
+  lockedScrollY = window.scrollY;
+  const s = document.body.style;
+  s.position = "fixed";
+  s.top = `-${lockedScrollY}px`;
+  s.left = "0";
+  s.right = "0";
+}
+
+export function unlockPageScroll() {
+  if (lockedScrollY === null) return;
+  for (const prop of LOCK_PROPS) document.body.style.removeProperty(prop);
+  window.scrollTo({ top: lockedScrollY, behavior: "instant" });
+  lockedScrollY = null;
+}
