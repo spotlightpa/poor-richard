@@ -29,6 +29,13 @@ export function trackerHeader() {
       new ResizeObserver(() => this.syncOffset()).observe(this.$el);
     },
 
+    measureExpanded() {
+      this.$el.dataset.stuck = "false";
+      const h = this.$el.offsetHeight;
+      this.$el.dataset.stuck = "true";
+      return h;
+    },
+
     syncOffset() {
       const desktop = isDesktop();
       const h = this.$el.offsetHeight;
@@ -40,7 +47,10 @@ export function trackerHeader() {
         spacer.style.height = "0px";
       } else {
         this.$el.dataset.pinnedH = h;
-        if (w !== this.expandedW) this.expandedH = h;
+        if (w !== this.expandedW) {
+          this.expandedH = this.measureExpanded();
+          this.expandedW = w;
+        }
         spacer.style.height = Math.max(0, (this.expandedH || h) - h) + "px";
       }
       document.documentElement.style.setProperty(

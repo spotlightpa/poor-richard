@@ -45,8 +45,7 @@
           </h1>
           {{ with .Param "deck" }}
             <p
-              class="mt-1 max-h-24 overflow-hidden font-serif text-base leading-snug text-g-3 md:max-lg:text-[15px] lg:text-[15px] lg:max-xl:text-[13.5px]"
-              :class="stuck && 'md:mt-0 md:max-h-0 md:opacity-0'"
+              class="mt-1 max-h-24 overflow-hidden font-serif text-base leading-snug text-g-3 group-data-[stuck=true]/hdr:md:mt-0 group-data-[stuck=true]/hdr:md:max-h-0 group-data-[stuck=true]/hdr:md:opacity-0 md:max-lg:text-[15px] lg:text-[15px] lg:max-xl:text-[13.5px]"
               :aria-hidden="stuck"
             >
               {{ . }}
@@ -67,7 +66,6 @@
             {{ with .Param "search-instructions" }}
               <p
                 class="mb-1.5 max-h-12 min-w-0 overflow-hidden font-serif text-sm text-g-5 italic md:ml-4 md:text-[13px] md:max-[959px]:hidden"
-                :class="stuck && 'md:mb-0 md:max-h-0 md:opacity-0'"
                 :aria-hidden="stuck"
               >
                 {{ . }}
