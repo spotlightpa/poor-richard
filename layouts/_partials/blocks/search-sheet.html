@@ -114,36 +114,106 @@
             <span class="block text-xs text-[#aeaeb2]">Use your location</span>
           </span>
         </button>
-        <template x-if="$store.inspections.cities.length">
-          <div class="px-4 pb-4">
-            <div
-              class="pt-4 pb-2 text-[11px] font-bold tracking-wider text-[#8e8e93] uppercase"
+        <div
+          class="px-4 pt-4 pb-1 text-[11px] font-bold tracking-wider text-[#8e8e93] uppercase"
+        >
+          Stay informed
+        </div>
+        <a
+          href="{{ .alertsURL }}"
+          class="flex w-full items-center gap-3 px-4 py-2.5 text-left"
+        >
+          <span
+            class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-blue-2 text-blue-9"
+            aria-hidden="true"
+          >
+            <svg class="h-4 w-4 fill-current">
+              {{ partial "helper/svg.html" "bell" }}
+            </svg>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-[15px] font-semibold text-white"
+              >Get inspection alerts</span
             >
-              Popular cities
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <template
-                x-for="c in $store.inspections.cities.slice(0, 6)"
-                :key="c.value"
-              >
-                <button
-                  type="button"
-                  @click="chooseSuggestion({ type: 'city', id: 'city:' + c.value, name: c.text }); closeSheet()"
-                  class="min-w-0 rounded-xl bg-[#2c2c2e] px-3 py-2.5 text-left focus-visible:ring-2 focus-visible:ring-yellow focus-visible:outline-none"
-                >
-                  <span
-                    class="block truncate text-[15px] font-semibold text-white"
-                    x-text="c.text"
-                  ></span>
-                  <span
-                    class="block truncate text-xs text-[#aeaeb2]"
-                    x-text="c.count.toLocaleString() + (c.count === 1 ? ' facility' : ' facilities')"
-                  ></span>
-                </button>
-              </template>
-            </div>
+            <span class="block text-xs text-[#aeaeb2]"
+              >Email or text when a facility you follow is inspected</span
+            >
+          </span>
+        </a>
+        <div x-show="recent.length">
+          <div class="flex items-center justify-between px-4 pt-4 pb-1">
+            <span
+              class="text-[11px] font-bold tracking-wider text-[#8e8e93] uppercase"
+              >Recent searches</span
+            >
+            <button
+              type="button"
+              @click="clearRecent()"
+              class="text-[13px] font-semibold text-[#aeaeb2] hover:text-white"
+            >
+              Clear
+            </button>
           </div>
-        </template>
+          <template x-for="r in recent" :key="r.type + r.label">
+            <button
+              type="button"
+              @click="chooseRecent(r); closeSheet()"
+              class="flex w-full items-center gap-3 px-4 py-2.5 text-left"
+            >
+              <span
+                class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[#2c2c2e] text-[#aeaeb2]"
+                aria-hidden="true"
+              >
+                <svg class="h-3.5 w-3.5 fill-current">
+                  {{ partial "helper/svg.html" "clock-rotate-left" }}
+                </svg>
+              </span>
+              <span
+                class="min-w-0 flex-1 truncate text-[15px] font-semibold text-white"
+                x-text="r.label"
+              ></span>
+              <svg
+                class="h-3 w-3 flex-shrink-0 fill-[#636366]"
+                aria-hidden="true"
+              >
+                {{ partial "helper/svg.html" "chevron-right" }}
+              </svg>
+            </button>
+          </template>
+        </div>
+        <div x-show="!recent.length">
+          <div
+            class="px-4 pt-4 pb-1 text-[11px] font-bold tracking-wider text-[#8e8e93] uppercase"
+          >
+            Search by
+          </div>
+          <ul>
+            {{ range slice
+              (dict "icon" "store" "label" "Facility name" "example" "e.g. Sheetz, Wawa or a school cafeteria")
+              (dict "icon" "city" "label" "City or town" "example" "e.g. Scranton or Erie")
+              (dict "icon" "location" "label" "ZIP code" "example" "e.g. 17101")
+            }}
+              <li class="flex items-center gap-3 px-4 py-2">
+                <span
+                  class="flex w-9 flex-shrink-0 justify-center text-[#8e8e93]"
+                  aria-hidden="true"
+                >
+                  <svg class="h-4 w-4 fill-current">
+                    {{ partial "helper/svg.html" .icon }}
+                  </svg>
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-sm font-medium text-[#d1d1d6]"
+                    >{{ .label }}</span
+                  >
+                  <span class="block text-xs text-[#8e8e93]"
+                    >{{ .example }}</span
+                  >
+                </span>
+              </li>
+            {{ end }}
+          </ul>
+        </div>
       </div>
 
       <div x-show="q.trim().length >= 2" x-cloak>

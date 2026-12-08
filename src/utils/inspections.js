@@ -30,6 +30,44 @@ export async function reverseGeocode(lat, lon) {
   };
 }
 
+const RECENT_KEY = "inspections-recent";
+const RECENT_LIMIT = 5;
+
+export function recentSearches() {
+  try {
+    const list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+    return Array.isArray(list) ? list.slice(0, RECENT_LIMIT) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveRecentSearch(type, label) {
+  const text = (label || "").trim();
+  if (!text) return recentSearches();
+  const list = [
+    { type, label: text },
+    ...recentSearches().filter(
+      (r) => r.label.toLowerCase() !== text.toLowerCase(),
+    ),
+  ].slice(0, RECENT_LIMIT);
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+  } catch {
+    return list;
+  }
+  return list;
+}
+
+export function clearRecentSearches() {
+  try {
+    localStorage.removeItem(RECENT_KEY);
+  } catch {
+    return [];
+  }
+  return [];
+}
+
 export function isDesktop() {
   return window.matchMedia(DESKTOP_QUERY).matches;
 }

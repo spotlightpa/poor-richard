@@ -10,6 +10,9 @@ import {
   DESKTOP_QUERY,
   isDesktop,
   reverseGeocode,
+  recentSearches,
+  saveRecentSearch,
+  clearRecentSearches,
 } from "../utils/inspections.js";
 import { clearAllFilters } from "./inspections-mobile.js";
 import { scrollToStickyTop, stickyOffset } from "../utils/sticky-scroll.js";
@@ -144,6 +147,23 @@ export function searchUI() {
     uid: Math.random().toString(36).slice(2, 8),
     suggestions: [],
     suggestTimer: null,
+    recent: recentSearches(),
+
+    chooseRecent(r) {
+      if (r.type === "city") {
+        this.chooseSuggestion({
+          type: "city",
+          id: "city:" + r.label,
+          name: r.label,
+        });
+      } else {
+        this.doSearch(r.label);
+      }
+    },
+
+    clearRecent() {
+      this.recent = clearRecentSearches();
+    },
 
     refreshSuggestions() {
       this.suggestions = findSuggestions(this.q);
@@ -195,6 +215,7 @@ export function searchUI() {
         this.q = "";
         store.searchQuery = "";
         store.currentCity = s.name;
+        this.recent = saveRecentSearch("city", s.name);
         if (!isDesktop()) this.$refs.input?.blur();
         return;
       }
@@ -282,6 +303,7 @@ export function searchUI() {
       }
 
       Alpine.store("inspections").searchQuery = this.q.trim();
+      this.recent = saveRecentSearch("query", this.q);
     },
 
     async locate() {

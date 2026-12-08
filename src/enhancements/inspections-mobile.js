@@ -240,6 +240,7 @@ export default function inspectionsMobile() {
         this.closeMapDetail(),
       );
       window.addEventListener("resize", () => {
+        if (this.sheetOpen) requestAnimationFrame(() => this.positionSheet());
         if (!this._mapPinned) return;
         requestAnimationFrame(() => scrollToStickyTop(this.$refs.map));
       });
@@ -378,15 +379,20 @@ export default function inspectionsMobile() {
       }
     },
 
-    openSheet(field) {
-      if (this.sheetOpen) return;
-      const anchor =
-        field || (this.showBar ? this.$refs.barField : this.$refs.headerField);
-      const r = anchor.getBoundingClientRect();
+    positionSheet() {
+      const r = this._sheetAnchor.getBoundingClientRect();
       const sheet = this.$refs.sheet;
       sheet.style.setProperty("--search-top", `${Math.max(0, r.top)}px`);
       sheet.style.setProperty("--search-left", `${r.left}px`);
       sheet.style.setProperty("--search-right", `${r.left}px`);
+    },
+
+    openSheet(field) {
+      if (this.sheetOpen) return;
+      this._sheetAnchor =
+        field || (this.showBar ? this.$refs.barField : this.$refs.headerField);
+      this.positionSheet();
+      const sheet = this.$refs.sheet;
       const replacing = this.sortOpen;
       if (replacing) this.closeSort(false);
       this._opener = replacing ? this._sortOpener : document.activeElement;
