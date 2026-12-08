@@ -223,6 +223,13 @@ export default function inspectionsMobile() {
       };
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
+      const realignSheet = () => {
+        if (this.sheetOpen) requestAnimationFrame(() => this.positionSheet());
+      };
+      window.addEventListener("scroll", realignSheet, { passive: true });
+      window.addEventListener("resize", realignSheet);
+      window.visualViewport?.addEventListener("resize", realignSheet);
+      window.visualViewport?.addEventListener("scroll", realignSheet);
       new ResizeObserver(() => {
         document.documentElement.style.setProperty(
           "--mobile-bar-h",
@@ -240,7 +247,6 @@ export default function inspectionsMobile() {
         this.closeMapDetail(),
       );
       window.addEventListener("resize", () => {
-        if (this.sheetOpen) requestAnimationFrame(() => this.positionSheet());
         if (!this._mapPinned) return;
         requestAnimationFrame(() => scrollToStickyTop(this.$refs.map));
       });
@@ -391,6 +397,9 @@ export default function inspectionsMobile() {
       if (this.sheetOpen) return;
       this._sheetAnchor =
         field || (this.showBar ? this.$refs.barField : this.$refs.headerField);
+      if (this._sheetAnchor === this.$refs.headerField) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
       this.positionSheet();
       const sheet = this.$refs.sheet;
       const replacing = this.sortOpen;
