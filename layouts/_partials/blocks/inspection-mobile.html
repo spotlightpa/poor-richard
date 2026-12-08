@@ -19,14 +19,13 @@
     {{ with site.GetPage "/interactives/restaurant-inspections-alerts" }}
       {{ $alertsURL = .RelPermalink }}
     {{ end }}
-    <div class="mt-4">
-      {{ partial "blocks/mobile-search-field.html" (dict "placeholder" $placeholder) }}
+    <div x-ref="headerRow" class="mt-4">
+      {{ partial "blocks/inspection-mobile-search-row.html" (dict "placeholder" $placeholder "alertsURL" $alertsURL) }}
     </div>
     <div class="mt-3">
-      {{ partial "blocks/inspection-view-toggle.html" (dict "compact" false) }}
+      {{ partial "blocks/inspection-view-toggle.html" . }}
     </div>
   </div>
-  <div x-ref="introEnd" aria-hidden="true" class="h-0"></div>
 
   <div
     x-ref="bar"
@@ -34,26 +33,11 @@
     data-show="false"
     :data-show="showBar ? 'true' : 'false'"
     :aria-hidden="showBar ? 'false' : 'true'"
-    class="fixed inset-x-0 top-[var(--mobile-nav-h,57px)] z-30 bg-black px-4 pt-2 pb-2.5 shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] transition-[opacity,translate,visibility] duration-200 ease-out data-[show=false]:invisible data-[show=false]:-translate-y-1.5 data-[show=false]:opacity-0 motion-reduce:transition-none"
+    class="fixed inset-x-0 top-[var(--mobile-nav-h,57px)] z-30 bg-black px-5 pt-2 pb-2.5 shadow-[0_6px_16px_-6px_rgba(0,0,0,0.35)] transition-shadow duration-200 ease-out data-[show=false]:invisible data-[show=false]:shadow-none motion-reduce:transition-none"
   >
-    <div class="flex items-center gap-3">
-      <div class="min-w-0 flex-1">
-        {{ partial "blocks/mobile-search-field.html" (dict "placeholder" $placeholder) }}
-      </div>
-      <a
-        href="{{ $alertsURL }}"
-        :href="'{{ $alertsURL }}' + ($store.inspections.currentCity ? '?city=' + encodeURIComponent($store.inspections.currentCity) : '')"
-        class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-blue-2 text-blue-9 hover:bg-blue-1 focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none"
-        :aria-label="$store.inspections.currentCity ? 'Get alerts for ' + $store.inspections.currentCity : 'Get alerts'"
-        aria-label="Get alerts"
-      >
-        <svg class="h-[18px] w-[18px] fill-current" aria-hidden="true">
-          {{ partial "helper/svg.html" "bell" }}
-        </svg>
-      </a>
-    </div>
+    {{ partial "blocks/inspection-mobile-search-row.html" (dict "placeholder" $placeholder "alertsURL" $alertsURL) }}
     <div class="mt-3">
-      {{ partial "blocks/inspection-view-toggle.html" (dict "compact" true) }}
+      {{ partial "blocks/inspection-view-toggle.html" . }}
     </div>
   </div>
 

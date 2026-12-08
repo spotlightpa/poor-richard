@@ -1,14 +1,13 @@
 <div
-  class="{{ cond .compact "rounded-lg" "rounded-xl" }} relative flex w-full flex-shrink-0 touch-pan-y bg-g-9 p-[3px] font-sans text-sm font-semibold select-none"
+  class="relative flex w-full flex-shrink-0 touch-pan-y rounded-xl bg-g-9 p-[3px] font-sans text-sm font-semibold select-none"
   role="group"
   aria-label="View"
   x-segment-drag="view"
 >
   <span
     aria-hidden="true"
-    class="{{ cond .compact "rounded-md" "rounded-lg" }} pointer-events-none absolute top-[3px] bottom-[3px] left-[calc(3px+var(--thumb,0)*(50%-3px))] w-[calc(50%-3px)] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] transition-[left] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] in-data-dragging:transition-none motion-reduce:transition-none"
+    class="pointer-events-none absolute top-[3px] bottom-[3px] left-[calc(3px+var(--thumb,0)*(50%-3px))] w-[calc(50%-3px)] rounded-lg bg-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] transition-[left] duration-200 ease-[cubic-bezier(.2,.8,.2,1)] in-data-dragging:transition-none motion-reduce:transition-none"
   ></span>
-  {{ $button := cond .compact "h-8 rounded-md" "h-10 rounded-lg" }}
   {{ range slice (dict "view" "list" "label" "List") (dict "view" "map" "label" "Map") }}
     <button
       type="button"
@@ -20,7 +19,7 @@
       {{ end }}
       :aria-pressed="view === '{{ .view }}' ? 'true' : 'false'"
       @click="setView('{{ .view }}')"
-      class="{{ $button }} relative flex flex-1 items-center justify-center gap-1.5 text-g-4 transition-colors focus-visible:ring-2 focus-visible:ring-g-5 focus-visible:outline-none data-active:text-g-9"
+      class="relative flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg text-g-4 transition-colors focus-visible:ring-2 focus-visible:ring-g-5 focus-visible:outline-none data-active:text-g-9"
     >
       <svg class="h-3 w-3 fill-current" aria-hidden="true">
         {{ partial "helper/svg.html" .view }}

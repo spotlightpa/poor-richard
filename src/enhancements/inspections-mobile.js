@@ -282,10 +282,13 @@ export default function inspectionsMobile() {
           nav + "px",
         );
       }
-      const barH = this.$refs.bar.offsetHeight;
-      const introBottom = this.$refs.introEnd.getBoundingClientRect().top;
+      const bar = this.$refs.bar;
+      const barH = bar.offsetHeight;
+      const rowTop = this.$refs.headerRow.getBoundingClientRect().top;
       const end = this.$refs.end.getBoundingClientRect().top;
-      this.showBar = introBottom <= nav + barH + 1 && end > nav + barH;
+      this.showBar =
+        rowTop <= nav + bar.firstElementChild.offsetTop + 0.5 &&
+        end > nav + barH;
       this._mapPinned =
         this.view === "map" &&
         Math.abs(this.$refs.map.getBoundingClientRect().top - (nav + barH)) < 3;
