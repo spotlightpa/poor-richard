@@ -171,6 +171,37 @@ function facilityGroup(group, showHead) {
     </div>`;
 }
 
+function confirmOnePage(token, facilityId) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Unsubscribing — Spotlight PA</title>
+  <style>
+    body { font-family: Georgia, serif; background: #f9fafb; margin: 0; padding: 40px 16px; color: #111; }
+    .card { background: white; max-width: 520px; margin: 0 auto; border-radius: 8px; padding: 48px 40px 40px; box-shadow: 0 2px 12px rgba(0,0,0,0.10); border-top: 4px solid #009EDB; }
+    h1 { font-size: 24px; margin: 0 0 12px; }
+    p { font-size: 16px; line-height: 1.6; color: #374151; margin: 0 0 16px; }
+    button { background: #009EDB; color: #fff; border: none; border-radius: 6px; padding: 12px 24px; font-family: Arial, sans-serif; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Unsubscribing…</h1>
+    <form method="POST" action="/.netlify/functions/unsubscribe">
+      <input type="hidden" name="token" value="${escapeHTML(token)}" />
+      <input type="hidden" name="facilityId" value="${escapeHTML(facilityId)}" />
+      <p>If nothing happens in a few seconds, tap the button below.</p>
+      <button type="submit">Unsubscribe</button>
+    </form>
+  </div>
+  <script>document.forms[0].submit();</script>
+</body>
+</html>`;
+}
+
 function managePage(token, subs) {
   const baseUrl = process.env.URL || "https://www.spotlightpa.org";
   const action = `${baseUrl}/.netlify/functions/unsubscribe`;
@@ -309,11 +340,11 @@ function managePage(token, subs) {
 
 export const handler = async (event) => {
   const params = event.queryStringParameters || {};
-  const facilityId = params.facilityId || "";
 
   const bodyParams =
     event.httpMethod === "POST" ? new URLSearchParams(event.body || "") : null;
   const token = bodyParams?.get("token") || params.token || "";
+  const facilityId = bodyParams?.get("facilityId") || params.facilityId || "";
 
   const verified = verifyToken(token);
   if (!verified) {
@@ -332,6 +363,14 @@ export const handler = async (event) => {
     : `SUB#${identifier}`;
 
   if (event.httpMethod === "GET" && facilityId) {
+    return {
+      statusCode: 200,
+      headers: { "Content-Type": "text/html" },
+      body: confirmOnePage(token, facilityId),
+    };
+  }
+
+  if (event.httpMethod === "POST" && facilityId) {
     try {
       await Promise.allSettled([
         db.send(
