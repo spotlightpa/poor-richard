@@ -34,6 +34,7 @@
       cooperativeGestures: opts?.cooperativeGestures ?? true,
       externalMarkers: opts?.externalMarkers ?? false,
       readyBeforeLoad: opts?.readyBeforeLoad ?? false,
+      warmUp: opts?.warmUp ?? false,
 
       map: null,
       _io: null,
@@ -64,6 +65,12 @@
 
         this._io.observe(el);
         this._ro.observe(el);
+
+        if (this.warmUp && !navigator.connection?.saveData) {
+          const idle =
+            window.requestIdleCallback || ((fn) => setTimeout(fn, 1500));
+          idle(() => this.warmUpNow(), { timeout: 4000 });
+        }
 
         this._mobileViewHandler = (e) => {
           const view = e.detail?.view;
@@ -448,6 +455,42 @@
           });
           ro.observe(el);
           this._ro = ro;
+        } catch {}
+      },
+
+      async warmUpNow() {
+        if (this.map || !window.maplibregl) return;
+        maplibregl.prewarm();
+        try {
+          const style = await fetch(this.styleURL).then((r) => r.json());
+          const ratio = window.devicePixelRatio > 1 ? "@2x" : "";
+          const sprites = [style.sprite]
+            .flat()
+            .filter(Boolean)
+            .map((s) => (typeof s === "string" ? s : s.url));
+          const fonts = new Set();
+          for (const layer of style.layers || []) {
+            const font = layer.layout?.["text-font"];
+            if (Array.isArray(font) && font.every((f) => typeof f === "string"))
+              fonts.add(font.join(","));
+          }
+          const urls = [
+            ...Object.values(style.sources || {})
+              .map((source) => source.url)
+              .filter(Boolean),
+            ...sprites.flatMap((s) => [
+              `${s}${ratio}.json`,
+              `${s}${ratio}.png`,
+            ]),
+            ...(style.glyphs
+              ? [...fonts].map((f) =>
+                  style.glyphs
+                    .replace("{fontstack}", f)
+                    .replace("{range}", "0-255"),
+                )
+              : []),
+          ];
+          await Promise.allSettled(urls.map((url) => fetch(url)));
         } catch {}
       },
 
