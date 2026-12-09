@@ -33,6 +33,7 @@
       markers: Array.isArray(opts?.markers) ? opts.markers : [],
       cooperativeGestures: opts?.cooperativeGestures ?? true,
       externalMarkers: opts?.externalMarkers ?? false,
+      readyBeforeLoad: opts?.readyBeforeLoad ?? false,
 
       map: null,
       _io: null,
@@ -46,6 +47,7 @@
       _baseMarkerInstances: [],
       _savedMapState: null,
       _allMarkers: [],
+      _announced: false,
 
       init() {
         const el = this.$refs.canvas;
@@ -67,7 +69,7 @@
           const view = e.detail?.view;
           if (view !== "map") return;
           requestAnimationFrame(() => {
-            if (!this.map) return this.tryInit(true);
+            if (!this.map) return this.tryInit();
             this.map.resize();
             this.applyPendingFit();
           });
@@ -361,6 +363,8 @@
             }),
           );
 
+          if (this.readyBeforeLoad) this.announceReady();
+
           this.map.on("load", () => {
             if (this.bounds) {
               this.map.fitBounds(this.bounds, {
@@ -369,11 +373,7 @@
               });
             }
             this.addMarkers();
-            window.dispatchEvent(
-              new CustomEvent("map:loaded", {
-                detail: { id: this.id, map: this.map },
-              }),
-            );
+            this.announceReady();
 
             try {
               if (this.map.getLayer("state-borders"))
@@ -449,6 +449,16 @@
           ro.observe(el);
           this._ro = ro;
         } catch {}
+      },
+
+      announceReady() {
+        if (this._announced) return;
+        this._announced = true;
+        window.dispatchEvent(
+          new CustomEvent("map:loaded", {
+            detail: { id: this.id, map: this.map },
+          }),
+        );
       },
 
       addMarkers() {
