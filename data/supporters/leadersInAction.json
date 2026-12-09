@@ -554,13 +554,6 @@
       "categoryRank": "6"
     },
     {
-      "display": "Amy Gerney",
-      "sort": "Gerney",
-      "url": "",
-      "category": "$1,000-$2,499",
-      "categoryRank": "6"
-    },
-    {
       "display": "David Gibbons",
       "sort": "Gibbons",
       "url": "",
@@ -713,6 +706,13 @@
       "url": "",
       "category": "$1,000-$2,499",
       "categoryRank": "6"
+    },
+    {
+      "display": "Hans Huber",
+      "sort": "Huber",
+      "url": "",
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
     },
     {
       "display": "Nicholas Hughes",
@@ -981,13 +981,6 @@
       "categoryRank": "6"
     },
     {
-      "display": "The Key Foundation/Martin Margolis",
-      "sort": "Margolis",
-      "url": "",
-      "category": "$1,000-$2,499",
-      "categoryRank": "6"
-    },
-    {
       "display": "Richard and Susan Master",
       "sort": "Master",
       "url": "",
@@ -1007,6 +1000,11 @@
       "url": "",
       "category": "$1,000-$2,499",
       "categoryRank": "6"
+    },
+    {
+      "display": "The Meier and Berlinghof Family Fund",
+      "sort": "Meier",
+      "url": ""
     },
     {
       "display": "Duncan Meldrum",
@@ -1306,8 +1304,8 @@
       "display": "Connie and Steve Schroeder",
       "sort": "Schroeder",
       "url": "",
-      "category": "$1,000-$2,499",
-      "categoryRank": "6"
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
     },
     {
       "display": "Kai and Peter Seelaus",
