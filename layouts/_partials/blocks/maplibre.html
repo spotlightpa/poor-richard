@@ -35,6 +35,7 @@
       externalMarkers: opts?.externalMarkers ?? false,
       readyBeforeLoad: opts?.readyBeforeLoad ?? false,
       warmUp: opts?.warmUp ?? false,
+      lowMemory: opts?.lowMemory ?? false,
 
       map: null,
       _io: null,
@@ -326,10 +327,15 @@
         const el = this.$refs.canvas;
         if (!el) return;
 
+        if (this.lowMemory) maplibregl.setWorkerCount(2);
+
         try {
           this.map = skipReactive(
             new maplibregl.Map({
               container: el,
+              ...(this.lowMemory
+                ? { pixelRatio: Math.min(window.devicePixelRatio || 1, 2) }
+                : {}),
               style: this.styleURL,
               center: this.center,
               zoom: this.zoom,
@@ -460,7 +466,6 @@
 
       async warmUpNow() {
         if (this.map || !window.maplibregl) return;
-        maplibregl.prewarm();
         try {
           const style = await fetch(this.styleURL).then((r) => r.json());
           const ratio = window.devicePixelRatio > 1 ? "@2x" : "";
