@@ -297,7 +297,7 @@
               </li>
             </ul>
             <div
-              class="mt-auto flex gap-2 pt-3 [@media(max-height:500px)]:pt-2"
+              class="@container mt-auto flex gap-2 pt-3 [@media(max-height:500px)]:pt-2"
             >
               <button
                 type="button"
@@ -314,11 +314,12 @@
                 type="button"
                 @click="areaAlerts(f.id)"
                 :aria-label="'Get alerts for ' + f.name"
-                class="flex h-10 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-blue-2/80 text-blue-9 hover:bg-blue-2 [@media(max-height:500px)]:h-9"
+                class="flex h-10 flex-shrink-0 items-center justify-center gap-1.5 rounded-lg bg-blue-2/80 px-3.5 font-sans text-[15px] font-semibold text-blue-9 hover:bg-blue-2 @max-[12.5rem]:w-11 @max-[12.5rem]:px-0 [@media(max-height:500px)]:h-9"
               >
                 <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
                   {{ partial "helper/svg.html" "bell" }}
                 </svg>
+                <span class="@max-[12.5rem]:hidden">Alerts</span>
               </button>
             </div>
           </article>

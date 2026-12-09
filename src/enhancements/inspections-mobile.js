@@ -166,7 +166,6 @@ export default function inspectionsMobile() {
     _points: [],
     _order: null,
     _activeId: "",
-    _quietMove: false,
     _pendingDetail: "",
     _mapPinned: false,
     _pendingFit: false,
@@ -565,7 +564,7 @@ export default function inspectionsMobile() {
       this._area = createAreaMap(map, {
         onPick: (id) => this.pickFacility(id),
       });
-      map.on("moveend", () => this.onAreaMove());
+      map.on("moveend", (e) => this.onAreaMove(e));
       this.refreshArea(true);
     },
 
@@ -642,15 +641,12 @@ export default function inspectionsMobile() {
       });
     },
 
-    onAreaMove() {
-      if (this._quietMove) {
-        this._quietMove = false;
-        return;
-      }
+    onAreaMove(e) {
+      if (e.centerActive) return;
       this.updateAreaMode();
     },
 
-    revealActive() {
+    centerActive() {
       const pt = this._area?.pointOnScreen(this._activeId);
       const strip = this.$refs.strip;
       if (!pt || !strip) return;
@@ -659,20 +655,22 @@ export default function inspectionsMobile() {
       const card = strip
         .querySelector("[data-area-id]")
         ?.getBoundingClientRect();
-      const top = (key?.bottom || pane.top) + 24;
-      const bottom = (card?.top || pane.bottom) - 24;
-      const left = pane.left + 24;
-      const right = pane.right - 24;
+      const top = key?.bottom || pane.top;
+      const bottom = card?.top || pane.bottom;
       if (bottom <= top) return;
-      const dx = pt.x < left ? pt.x - left : pt.x > right ? pt.x - right : 0;
-      const dy = pt.y < top ? pt.y - top : pt.y > bottom ? pt.y - bottom : 0;
-      if (!dx && !dy) return;
-      this._quietMove = true;
-      this._map.panBy([dx, dy], {
-        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? 0
-          : 300,
-      });
+      const dx = pt.x - (pane.left + pane.right) / 2;
+      const dy = pt.y - (top + bottom) / 2;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      this._map.panBy(
+        [dx, dy],
+        {
+          duration: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? 0
+            : 300,
+        },
+        { centerActive: true },
+      );
     },
 
     idsInView(cap = Infinity) {
@@ -807,7 +805,7 @@ export default function inspectionsMobile() {
       if (best && best.dataset.areaId !== this._activeId) {
         this._activeId = best.dataset.areaId;
         this._area.select(this._activeId);
-        this.revealActive();
+        this.centerActive();
       }
       if (strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 600) {
         this.extendAreaCards();
