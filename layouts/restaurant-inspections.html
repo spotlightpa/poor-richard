@@ -35,17 +35,17 @@
       x-data="trackerHeader()"
     >
       <div
-        class="flex flex-col gap-4 px-5 py-5 md:flex-row md:items-end md:gap-8 group-data-[stuck=true]/hdr:md:items-center group-data-[stuck=true]/hdr:md:py-3 lg:items-center group-data-[stuck=true]/hdr:lg:py-2.5"
+        class="flex flex-col gap-4 px-5 py-5 md:flex-row md:items-end md:gap-8 group-data-[stuck=true]/hdr:md:items-center group-data-[stuck=true]/hdr:md:py-3 md:max-lg:grid md:max-lg:grid-cols-[1fr_min(560px,58%)] md:max-lg:gap-y-2.5 group-data-[stuck=true]/hdr:md:max-lg:gap-y-0 lg:items-center group-data-[stuck=true]/hdr:lg:py-2.5"
       >
-        <div class="min-w-0 md:max-lg:flex-1 lg:flex-shrink">
+        <div class="min-w-0 md:max-lg:contents lg:flex-shrink">
           <h1
-            class="font-serif text-2xl leading-tight font-bold text-white md:text-[26px] group-data-[stuck=true]/hdr:md:text-lg md:max-[959px]:text-[23px] lg:max-xl:text-[21px]"
+            class="font-serif text-2xl leading-tight font-bold text-white md:text-[26px] group-data-[stuck=true]/hdr:md:text-lg md:max-lg:col-span-2 md:max-lg:col-start-1 md:max-lg:row-start-1 group-data-[stuck=true]/hdr:md:max-lg:col-span-1 lg:max-xl:text-[21px]"
           >
             {{ .Title }}
           </h1>
           {{ with .Param "deck" }}
             <p
-              class="mt-1 max-h-24 overflow-hidden font-serif text-base leading-snug text-g-3 group-data-[stuck=true]/hdr:md:mt-0 group-data-[stuck=true]/hdr:md:max-h-0 group-data-[stuck=true]/hdr:md:opacity-0 md:max-lg:text-[15px] lg:text-[15px] lg:max-xl:text-[13.5px]"
+              class="mt-1 max-h-24 overflow-hidden font-serif text-base leading-snug text-g-3 group-data-[stuck=true]/hdr:md:mt-0 group-data-[stuck=true]/hdr:md:max-h-0 group-data-[stuck=true]/hdr:md:opacity-0 md:max-lg:col-start-1 md:max-lg:row-start-2 md:max-lg:mt-0 md:max-lg:text-[15px] lg:text-[15px] lg:max-xl:text-[13.5px]"
               :aria-hidden="stuck"
             >
               {{ . }}
@@ -54,18 +54,18 @@
         </div>
 
         <div
-          class="w-full md:max-lg:w-[min(560px,58%)] md:max-lg:flex-shrink-0 lg:ml-auto lg:max-w-[760px] lg:min-w-[36rem] lg:flex-1"
+          class="w-full md:max-lg:contents lg:ml-auto lg:max-w-[760px] lg:min-w-[36rem] lg:flex-1"
         >
           {{ $alertsURL := "/restaurant-inspections/alerts/" }}
           {{ with site.GetPage "/interactives/restaurant-inspections-alerts" }}
             {{ $alertsURL = .RelPermalink }}
           {{ end }}
           <div
-            class="flex items-baseline justify-between gap-3 group-data-[stuck=true]/hdr:md:hidden"
+            class="flex items-baseline justify-between gap-3 group-data-[stuck=true]/hdr:md:hidden md:max-lg:col-start-2 md:max-lg:row-start-1 md:max-lg:self-center"
           >
             {{ with .Param "search-instructions" }}
               <p
-                class="mb-1.5 max-h-12 min-w-0 overflow-hidden font-serif text-sm text-g-5 italic md:ml-4 md:text-[13px] md:max-[959px]:hidden"
+                class="mb-1.5 max-h-12 min-w-0 overflow-hidden font-serif text-sm text-g-5 italic md:ml-4 md:text-[13px] md:max-lg:hidden"
                 :aria-hidden="stuck"
               >
                 {{ . }}
@@ -74,7 +74,7 @@
             <a
               href="{{ $alertsURL }}"
               :href="'{{ $alertsURL }}' + ($store.inspections.currentCity ? '?city=' + encodeURIComponent($store.inspections.currentCity) : '')"
-              class="mr-2 mb-1.5 ml-auto hidden flex-shrink-0 items-center gap-1.5 rounded font-sans text-sm font-semibold whitespace-nowrap text-blue-2 hover:underline focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none md:max-lg:inline-flex"
+              class="mr-2 mb-1.5 ml-auto hidden flex-shrink-0 items-center gap-1.5 rounded font-sans text-sm font-semibold whitespace-nowrap text-blue-2 hover:underline focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none md:max-lg:mb-0 md:max-lg:inline-flex"
             >
               <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
                 {{ partial "helper/svg.html" "bell" }}
@@ -82,7 +82,10 @@
               Get alerts &rarr;
             </a>
           </div>
-          <div class="hidden items-center gap-2 md:flex" x-ref="searchWrapper">
+          <div
+            class="hidden items-center gap-2 md:flex md:max-lg:col-start-2 md:max-lg:row-start-2 group-data-[stuck=true]/hdr:md:max-lg:row-start-1"
+            x-ref="searchWrapper"
+          >
             {{ partial "blocks/search-pill.html" (dict
               "placeholder" (default "Search" (.Param "search-desktop-placeholder"))
               "showLocation" (.Param "search-location")
