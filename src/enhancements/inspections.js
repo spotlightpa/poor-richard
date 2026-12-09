@@ -405,7 +405,10 @@ export default function inspectionsUI() {
       });
 
       let realignTimer;
+      let lastWidth = window.innerWidth;
       window.addEventListener("resize", () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
         clearTimeout(realignTimer);
         realignTimer = setTimeout(() => this.realignDetail(), 150);
       });
