@@ -122,30 +122,64 @@ function citySwitches(subs) {
     </div>`;
 }
 
+function byFacilityName(a, b) {
+  const nameA = (a.facilityName || a.facilityId).split(" — ")[0].trim();
+  const nameB = (b.facilityName || b.facilityId).split(" — ")[0].trim();
+  const startsWithNum = (s) => /^[0-9]/.test(s);
+  if (startsWithNum(nameA) && !startsWithNum(nameB)) return 1;
+  if (!startsWithNum(nameA) && startsWithNum(nameB)) return -1;
+  return nameA.localeCompare(nameB);
+}
+
+function groupByCity(subs) {
+  const groups = new Map();
+  for (const sub of subs) {
+    const city = cityOf(sub.facilityAddress);
+    const key = city.toLowerCase();
+    if (!groups.has(key)) groups.set(key, { key, city, subs: [] });
+    groups.get(key).subs.push(sub);
+  }
+  return [...groups.values()]
+    .map((group) => ({ ...group, subs: group.subs.sort(byFacilityName) }))
+    .sort((a, b) => {
+      if (!a.city) return 1;
+      if (!b.city) return -1;
+      return a.city.localeCompare(b.city);
+    });
+}
+
+function facilityRow(sub, key) {
+  const address = sub.facilityAddress || "";
+  const line = key ? address.split(",")[0].trim() : address;
+  const search =
+    `${sub.facilityName || sub.facilityId} ${address}`.toLowerCase();
+  return `
+      <label class="facility-row" data-facility-row data-search="${escapeHTML(search)}">
+        <input type="checkbox" name="facilityIds" value="${escapeHTML(sub.facilityId)}" data-city="${escapeHTML(key)}" checked />
+        <span class="facility-name">${escapeHTML(sub.facilityName || sub.facilityId)}${line ? `<span class="facility-address">${escapeHTML(line)}</span>` : ""}</span>
+      </label>`;
+}
+
+function facilityGroup(group, showHead) {
+  const count = group.subs.length.toLocaleString();
+  const head = showHead
+    ? `<div class="group-head"><span>${escapeHTML(group.city || "Other locations")}</span><span data-group-count>${count}</span></div>`
+    : "";
+  return `
+    <div data-facility-group="${escapeHTML(group.key)}">
+      ${head}${group.subs.map((sub) => facilityRow(sub, group.key)).join("")}
+    </div>`;
+}
+
 function managePage(token, subs) {
   const baseUrl = process.env.URL || "https://www.spotlightpa.org";
   const action = `${baseUrl}/.netlify/functions/unsubscribe`;
   const cities = citySwitches(subs);
 
+  const groups = groupByCity(subs);
+  const showHeads = groups.length > 1 || !!groups[0]?.city;
   const rows = subs.length
-    ? [...subs]
-        .sort((a, b) => {
-          const nameA = (a.facilityName || a.facilityId).split(" — ")[0].trim();
-          const nameB = (b.facilityName || b.facilityId).split(" — ")[0].trim();
-          const startsWithNum = (s) => /^[0-9]/.test(s);
-          if (startsWithNum(nameA) && !startsWithNum(nameB)) return 1;
-          if (!startsWithNum(nameA) && startsWithNum(nameB)) return -1;
-          return nameA.localeCompare(nameB);
-        })
-        .map(
-          (sub) => `
-      <label style="display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid #e5e7eb;cursor:pointer;">
-        <input type="checkbox" name="facilityIds" value="${escapeHTML(sub.facilityId)}" data-city="${escapeHTML(cityOf(sub.facilityAddress).toLowerCase())}" checked
-          style="width:16px;height:16px;flex-shrink:0;cursor:pointer;" />
-        <span style="font-size:15px;color:#111;line-height:1.4;">${escapeHTML(sub.facilityName || sub.facilityId)}<br/><span style="font-size:13px;color:#6b7280;">${escapeHTML(sub.facilityAddress || "")}</span></span>
-      </label>`,
-        )
-        .join("")
+    ? groups.map((group) => facilityGroup(group, showHeads)).join("")
     : `<p style="color:#6b7280;font-size:15px;">You have no active subscriptions.</p>`;
 
   return `<!DOCTYPE html>
@@ -179,6 +213,18 @@ function managePage(token, subs) {
     .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.3); transition: transform 0.15s; }
     .switch:checked { background: #1b998b; }
     .switch:checked::after { transform: translateX(18px); }
+    .group-head { display: flex; justify-content: space-between; gap: 12px; padding: 18px 0 6px; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border-bottom: 1px solid #e5e7eb; }
+    .facility-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid #e5e7eb; cursor: pointer; }
+    .facility-row input { width: 16px; height: 16px; margin: 2px 0 0; flex-shrink: 0; cursor: pointer; }
+    .facility-name { font-size: 15px; color: #111; line-height: 1.4; }
+    .facility-address { display: block; font-size: 13px; color: #6b7280; }
+    .search { position: relative; margin: 12px 0 4px; }
+    .search input { display: block; box-sizing: border-box; width: 100%; padding: 10px 40px 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-family: Arial, sans-serif; font-size: 16px; -webkit-appearance: none; appearance: none; }
+    .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+    .search input:focus { outline: 2px solid #009EDB; outline-offset: 0; border-color: #009EDB; }
+    .search svg { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); pointer-events: none; }
+    .no-match { padding: 16px 0; font-family: Arial, sans-serif; font-size: 14px; color: #6b7280; }
+    [hidden] { display: none !important; }
     .switch:focus-visible { outline: 2px solid #009EDB; outline-offset: 2px; }
   </style>
 </head>
@@ -191,17 +237,23 @@ function managePage(token, subs) {
 
     <div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;padding-bottom:12px;border-bottom:2px solid #111;">
       <span style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#111;">${subs.length.toLocaleString()} ${subs.length === 1 ? "Facility" : "Facilities"}</span>
-      ${subs.length ? `<span style="font-family:Arial,sans-serif;font-size:12px;"><a onclick="document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=true);syncCities()" style="color:#009EDB;cursor:pointer;text-decoration:underline;">Select all</a> &nbsp;·&nbsp; <a onclick="document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);syncCities()" style="color:#009EDB;cursor:pointer;text-decoration:underline;">Deselect all</a></span>` : ""}
+      ${subs.length ? `<span style="font-family:Arial,sans-serif;font-size:12px;"><a onclick="setShown(true)" style="color:#009EDB;cursor:pointer;text-decoration:underline;">Select all</a> &nbsp;·&nbsp; <a onclick="setShown(false)" style="color:#009EDB;cursor:pointer;text-decoration:underline;">Deselect all</a></span>` : ""}
     </div>
+    ${
+      subs.length > 5
+        ? `<div class="search"><input type="search" data-facility-search placeholder="Search by name or address" aria-label="Search facilities" autocomplete="off" /><svg aria-hidden="true" viewBox="0 0 512 512" width="16" height="16"><path fill="#6b7280" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg></div>`
+        : ""
+    }
     <form method="POST" action="${escapeHTML(action)}">
       <input type="hidden" name="token" value="${escapeHTML(token)}" />
-      <div class="facility-list">${rows}</div>
+      <div class="facility-list">${rows}<p class="no-match" data-no-match hidden>No facilities match your search.</p></div>
       ${subs.length ? `<div class="actions"><button type="submit">Save</button></div>` : ""}
     </form>
   </div>
   <script>
     const facilityBoxes = [...document.querySelectorAll("input[name=facilityIds]")];
     const inCity = (key) => facilityBoxes.filter((b) => b.dataset.city === key);
+    const noun = (n) => (n === 1 ? "facility" : "facilities");
     function syncCities() {
       document.querySelectorAll("[data-city-switch]").forEach((toggle) => {
         const key = toggle.dataset.citySwitch;
@@ -209,11 +261,18 @@ function managePage(token, subs) {
         const on = boxes.filter((b) => b.checked).length;
         toggle.checked = on > 0;
         const count = document.querySelector('[data-city-count="' + CSS.escape(key) + '"]');
-        const noun = boxes.length === 1 ? "facility" : "facilities";
         count.textContent =
           on === 0 ? "Alerts off" :
-          on === boxes.length ? boxes.length.toLocaleString() + " " + noun :
+          on === boxes.length ? boxes.length.toLocaleString() + " " + noun(boxes.length) :
           on.toLocaleString() + " of " + boxes.length.toLocaleString() + " facilities";
+      });
+      document.querySelectorAll("[data-facility-group]").forEach((group) => {
+        const count = group.querySelector("[data-group-count]");
+        if (!count) return;
+        const boxes = inCity(group.dataset.facilityGroup);
+        const on = boxes.filter((b) => b.checked).length;
+        count.textContent =
+          on === boxes.length ? boxes.length.toLocaleString() : on.toLocaleString() + " of " + boxes.length.toLocaleString();
       });
     }
     document.querySelectorAll("[data-city-switch]").forEach((toggle) => {
@@ -223,6 +282,26 @@ function managePage(token, subs) {
       });
     });
     facilityBoxes.forEach((b) => b.addEventListener("change", syncCities));
+    const isShown = (b) => !b.closest("[data-facility-row]").hidden;
+    function setShown(checked) {
+      facilityBoxes.filter(isShown).forEach((b) => (b.checked = checked));
+      syncCities();
+    }
+    const search = document.querySelector("[data-facility-search]");
+    search?.addEventListener("input", () => {
+      const terms = search.value.toLowerCase().trim().split(/\\s+/).filter(Boolean);
+      let shown = 0;
+      document.querySelectorAll("[data-facility-group]").forEach((group) => {
+        let groupShown = 0;
+        group.querySelectorAll("[data-facility-row]").forEach((row) => {
+          row.hidden = !terms.every((t) => row.dataset.search.includes(t));
+          if (!row.hidden) groupShown++;
+        });
+        group.hidden = groupShown === 0;
+        shown += groupShown;
+      });
+      document.querySelector("[data-no-match]").hidden = shown > 0;
+    });
   </script>
 </body>
 </html>`;
