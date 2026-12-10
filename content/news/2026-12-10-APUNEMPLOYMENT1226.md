@@ -32,6 +32,8 @@ At one point Wednesday evening, the AP found that sites were offline in at least
 
 Some of the states had notices directing people with unemployment claims to call while the sites were down.
 
+{{<embed/newsletter>}}
+
 The Labor Department did not immediately respond to questions from the AP.
 
 In Wisconsin, Britt Cudaback, a spokesperson for Gov. Tony Evers, said officials “temporarily took the state’s unemployment insurance portal offline to protect claimants’ information while addressing security concerns raised by reports of bad actors attempting to infiltrate states’ unemployment insurance system programs.”
