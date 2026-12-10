@@ -19,6 +19,7 @@ suppress-ads = false
 suppress-date = false
 title = "AI attacks hit at least 17 states’ unemployment systems and 7 take portals offline, AP source says"
 title-tag = "AI attacks hit at least 17 states"
+topics = ["The Capitol"]
 +++
 
 <a href="https://apnews.com/hub/artificial-intelligence">Artificial intelligence</a> attacks hit at least 17 states’ unemployment systems over the last six days, causing at least seven to take their portals offline, a government official told The Associated Press on Wednesday.
