@@ -1,0 +1,16 @@
+<div class="flex items-center gap-3">
+  <div class="min-w-0 flex-1">
+    {{ partial "blocks/mobile-search-field.html" (dict "placeholder" .placeholder) }}
+  </div>
+  <a
+    href="{{ .alertsURL }}"
+    :href="'{{ .alertsURL }}' + ($store.inspections.currentCity ? '?city=' + encodeURIComponent($store.inspections.currentCity) : '')"
+    class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-blue-2 text-blue-9 hover:bg-blue-1 focus-visible:ring-2 focus-visible:ring-blue/30 focus-visible:outline-none"
+    :aria-label="$store.inspections.currentCity ? 'Get alerts for ' + $store.inspections.currentCity : 'Get alerts'"
+    aria-label="Get alerts"
+  >
+    <svg class="h-[18px] w-[18px] fill-current" aria-hidden="true">
+      {{ partial "helper/svg.html" "bell" }}
+    </svg>
+  </a>
+</div>
