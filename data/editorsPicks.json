@@ -3,16 +3,17 @@
   "edImpact": [],
   "edInvestigations": [],
   "featuredStories": [
-    "content/news/2026-12-13-APDEMCON1226.md"
+    "content/news/2026-12-14-SPLSOLTIMELINE1126.md"
   ],
   "subfeatures": [
-    "content/news/2026-11-25-SPLPOSTELEX1126.md",
-    "content/news/2026-11-19-SPLDEMLEAD1126.md",
-    "content/news/2026-11-04-SPLLEGISFOLO1126.md"
+    "content/news/2026-01-28-SPLCLERGY0126.md",
+    "content/news/2026-02-03-SPLSPOLSHAP0226.md",
+    "content/news/2025-02-26-SPLSTATLIM0225.md",
+    "content/news/2021-05-26-SPLINSPECT27.md"
   ],
   "topSlots": [
+    "content/news/2026-12-13-APDEMCON1226.md",
     "content/news/2026-12-11-SPLDEMTRANSIT1126.md",
-    "content/news/2026-12-10-APUNEMPLOYMENT1226.md",
-    "content/news/2026-12-09-NLBATTLE1226.md"
+    "content/news/2026-12-09-SPAGINGDEAATHS1226.md"
   ]
 }
