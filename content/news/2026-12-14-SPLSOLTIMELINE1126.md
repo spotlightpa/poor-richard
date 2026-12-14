@@ -145,7 +145,7 @@ This means the amendment process needs to restart, and Pennsylvanians won’t be
 
 The Wolf administration announces Secretary of State Kathy Boockvar will resign over the error. <a href="https://www.spotlightpa.org/news/2021/05/pa-child-sex-abuse-legal-window-wolf-admin-blunder-report-findings/">A subsequent report</a> from the office of the Office of State Inspector General finds no evidence of intentional malfeasance, but says “internal systemic failures” caused the lapse.
 
-{{<picture caption="Secretary of State Kathy Boockvar at a 2020 news conference." credit="Amanda Berg / For Spotlight PA" description="Secretary of State Kathy Boockvar at a 2020 news conference." src="2026/12/01nh-s80d-rgez-99tz.jpeg">}}
+{{<picture caption="Secretary of State Kathy Boockvar at a 2020 news conference." credit="Commonwealth Media Services" description="Secretary of State Kathy Boockvar at a 2020 news conference." src="2026/12/01nh-s80d-rgez-99tz.jpeg">}}
 
 ### Feb. 4, 2021: The Pa. House tries to take emergency action
 
