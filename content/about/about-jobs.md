@@ -27,7 +27,7 @@ Some other ideal traits, though not essential:
 - A comfort with scrutinizing and using data in the reporting process;
 - Experience working on tight deadlines
  
-This job is full-time, based in Pennsylvania, and includes benefits. It is budgeted for a salary of $65,000 to $75,000.
+This job is full-time, based in Pennsylvania, and includes benefits. This hybrid position requires candidates to travel to Harrisburg as news demands. It is budgeted for a salary of $65,000 to $75,000.
  
 We know not everyone reading this will fit exactly what we’ve described. We encourage everyone to apply who shares our passion for indispensable journalism and our drive to create a sustainable business model to support it. Spotlight PA is committed to fostering a diverse and inclusive culture, and we especially encourage members of underrepresented communities to submit an application, including women, people of color, veterans, LGBTQ+ people, and individuals with disabilities.
 
