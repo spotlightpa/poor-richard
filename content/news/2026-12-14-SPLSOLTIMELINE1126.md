@@ -99,7 +99,7 @@ Talks break down, and lawmakers <a href="https://www.inquirer.com/philly/news/po
 
 ### March 27, 2019: Another attempt
 
-State Rep. Mark Rozzi (D., Berks), a survivor of clergy abuse and the issue’s most prominent legislative champion, introduces <a href="https://www.palegis.us/legislation/bills/2019/hb962">a new bill</a>. <a href="https://www.palegis.us/legislation/bills/2019/hb962">I</a>t would end the criminal statute of limitations on future childhood sexual abuse cases, and extend the age limit for civil suits from 30 to 55 going forward.
+State Rep. Mark Rozzi (D., Berks), a survivor of clergy abuse and the issue’s most prominent legislative champion, introduces <a href="https://www.palegis.us/legislation/bills/2019/hb962">a new bill</a>. It would end the criminal statute of limitations on future childhood sexual abuse cases, and extend the age limit for civil suits from 30 to 55 going forward.
 
 On the same day, state Rep. Jim Gregory (R., Blair), another childhood abuse survivor, introduces <a href="https://www.palegis.us/legislation/bills/2019/hb0963">a bill</a> that would open a two year lookback window for civil suits on old childhood abuse cases. This measure isn’t destined to be simple legislation, however.
 
