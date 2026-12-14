@@ -225,7 +225,7 @@ A week after winning reelection, Shapiro <a href="https://x.com/GovernorShapiro/
 
 {{<picture caption="Shapiro and other top Pa. Democrats speak at a Harrisburg news conference following the 2026 midterms." credit="Commonwealth Media Services" description="Democrats speak at a news conference following the 2026 midterm election at the Governor&#39;s Residence in Harrisburg." src="2026/11/01nf-eh7t-k4m3-ab6q.jpeg">}}
 
-Nov. 30, 2026: The amendment dies again
+### Nov. 30, 2026: The amendment dies again
 
 With the end of the 2025-2026 legislative session, both of Davidson’s lookback window bills expire without final state Senate passage.
 
