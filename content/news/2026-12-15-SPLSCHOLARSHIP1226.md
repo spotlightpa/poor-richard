@@ -5,11 +5,12 @@ byline = "Molly Bilinski, Stephen Caruso, and Jaxon White of Spotlight PA"
 description = "Pennsylvania will join a federal program that offers tax credits for eligible scholarship donations. Nationally, the program has split Democratic governors."
 draft = false
 feed-exclude = false
-image = "2024/02/01jw-7n4g-26t9-krfe.jpeg"
+image = "2026/12/01nj-3dgj-1py3-2ne1.jpeg"
 image-credit = "Commonwealth Media Services"
-image-description = "Gov. Josh Shapiro delivers his 2024 budget address in the Pennsylvania Capitol."
+image-description = "Gov. Josh Shapiro speaks at a 2023 news conference."
+image-gravity = "no"
 internal-id = "SPLSCHOLARSHIP1226"
-kicker = "Hed"
+kicker = "Education"
 modal-exclude = false
 pinned = false
 published = 2026-12-15T17:24:15.802-05:00
@@ -19,6 +20,7 @@ suppress-ads = false
 suppress-date = false
 title = "Shapiro opts Pa. into federal program offering tax breaks for private school donations"
 title-tag = "Shapiro opts PA into Trump-backed tax credit for scholarships"
+topics = ["Education", "Josh Shapiro"]
 +++
 
 HARRISBURG — Gov. Josh Shapiro opted Pennsylvania into a federal program offering tax cuts for donations to private school scholarships in the commonwealth, restarting a heated debate over education funding.
@@ -32,6 +34,8 @@ Shapiro, a Democrat widely viewed as a likely presidential candidate, argued opt
 The program, which is expected to primarily benefit private schools, uses federal rather than state tax dollars. It offers individuals up to $1,700 in tax credits for contributions made toward school scholarships. For private schools, that covers tuition. For some public school districts that also establish foundations, donations <a href="https://dced.pa.gov/fstc-guidance-for-pennsylvanias-public-schools/">could cover</a> tutoring, school supplies, and other expenses.
 
 Shapiro’s decision follows his previous support for private education, including a <a href="https://www.spotlightpa.org/news/2023/07/pennsylvania-budget-josh-shapiro-education-school-vouchers-deal/">2023 effort</a> to route public dollars to private tuition for kids in low-performing schools — a move that was blocked by state House Democrats.
+
+{{<embed/newsletter>}}
 
 Shapiro’s choice drew immediate cheers from conservatives, GOP lawmakers, and religious groups whose private schools benefit from such scholarships. They all campaigned for months advocating for Shapiro to enroll.
 
@@ -79,6 +83,8 @@ Pennsylvania already hands out $575 million in tax cuts each year to individuals
 
 Last year, state House Democrats and Senate Republicans passed conflicting bills addressing scholarship tax credits. The GOP wanted to expand the state programs, while Democrats sought a total overhaul, arguing this approach would send more funding to disadvantaged students and provide more oversight.
 
+Williams, the Democratic senator who chairs her chamber’s Education Committee, said that Pennsylvania opting into the federal scholarship program “raises serious questions” about the commonwealth’s existing program and “whether it should continue to exist at all.”
+
 Shapiro did not need any legislative buy-in for the federal program. He had unilateral authority to enter Pennsylvania into it.
 
 On Tuesday, Beth Rementer, a spokesperson for state House Majority Leader Matt Bradford (D., Montgomery), did not share the legislator’s thoughts on Shapiro’s move.
@@ -89,7 +95,17 @@ Another key Democratic lawmaker expressed skepticism of the program, though he f
 
 State House Education Committee Chair Peter Schweyer (Lehigh) said in a statement that there’s “no clear plan on how public school families can participate” in the tax credit, and that he is not convinced public school kids “would benefit in any way from this program.”
 
+{{<embed/donate>}}
+
 “Speaking for public school families, this is a question of fairness and equity, something that unfortunately we have been dealing with for far too long,” Schweyer said.
 
 “Whereas I respect the Governor’s position, his decision will not change my priorities in the least,” Schweyer added. &#34;They have and will remain staffing our public schools with quality educators, rebuilding our woefully out-of-date school buildings, and providing more education opportunities to PA’s public school students and their families.”
+
+Not all Democrats were upset by Shapiro’s decision. Presumed Senate President Pro Tempore Jay Costa (D., Allegheny) and Majority Leader Maria Collett (D., Montgomery) said in a joint statement that Shapiro ensured Pennsylvania students can “benefit directly” from in-state contributions, while noting they remain &#34;optimistic&#34; about the “accountability measures in place to ensure equity, transparency, and compliance.”
+
+Meanwhile, state Sen. Anthony Williams (D., Philadelphia), a longtime supporter of alternatives to public schools, equated Shapiro’s announcement to a holiday “gift” for families.
+
+“These parents who care deeply about their child’s future will now have assistance finding available educational support,” Williams said. “Governor Shapiro&#39;s actions responded to loyal voters who have been pleading for decades for change, and they can now affirm that our Governor listened, responded, and that their vote counted.”
+
+<strong><em>BEFORE YOU GO… </em></strong><em>If you learned something from this article, pay it forward and contribute to Spotlight PA at spotlightpa.org/donate. This story was funded in part thanks to the support of the Lancaster County Local Journalism Fund. </em><a href="https://www.spotlightpa.org/support"><em>Learn more about how we are supported here.</em></a>
 
