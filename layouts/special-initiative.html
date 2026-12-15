@@ -9,10 +9,10 @@
     {{ end }}
   {{ end }}
 
-  {{ $containerClass := "mx-auto w-full max-w-6xl px-6" }}
+  {{ $containerClass := "mx-auto max-w-6xl px-5" }}
   {{ $sectionHedClass := "font-serif text-3xl leading-hed font-bold tracking-tight text-balance md:text-4xl" }}
   {{ $redBtnClass := "rounded-md border-2 border-red bg-red px-7 py-3 text-center text-lg font-bold text-white no-underline hover:border-red-9 hover:bg-red-9 hover:text-white" }}
-  {{ $linkClass := "text-black underline underline-offset-3 hover:text-red-9" }}
+  {{ $linkClass := "text-black underline underline-offset-4 hover:text-red-9" }}
   {{ $cardClass := "flex flex-col gap-3.5 border-2 border-black bg-beige px-6 py-7" }}
   {{ $cardHedClass := "font-serif text-2xl leading-tight font-bold" }}
   {{ $cardTextClass := "text-g-9" }}
@@ -58,7 +58,7 @@
             "caption" ($.Param "image-caption")
             "credit" ($.Param "image-credit")
             "inlineCredit" true
-            "creditClass" "mt-2.5 text-sm leading-snug text-g-8"
+            "creditClass" "mt-2 text-sm leading-snug text-g-8"
             "widthRatio" 4
             "heightRatio" 3
             "widths" (slice 400 640 800 1000 1280)
@@ -83,7 +83,7 @@
           </h2>
         {{ end }}
         <div
-          class="flex flex-col gap-6 text-lg leading-relaxed text-pretty md:text-xl [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-red-9 [&_h3]:text-xl [&_h3]:leading-snug [&_h3]:font-bold md:[&_h3]:text-2xl"
+          class="flex flex-col gap-6 text-lg leading-relaxed text-pretty md:text-xl [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-red-9 [&_h3]:text-xl [&_h3]:leading-snug [&_h3]:font-bold md:[&_h3]:text-2xl"
         >
           {{ . }}
         </div>
@@ -111,7 +111,7 @@
           {{ end }}
           <div class="flex flex-col gap-5 md:col-span-3">
             <blockquote
-              class="flex flex-col gap-4.5 font-serif text-lg text-pretty italic md:text-xl"
+              class="flex flex-col gap-4 font-serif text-lg text-pretty italic md:text-xl"
             >
               {{ .quote | $.RenderString (dict "display" "block") }}
             </blockquote>
@@ -127,9 +127,8 @@
 
 
     <section
-      id="support"
       aria-labelledby="initiative-support-title"
-      class="{{ $containerClass }} flex flex-col gap-8 pt-18 pb-14"
+      class="{{ $containerClass }} flex flex-col gap-8 pt-16 pb-14"
       data-ga-category="support"
     >
       <div class="flex flex-col gap-3.5">
@@ -229,7 +228,7 @@
     {{ end }}
 
     {{ with .Params.pullquote }}
-      <section class="{{ $containerClass }} py-18">
+      <section class="{{ $containerClass }} py-16">
         <figure class="mx-auto flex max-w-3xl flex-col gap-5 text-center">
           <blockquote
             class="font-serif text-xl leading-snug tracking-tight text-pretty italic md:text-2xl lg:text-3xl"
