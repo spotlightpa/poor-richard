@@ -10,12 +10,12 @@
   {{ end }}
 
   {{ $containerClass := "mx-auto w-full max-w-6xl px-6" }}
-  {{ $sectionHedClass := "font-serif text-3xl leading-hed font-bold tracking-tight md:text-4xl text-balance" }}
+  {{ $sectionHedClass := "font-serif text-3xl leading-hed font-bold tracking-tight text-balance md:text-4xl" }}
   {{ $redBtnClass := "rounded-md border-2 border-red bg-red px-7 py-3 text-center text-lg font-bold text-white no-underline hover:border-red-9 hover:bg-red-9 hover:text-white" }}
-  {{ $linkClass := "font-bold text-black underline underline-offset-3 hover:text-red-9" }}
+  {{ $linkClass := "text-black underline underline-offset-3 hover:text-red-9" }}
   {{ $cardClass := "flex flex-col gap-3.5 border-2 border-black bg-beige px-6 py-7" }}
   {{ $cardHedClass := "font-serif text-2xl leading-tight font-bold" }}
-  {{ $cardTextClass := "text-base leading-normal text-g-9" }}
+  {{ $cardTextClass := "text-g-9" }}
 
 
   <div class="font-sans text-black" data-ga-category="special-initiative">
@@ -83,7 +83,7 @@
           </h2>
         {{ end }}
         <div
-          class="flex flex-col gap-6 text-lg leading-relaxed text-pretty md:text-xl [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-red-9 [&_h3]:text-xl [&_h3]:leading-snug [&_h3]:font-bold md:[&_h3]:text-2xl [&_strong]:font-bold"
+          class="flex flex-col gap-6 text-lg leading-relaxed text-pretty md:text-xl [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-red-9 [&_h3]:text-xl [&_h3]:leading-snug [&_h3]:font-bold md:[&_h3]:text-2xl"
         >
           {{ . }}
         </div>
@@ -111,7 +111,7 @@
           {{ end }}
           <div class="flex flex-col gap-5 md:col-span-3">
             <blockquote
-              class="flex flex-col gap-4.5 font-serif text-lg leading-normal text-pretty italic md:text-xl"
+              class="flex flex-col gap-4.5 font-serif text-lg text-pretty italic md:text-xl"
             >
               {{ .quote | $.RenderString (dict "display" "block") }}
             </blockquote>
@@ -137,7 +137,7 @@
           {{ .Param "support-hed" | default "Support this effort" }}
         </h2>
         {{ with .Param "support-dek" }}
-          <p class="font-serif text-lg leading-normal text-g-9">{{ . }}</p>
+          <p class="font-serif text-lg text-g-9">{{ . }}</p>
         {{ end }}
       </div>
       <div class="grid gap-6 md:grid-cols-3">
@@ -146,7 +146,7 @@
           <p class="{{ $cardTextClass }} grow">
             {{ with .Param "recurring-url" }}
               Make a one-time gift, or
-              <a href="{{ . }}" class="{{ $linkClass }} font-normal"
+              <a href="{{ . }}" class="{{ $linkClass }}"
                 >make an annual recurring gift</a
               >.
             {{ else }}
@@ -168,7 +168,7 @@
               and write “{{ . }}” in the memo line
             {{- end }}.
           </p>
-          <address class="text-base leading-normal not-italic">
+          <address class="not-italic">
             Spotlight PA<br />
             PO Box 11728<br />
             Harrisburg, PA 17108-1728
@@ -180,14 +180,14 @@
             Donor-advised funds, qualified charitable distributions (QCDs), and
             estate planning.
           </p>
-          <p class="text-base leading-normal">
-            <a href="/support/" class="{{ $linkClass }}"
+          <p>
+            <a href="/support/" class="{{ $linkClass }} font-bold"
               >Learn about other ways to give</a
             >
           </p>
         </div>
       </div>
-      <p class="border-t border-g-3 pt-5 text-sm leading-normal text-g-8">
+      <p class="border-t border-g-3 pt-5 text-sm text-g-8">
         Spotlight PA (Tax ID: 92-0577182) is a 501(c)(3) tax-exempt nonprofit
         organization, and the official registration and financial information
         may be obtained from the Pennsylvania Department of State by calling
@@ -213,13 +213,15 @@
               {{ . }}
             </h2>
             {{ with $.Param "event-dek" }}
-              <p class="text-lg leading-normal text-g-9">{{ . }}</p>
+              <p class="text-lg text-g-9">{{ . }}</p>
             {{ end }}
           </div>
           {{ with $.Param "contact-email" }}
-            <p class="text-lg leading-normal">
+            <p class="text-lg">
               Contact {{ $.Param "contact-name" }}<br />
-              <a href="mailto:{{ . }}" class="{{ $linkClass }}">{{ . }}</a>
+              <a href="mailto:{{ . }}" class="{{ $linkClass }} font-bold"
+                >{{ . }}</a
+              >
             </p>
           {{ end }}
         </div>
