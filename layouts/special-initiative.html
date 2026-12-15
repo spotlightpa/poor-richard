@@ -10,36 +10,34 @@
   {{ end }}
 
   {{ $containerClass := "mx-auto w-full max-w-6xl px-6" }}
-  {{ $sectionHedClass := "font-serif text-[clamp(30px,5vw,40px)] leading-[1.1] font-bold tracking-[-0.01em] text-balance" }}
-  {{ $redBtnClass := "rounded-[5px] border-2 border-red bg-red px-7 py-3 text-center text-lg font-bold text-white no-underline hover:border-red-9 hover:bg-red-9 hover:text-white" }}
+  {{ $sectionHedClass := "font-serif text-3xl leading-hed font-bold tracking-tight md:text-4xl text-balance" }}
+  {{ $redBtnClass := "rounded-md border-2 border-red bg-red px-7 py-3 text-center text-lg font-bold text-white no-underline hover:border-red-9 hover:bg-red-9 hover:text-white" }}
   {{ $linkClass := "font-bold text-black underline underline-offset-3 hover:text-red-9" }}
   {{ $cardClass := "flex flex-col gap-3.5 border-2 border-black bg-beige px-6 py-7" }}
-  {{ $cardHedClass := "font-serif text-[22px] leading-[1.2] font-bold" }}
-  {{ $cardTextClass := "text-[17px] leading-normal text-g-9" }}
+  {{ $cardHedClass := "font-serif text-2xl leading-tight font-bold" }}
+  {{ $cardTextClass := "text-base leading-normal text-g-9" }}
 
 
   <div class="font-sans text-black" data-ga-category="special-initiative">
     <section
       aria-labelledby="initiative-title"
-      class="{{ $containerClass }} flex flex-wrap items-center gap-x-14 gap-y-10 pt-[clamp(32px,6vw,56px)]"
+      class="{{ $containerClass }} grid items-center gap-10 pt-8 md:pt-14 lg:grid-cols-5 lg:gap-14"
     >
-      <div class="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
+      <div class="flex flex-col gap-5 lg:col-span-2">
         {{ with .Param "kicker" }}
-          <p
-            class="text-[15px] font-bold tracking-[0.12em] text-red-8 uppercase"
-          >
+          <p class="text-sm font-bold tracking-widest text-red-8 uppercase">
             {{ . }}
           </p>
         {{ end }}
         <h1
           id="initiative-title"
-          class="font-serif text-[clamp(40px,5vw,60px)] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance"
+          class="font-serif text-4xl leading-hed font-extrabold tracking-tight text-balance md:text-5xl lg:text-6xl"
         >
           {{ .Param "hed" | default .Title }}
         </h1>
         {{ with .Param "dek" }}
           <p
-            class="font-serif text-[clamp(18px,2.4vw,21px)] leading-[1.45] font-light text-g-9"
+            class="font-serif text-lg leading-snug font-light text-g-9 md:text-xl"
           >
             {{ . }}
           </p>
@@ -52,7 +50,7 @@
         >
       </div>
       {{ with .Param "image" }}
-        <div class="min-w-0 flex-[1.3_1_440px]">
+        <div class="lg:col-span-3">
           {{ partial "tw/image-block.html" (dict
             "filename" .
             "description" ($.Param "image-description")
@@ -60,11 +58,11 @@
             "caption" ($.Param "image-caption")
             "credit" ($.Param "image-credit")
             "inlineCredit" true
-            "creditClass" "mt-2.5 text-sm leading-[1.35] text-g-8"
+            "creditClass" "mt-2.5 text-sm leading-snug text-g-8"
             "widthRatio" 4
             "heightRatio" 3
             "widths" (slice 400 640 800 1000 1280)
-            "sizeHint" "(min-width: 1152px) 600px, 100vw"
+            "sizeHint" "(min-width: 1080px) 640px, 100vw"
             "eager" true
             )
           }}
@@ -85,7 +83,7 @@
           </h2>
         {{ end }}
         <div
-          class="flex flex-col gap-6 text-[clamp(18px,2.2vw,22px)] leading-[1.7] text-pretty [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-red-9 [&_h3]:text-[clamp(22px,2.6vw,26px)] [&_h3]:leading-[1.4] [&_h3]:font-bold [&_strong]:font-bold"
+          class="flex flex-col gap-6 text-lg leading-relaxed text-pretty md:text-xl [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-red-9 [&_h3]:text-xl [&_h3]:leading-snug [&_h3]:font-bold md:[&_h3]:text-2xl [&_strong]:font-bold"
         >
           {{ . }}
         </div>
@@ -95,10 +93,10 @@
     {{ with .Params.testimonial }}
       <section class="{{ $containerClass }} pt-16">
         <figure
-          class="flex flex-wrap items-start gap-x-12 gap-y-8 border-y-2 border-black py-10"
+          class="grid items-start gap-8 border-y-2 border-black py-10 md:grid-cols-4 md:gap-12"
         >
           {{ with .image }}
-            <div class="w-full max-w-[300px] min-w-[220px] flex-[0_1_300px]">
+            <div class="w-full max-w-xs">
               {{ partial "tw/image-block.html" (dict
                 "filename" .
                 "description" (index $.Params.testimonial "image-description")
@@ -111,14 +109,14 @@
               }}
             </div>
           {{ end }}
-          <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+          <div class="flex flex-col gap-5 md:col-span-3">
             <blockquote
-              class="flex flex-col gap-4.5 font-serif text-[clamp(18px,2.2vw,22px)] leading-[1.55] text-pretty italic"
+              class="flex flex-col gap-4.5 font-serif text-lg leading-normal text-pretty italic md:text-xl"
             >
               {{ .quote | $.RenderString (dict "display" "block") }}
             </blockquote>
             {{ with .cite }}
-              <figcaption class="font-serif text-lg leading-[1.35] font-bold">
+              <figcaption class="font-serif text-lg leading-snug font-bold">
                 {{ . }}
               </figcaption>
             {{ end }}
@@ -139,12 +137,10 @@
           {{ .Param "support-hed" | default "Support this effort" }}
         </h2>
         {{ with .Param "support-dek" }}
-          <p class="font-serif text-lg leading-[1.6] text-g-9">{{ . }}</p>
+          <p class="font-serif text-lg leading-normal text-g-9">{{ . }}</p>
         {{ end }}
       </div>
-      <div
-        class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6"
-      >
+      <div class="grid gap-6 md:grid-cols-3">
         <div class="{{ $cardClass }}">
           <h3 class="{{ $cardHedClass }}">Give online</h3>
           <p class="{{ $cardTextClass }} grow">
@@ -172,7 +168,7 @@
               and write “{{ . }}” in the memo line
             {{- end }}.
           </p>
-          <address class="text-[17px] leading-normal not-italic">
+          <address class="text-base leading-normal not-italic">
             Spotlight PA<br />
             PO Box 11728<br />
             Harrisburg, PA 17108-1728
@@ -184,14 +180,14 @@
             Donor-advised funds, qualified charitable distributions (QCDs), and
             estate planning.
           </p>
-          <p class="text-[17px] leading-normal">
+          <p class="text-base leading-normal">
             <a href="/support/" class="{{ $linkClass }}"
               >Learn about other ways to give</a
             >
           </p>
         </div>
       </div>
-      <p class="border-t border-g-3 pt-5 text-[15px] leading-normal text-g-8">
+      <p class="border-t border-g-3 pt-5 text-sm leading-normal text-g-8">
         Spotlight PA (Tax ID: 92-0577182) is a 501(c)(3) tax-exempt nonprofit
         organization, and the official registration and financial information
         may be obtained from the Pennsylvania Department of State by calling
@@ -207,17 +203,17 @@
         data-ga-category="event"
       >
         <div
-          class="{{ $containerClass }} flex flex-wrap items-center justify-between gap-x-12 gap-y-5 py-12"
+          class="{{ $containerClass }} flex flex-col gap-5 py-12 md:flex-row md:items-center md:justify-between md:gap-12"
         >
-          <div class="flex min-w-0 flex-[1_1_480px] flex-col gap-2.5">
+          <div class="flex max-w-2xl flex-col gap-2.5">
             <h2
               id="initiative-event-title"
-              class="font-serif text-[clamp(24px,3vw,28px)] leading-[1.2] font-bold"
+              class="font-serif text-2xl leading-tight font-bold md:text-3xl"
             >
               {{ . }}
             </h2>
             {{ with $.Param "event-dek" }}
-              <p class="text-lg leading-[1.55] text-g-9">{{ . }}</p>
+              <p class="text-lg leading-normal text-g-9">{{ . }}</p>
             {{ end }}
           </div>
           {{ with $.Param "contact-email" }}
@@ -232,13 +228,13 @@
 
     {{ with .Params.pullquote }}
       <section class="{{ $containerClass }} py-18">
-        <figure class="mx-auto flex max-w-[820px] flex-col gap-5 text-center">
+        <figure class="mx-auto flex max-w-3xl flex-col gap-5 text-center">
           <blockquote
-            class="font-serif text-[clamp(21px,3vw,28px)] leading-[1.4] tracking-[-0.01em] text-pretty italic"
+            class="font-serif text-xl leading-snug tracking-tight text-pretty italic md:text-2xl lg:text-3xl"
           >
             {{ .quote }}
           </blockquote>
-          <figcaption class="text-base leading-[1.45] text-g-9">
+          <figcaption class="text-base leading-snug text-g-9">
             {{ with .cite }}<strong class="text-black">{{ . }}</strong>{{ end }}
             {{ with .note }}<br />{{ . }}{{ end }}
           </figcaption>
