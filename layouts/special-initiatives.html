@@ -1,0 +1,66 @@
+{{ define "main" }}
+  {{ $containerClass := "mx-auto w-full max-w-6xl px-6" }}
+  {{ $linkClass := "font-bold text-black underline underline-offset-3 hover:text-red-9" }}
+
+
+  <div class="font-sans text-black" data-ga-category="special-initiatives">
+    <section
+      aria-labelledby="initiatives-title"
+      class="{{ $containerClass }} flex flex-col gap-5 pt-[clamp(32px,6vw,56px)]"
+    >
+      {{ with .Param "kicker" }}
+        <p class="text-[15px] font-bold tracking-[0.12em] text-red-8 uppercase">
+          {{ . }}
+        </p>
+      {{ end }}
+      <h1
+        id="initiatives-title"
+        class="font-serif text-[clamp(40px,5vw,60px)] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance"
+      >
+        {{ .Title }}
+      </h1>
+      {{ with .Param "dek" }}
+        <p
+          class="max-w-[720px] font-serif text-[clamp(18px,2.4vw,21px)] leading-[1.45] font-light text-g-9"
+        >
+          {{ . }}
+        </p>
+      {{ end }}
+    </section>
+
+    <section aria-label="Initiatives" class="{{ $containerClass }} pt-12 pb-20">
+      <div
+        class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-8"
+      >
+        {{ range $i, $page := .Pages }}
+          <a
+            href="{{ .RelPermalink }}"
+            class="group flex flex-col gap-3.5 border-2 border-black bg-beige pb-7 text-black no-underline hover:text-black"
+            data-ga-category="initiative-{{ add 1 $i }}"
+          >
+            {{ partial "tw/image-block.html" (dict
+              "filename" (.Param "image")
+              "description" (.Param "image-description")
+              "gravity" (.Param "image-gravity")
+              "widthRatio" 4
+              "heightRatio" 3
+              "widths" (slice 360 480 720 1080)
+              "sizeHint" "(min-width: 1152px) 352px, (min-width: 768px) 50vw, 100vw"
+              )
+            }}
+            <span
+              class="px-6 font-serif text-[26px] leading-[1.15] font-bold tracking-[-0.01em] text-balance group-hover:underline"
+              >{{ .Param "hed" | default .Title }}</span
+            >
+            {{ with .Param "dek" }}
+              <span class="grow px-6 text-[17px] leading-normal text-g-9"
+                >{{ . }}</span
+              >
+            {{ end }}
+            <span class="{{ $linkClass }} px-6 text-[17px]">Learn more →</span>
+          </a>
+        {{ end }}
+      </div>
+    </section>
+  </div>
+{{ end }}
