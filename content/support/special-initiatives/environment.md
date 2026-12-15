@@ -34,8 +34,8 @@ coverage-hed = "Recent environment coverage"
 
 [testimonial]
 image = "2026/12/01nj-2y88-kkng-2g23.jpeg"
-alt = "Merrill and Nancy Brenner holding hands on a wooded trail"
-gravity = "fp:0.41:0.5"
+image-description = "Merrill and Nancy Brenner holding hands on a wooded trail"
+image-gravity = "fp:0.41:0.5"
 cite = "Merrill and Nancy Brenner of Macungie"
 quote = """
 “We are pleased to help fund Spotlight PA’s first full-time environmental reporter position. Pennsylvania was one of the first states to amend its constitution to recognize environmental rights, including clean air, pure water, and the preservation of the natural, scenic, historic, and esthetic values of the environment for the benefit of all the people, including future generations. The amendment passed the legislature unanimously and was ratified by voters with 80% support. These commitments deserve sustained, independent reporting.”
@@ -47,12 +47,12 @@ cite = "Article I, Section 27, Pennsylvania Constitution"
 note = "Written by Franklin Kury and ratified by voters in May 1971"
 +++
 
-### You asked–we delivered!
+### You asked—we delivered!
 
 Thanks to early investments from donors and a partnership with Grist, a national environmental media organization, we have raised enough funds to hire a full-time environmental reporter in 2027. We want to ensure this role is sustained for at least the next three years, and we know many of you will help. Please consider joining other supporters to raise an additional $120,000 for this unique and critical coverage for Pennsylvania.
 
-**Plus, your gift will be matched!** Merrill & Nancy Brenner of Macungie, strong advocates for the environment and Spotlight PA, will match your donation, up to $20,000.
+**Plus, your gift will be matched!** Merrill and Nancy Brenner of Macungie, strong advocates for the environment and Spotlight PA, will match your donation, up to $20,000.
 
 Thank you for your investment!
 
-Want to stay engaged and learn how we’re doing towards our goal or keep updated on the project’s progress? Email Michelle Mertz at [michelle@spotlightpa.org](mailto:michelle@spotlightpa.org) for monthly updates or ongoing conversation.
+Want to stay engaged and learn how we’re doing toward our goal or keep updated on the project’s progress? Email Michelle Mertz at [michelle@spotlightpa.org](mailto:michelle@spotlightpa.org) for monthly updates or ongoing conversation.

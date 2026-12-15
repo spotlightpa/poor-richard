@@ -101,8 +101,8 @@
             <div class="w-full max-w-[300px] min-w-[220px] flex-[0_1_300px]">
               {{ partial "tw/image-block.html" (dict
                 "filename" .
-                "description" $.Params.testimonial.alt
-                "gravity" $.Params.testimonial.gravity
+                "description" (index $.Params.testimonial "image-description")
+                "gravity" (index $.Params.testimonial "image-gravity")
                 "widthRatio" 4
                 "heightRatio" 5
                 "widths" (slice 300 450 600)
