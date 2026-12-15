@@ -93,10 +93,10 @@
     {{ with .Params.testimonial }}
       <section class="{{ $containerClass }} pt-16">
         <figure
-          class="grid items-start gap-8 border-y-2 border-black py-10 md:grid-cols-4 md:gap-12"
+          class="flex flex-col gap-8 border-y-2 border-black py-10 md:flex-row md:items-start md:gap-12"
         >
           {{ with .image }}
-            <div class="w-full max-w-xs">
+            <div class="w-full max-w-xs md:shrink-0">
               {{ partial "tw/image-block.html" (dict
                 "filename" .
                 "description" (index $.Params.testimonial "image-description")
@@ -104,14 +104,14 @@
                 "widthRatio" 4
                 "heightRatio" 5
                 "widths" (slice 300 450 600)
-                "sizeHint" "300px"
+                "sizeHint" "320px"
                 )
               }}
             </div>
           {{ end }}
-          <div class="flex flex-col gap-5 md:col-span-3">
+          <div class="flex flex-1 flex-col gap-5">
             <blockquote
-              class="flex flex-col gap-4 font-serif text-lg text-pretty italic md:text-xl"
+              class="flex flex-col gap-4 font-serif text-lg leading-relaxed text-pretty italic md:text-xl"
             >
               {{ .quote | $.RenderString (dict "display" "block") }}
             </blockquote>
