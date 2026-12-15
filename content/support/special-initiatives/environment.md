@@ -2,6 +2,7 @@
 title = "Environmental reporting"
 title-tag = "Support Spotlight PA’s Environmental Reporting"
 og-title = "Help Spotlight PA expand its environmental reporting"
+twitter-title = "Help Spotlight PA expand its environmental reporting"
 description = "Spotlight PA is adding a dedicated environmental reporter to its statewide team. Your gift will help make it happen."
 url = "/support/special-initiatives/environment/"
 layout = "special-initiative"
