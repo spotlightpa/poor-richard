@@ -3,17 +3,17 @@
   "edImpact": [],
   "edInvestigations": [],
   "featuredStories": [
-    "content/news/2026-12-14-SPLSOLTIMELINE1126.md"
+    "content/news/2026-12-14-APMEDICAIDRULES1226.md"
   ],
   "subfeatures": [
-    "content/news/2026-01-28-SPLCLERGY0126.md",
-    "content/news/2026-02-03-SPLSPOLSHAP0226.md",
-    "content/news/2025-02-26-SPLSTATLIM0225.md",
-    "content/news/2021-05-26-SPLINSPECT27.md"
+    "content/news/2026-06-30-NTMEDSUIT0626.md",
+    "content/news/2026-09-18-splMedicaidWaiver0926.md",
+    "content/statecollege/2026-08-31-SPLGUTHRIE0826.md",
+    "content/news/2026-08-31-SPLHEALTHGUV0826.md"
   ],
   "topSlots": [
+    "content/news/2026-12-14-SPLSOLTIMELINE1126.md",
     "content/news/2026-12-13-APDEMCON1226.md",
-    "content/news/2026-12-11-SPLDEMTRANSIT1126.md",
-    "content/news/2026-12-09-SPAGINGDEAATHS1226.md"
+    "content/news/2026-12-11-SPLDEMTRANSIT1126.md"
   ]
 }
