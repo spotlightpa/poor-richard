@@ -31,11 +31,6 @@ event-dek = "Consider hosting an event to benefit our environmental reporting. W
 
 topic = "Environment"
 coverage-hed = "Recent environment coverage"
-stories = [
-  "news/2026-11-19-ICNWELLSMAP1126.md",
-  "news/2026-11-13-ICNDATALEG1126.md",
-  "news/2026-11-12-ICNDEMENERGY1126.md",
-]
 
 [testimonial]
 image = "2026/12/01nj-2y88-kkng-2g23.jpeg"

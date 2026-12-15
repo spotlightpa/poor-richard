@@ -1,19 +1,12 @@
 {{ define "main" }}
   {{ $donateURL := .Param "donate-url" | default "/donate/" }}
   {{ $topicPage := false }}
-  {{ with .Param "topic" }}
-    {{ $topicPage = site.GetPage (printf "/topics/%s" (urlize .)) }}
-  {{ end }}
   {{ $stories := slice }}
-  {{ range .Param "stories" }}
-    {{ with site.GetPage . }}
-      {{ $stories = $stories | append . }}
-    {{ else }}
-      {{ warnf "unknown story path %q" . }}
+  {{ with .Param "topic" }}
+    {{ with site.GetPage (printf "/topics/%s" (urlize .)) }}
+      {{ $topicPage = . }}
+      {{ $stories = first 3 .Pages }}
     {{ end }}
-  {{ end }}
-  {{ if and (not $stories) $topicPage }}
-    {{ $stories = first 3 $topicPage.Pages }}
   {{ end }}
 
   {{ $containerClass := "mx-auto w-full max-w-6xl px-6" }}
