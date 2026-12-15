@@ -1,6 +1,5 @@
 {{ define "main" }}
   {{ $containerClass := "mx-auto w-full max-w-6xl px-6" }}
-  {{ $linkClass := "font-bold text-black underline underline-offset-3 hover:text-red-9" }}
 
 
   <div class="font-sans text-black" data-ga-category="special-initiatives">
@@ -28,12 +27,12 @@
       {{ end }}
     </section>
 
-    <section aria-label="Initiatives" class="{{ $containerClass }} pt-12 pb-20">
+    <section class="{{ $containerClass }} pt-12 pb-20">
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {{ range $i, $page := .Pages }}
           <a
             href="{{ .RelPermalink }}"
-            class="group flex flex-col gap-3.5 border-2 border-black bg-beige pb-7 text-black no-underline hover:text-black"
+            class="group flex flex-col gap-3.5 border-2 border-black bg-beige pb-7"
             data-ga-category="initiative-{{ add 1 $i }}"
           >
             {{ partial "tw/image-block.html" (dict
@@ -46,16 +45,18 @@
               "sizeHint" "(min-width: 1080px) 352px, (min-width: 640px) 50vw, 100vw"
               )
             }}
-            <span
+            <h2
               class="px-6 font-serif text-2xl leading-hed font-bold tracking-tight text-balance group-hover:underline"
-              >{{ .Param "hed" | default .Title }}</span
             >
+              {{ .Param "hed" | default .Title }}
+            </h2>
             {{ with .Param "dek" }}
-              <span class="grow px-6 text-base leading-normal text-g-9"
-                >{{ . }}</span
-              >
+              <p class="grow px-6 text-g-9">{{ . }}</p>
             {{ end }}
-            <span class="{{ $linkClass }} px-6 text-base">Learn more →</span>
+            <span
+              class="px-6 font-bold underline underline-offset-3 group-hover:text-red-9"
+              >Learn more →</span
+            >
           </a>
         {{ end }}
       </div>
