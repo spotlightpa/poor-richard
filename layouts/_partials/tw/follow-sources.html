@@ -1,0 +1,35 @@
+{{ $btnClass := "flex w-full items-center gap-2.5 rounded-[5pt] border-2 border-black px-5 py-3 text-base font-bold text-black no-underline hover:bg-g-3 sm:w-auto" }}
+{{ if .Param "suppress-follow" | not }}
+  <aside class="mt-10 font-sans print:hidden" data-ga-category="inline:follow">
+    <h3 class="text-lg font-bold">Get more Spotlight PA in your feed</h3>
+    <p class="mt-1 text-g-9">
+      Add us as a preferred source on Google or follow us on Apple News.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <a
+        href="https://google.com/preferences/source?q=spotlightpa.org"
+        class="{{ $btnClass }}"
+        data-ga-category="google"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg class="h-5.5 w-5.5" aria-hidden="true">
+          {{ partial "helper/svg.html" "google-news" }}
+        </svg>
+        <span>Preferred source on Google</span>
+      </a>
+      <a
+        href="https://apple.news/TJOxac5Y3SDWgviiNxcD9gA"
+        class="{{ $btnClass }}"
+        data-ga-category="apple-news"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg class="h-5.5 w-5.5" aria-hidden="true">
+          {{ partial "helper/svg.html" "apple-news" }}
+        </svg>
+        <span>Follow on Apple News</span>
+      </a>
+    </div>
+  </aside>
+{{ end }}
