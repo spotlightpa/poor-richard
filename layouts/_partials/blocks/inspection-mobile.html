@@ -52,7 +52,9 @@
       data-mobile-results
       class="mb-3 border-t border-g-3 bg-white px-5 font-sans text-sm group-has-[.detail-content]/list:hidden"
     >
-      <div class="flex min-h-12 items-center justify-between gap-3 py-2">
+      <div
+        class="flex min-h-12 items-center justify-between gap-3 px-0.75 py-2"
+      >
         <p class="sr-only" aria-live="polite">
           <span x-text="countLabel"></span>
         </p>
@@ -70,7 +72,10 @@
           </svg>
           <span class="font-normal text-g-6">Sort</span>
           <span class="font-normal text-g-4" aria-hidden="true">·</span>
-          <span x-text="sortLabel"></span>
+          <span class="text-blue-9" x-text="sortLabel"></span>
+          <svg class="h-3 w-3 fill-blue-9" aria-hidden="true">
+            {{ partial "helper/svg.html" "caret-up-down" }}
+          </svg>
         </button>
         <button
           type="button"
