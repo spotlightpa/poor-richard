@@ -430,6 +430,7 @@ export default function inspectionsMobile() {
 
     clearHeaderSearch() {
       this.store.searchQuery = "";
+      this.store.currentCity = "";
       window.dispatchEvent(new CustomEvent("inspections-clear-search"));
     },
 
