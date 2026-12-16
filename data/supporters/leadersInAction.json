@@ -505,6 +505,13 @@
       "categoryRank": "3"
     },
     {
+      "display": "Ann Fisher",
+      "sort": "Fisher",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
       "display": "Deborah Flint",
       "sort": "Flint",
       "url": "",
@@ -1142,6 +1149,13 @@
     {
       "display": "Mary Okolowicz",
       "sort": "Okolowicz",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
+      "display": "David Ottaway",
+      "sort": "Ottaway",
       "url": "",
       "category": "$1,000-$2,499",
       "categoryRank": "6"
