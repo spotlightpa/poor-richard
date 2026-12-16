@@ -1,4 +1,4 @@
-import { SORT_LABELS } from "./inspections-mobile.js";
+import { SORT_ICONS, SORT_LABELS } from "./inspections-mobile.js";
 import { isDesktop, hasActiveFilters } from "../utils/inspections.js";
 
 const FIT_LEVELS = [
@@ -75,6 +75,7 @@ export function inspectionsSidebar() {
       value,
       label,
       group: value.split("-")[0],
+      icon: SORT_ICONS[value],
     })),
 
     init() {
@@ -109,6 +110,13 @@ export function inspectionsSidebar() {
       return (
         SORT_LABELS[this.$store.inspections.currentSort] ||
         SORT_LABELS["date-desc"]
+      );
+    },
+
+    get sortIcon() {
+      return (
+        SORT_ICONS[this.$store.inspections.currentSort] ||
+        SORT_ICONS["date-desc"]
       );
     },
 

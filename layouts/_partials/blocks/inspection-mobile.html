@@ -66,12 +66,11 @@
           class="flex min-h-5 flex-shrink-0 items-center gap-1.5 font-semibold text-g-9 focus-visible:ring-2 focus-visible:ring-g-5 focus-visible:outline-none"
         >
           <svg class="h-3 w-3 fill-current" aria-hidden="true">
-            {{ partial "helper/svg.html" "sort" }}
+            <use :href="`#${sortIcon}-svg`" />
           </svg>
+          <span class="font-normal text-g-6">Sort</span>
+          <span class="font-normal text-g-4" aria-hidden="true">·</span>
           <span x-text="sortLabel"></span>
-          <svg class="h-2.5 w-2.5 fill-g-6" aria-hidden="true">
-            {{ partial "helper/svg.html" "chevron" }}
-          </svg>
         </button>
         <button
           type="button"

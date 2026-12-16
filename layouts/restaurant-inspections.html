@@ -25,7 +25,7 @@
     {{ partial "helper/svg.html" "link" }}
     {{ partial "helper/svg.html" "robot" }}
     {{ partial "helper/svg.html" "clock-rotate-left" }}
-    {{ partial "helper/svg.html" "arrow-down-wide-short" }}
+    {{ partial "helper/svg.html" "sort" }}
     {{ partial "helper/svg.html" "arrow-down-short-wide" }}
     {{ partial "helper/svg.html" "arrow-down-a-z" }}
     {{ partial "helper/svg.html" "arrow-down-z-a" }}
@@ -141,11 +141,19 @@
                   aria-labelledby="sort-label sort-value"
                   class="flex h-10 w-full items-center justify-between gap-2 rounded-xl bg-white px-3 text-left text-sm font-semibold text-g-9 shadow-[0_0_0_1px_rgba(0,0,0,0.08)] transition-colors hover:bg-g-2 focus-visible:ring-2 focus-visible:ring-g-5 focus-visible:outline-none"
                 >
-                  <span
-                    id="sort-value"
-                    class="min-w-0 truncate"
-                    x-text="sortLabel"
-                  ></span>
+                  <span class="flex min-w-0 items-center gap-2">
+                    <svg
+                      class="h-3.5 w-3.5 flex-shrink-0 fill-current text-g-6"
+                      aria-hidden="true"
+                    >
+                      <use :href="`#${sortIcon}-svg`" />
+                    </svg>
+                    <span
+                      id="sort-value"
+                      class="min-w-0 truncate"
+                      x-text="sortLabel"
+                    ></span>
+                  </span>
                   <svg
                     class="h-3.5 w-3.5 flex-shrink-0 fill-current text-g-6 transition-transform"
                     :class="sortOpen && 'rotate-180'"
@@ -184,22 +192,9 @@
                           :class="$store.inspections.currentSort === o.value ? 'text-g-9' : 'text-g-5 group-hover:text-g-7'"
                           aria-hidden="true"
                         >
-                          <svg
-                            x-show="o.group === 'date'"
-                            class="h-3.5 w-3.5 fill-current"
-                          >
-                            {{ partial "helper/svg.html" "calendar-day" }}
+                          <svg class="h-3.5 w-3.5 fill-current">
+                            <use :href="`#${o.icon}-svg`" />
                           </svg>
-                          <span
-                            x-show="o.group === 'count'"
-                            class="text-[11px] leading-none font-extrabold"
-                            >#</span
-                          >
-                          <span
-                            x-show="o.group === 'alpha'"
-                            class="text-[9px] leading-none font-extrabold tracking-tighter"
-                            >AZ</span
-                          >
                         </span>
                         <span x-text="o.label"></span>
                       </button>

@@ -24,10 +24,10 @@ export const SORT_LABELS = {
   "alpha-desc": "Name Z–A",
 };
 
-const SORT_ICONS = {
+export const SORT_ICONS = {
   "date-desc": "calendar-day",
   "date-asc": "clock-rotate-left",
-  "count-desc": "arrow-down-wide-short",
+  "count-desc": "sort",
   "count-asc": "arrow-down-short-wide",
   "alpha-asc": "arrow-down-a-z",
   "alpha-desc": "arrow-down-z-a",
@@ -207,6 +207,10 @@ export default function inspectionsMobile() {
 
     get sortLabel() {
       return SORT_LABELS[this.store.currentSort] || SORT_LABELS["date-desc"];
+    },
+
+    get sortIcon() {
+      return SORT_ICONS[this.store.currentSort] || SORT_ICONS["date-desc"];
     },
 
     get query() {
