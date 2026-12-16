@@ -368,7 +368,7 @@ export function createInspectionCard(data, index, allInspections) {
         data-read-more="${uniqueId}"
       >
         <span>Read more</span>
-        <svg class="h-[18px] w-[18px] flex-shrink-0 overflow-visible fill-yellow-9 stroke-yellow-9 stroke-[30] [stroke-linejoin:round]" aria-hidden="true"><use href="#chevron-right-svg" /></svg>
+        <svg class="h-3.5 w-3.5 flex-shrink-0 overflow-visible fill-yellow-9 stroke-yellow-9 stroke-[16] [stroke-linejoin:round]" aria-hidden="true"><use href="#chevron-right-svg" /></svg>
       </button>
       <button
         type="button"
