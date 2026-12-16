@@ -268,10 +268,33 @@
               class="font-serif text-[17px] leading-snug font-bold text-pretty text-g-9"
               x-text="f.name"
             ></h3>
-            <p
-              class="mt-1 font-serif text-[13px] text-pretty text-g-5"
-              x-text="f.line"
-            ></p>
+            <div class="mt-1 space-y-0.5 font-serif text-[13px] text-g-5">
+              <div x-show="f.address" class="flex items-start gap-1">
+                <span class="flex h-[1lh] flex-shrink-0 items-center">
+                  <svg
+                    class="h-3.5 w-3.5 fill-current text-g-7"
+                    aria-hidden="true"
+                  >
+                    {{ partial "helper/svg.html" "location" }}
+                  </svg>
+                </span>
+                <span class="text-pretty" x-text="f.address"></span>
+              </div>
+              <div
+                x-show="f.date"
+                class="flex items-start gap-1 [@media(max-height:500px)]:hidden"
+              >
+                <span class="flex h-[1lh] flex-shrink-0 items-center">
+                  <svg
+                    class="h-3.5 w-3.5 fill-current text-g-7"
+                    aria-hidden="true"
+                  >
+                    {{ partial "helper/svg.html" "calendar-day" }}
+                  </svg>
+                </span>
+                <span x-text="'Last inspection: ' + f.date"></span>
+              </div>
+            </div>
             <ul
               class="mt-3 space-y-1 font-serif text-sm font-semibold text-g-9 [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:flex [@media(max-height:500px)]:flex-wrap [@media(max-height:500px)]:space-y-0 [@media(max-height:500px)]:gap-x-3 [@media(max-height:500px)]:text-[13px]"
             >
@@ -311,7 +334,7 @@
                 type="button"
                 data-area-read
                 @click="areaReadMore(f.id)"
-                class="flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-yellow-4 font-sans text-[15px] font-semibold text-yellow-9 hover:bg-yellow-3 [@media(max-height:500px)]:h-9"
+                class="flex h-10 min-w-0 flex-1 basis-0 items-center justify-center gap-1.5 rounded-lg bg-yellow-4 font-sans text-[15px] font-semibold whitespace-nowrap text-yellow-9 hover:bg-yellow-3 @max-[15rem]:gap-1 @max-[15rem]:text-sm [@media(max-height:500px)]:h-9"
               >
                 Read more
                 <svg
@@ -325,12 +348,12 @@
                 type="button"
                 @click="areaAlerts(f.id)"
                 :aria-label="'Get alerts for ' + f.name"
-                class="flex h-10 flex-shrink-0 items-center justify-center gap-1.5 rounded-lg bg-blue-2/80 px-3.5 font-sans text-[15px] font-semibold text-blue-9 hover:bg-blue-2 @max-[12.5rem]:w-11 @max-[12.5rem]:px-0 [@media(max-height:500px)]:h-9"
+                class="flex h-10 min-w-0 flex-1 basis-0 items-center justify-center gap-1.5 rounded-lg bg-blue-2/80 font-sans text-[15px] font-semibold whitespace-nowrap text-blue-9 hover:bg-blue-2 @max-[15rem]:gap-1 @max-[15rem]:text-sm @max-[12.5rem]:w-11 @max-[12.5rem]:flex-none [@media(max-height:500px)]:h-9"
               >
                 <svg class="h-3.5 w-3.5 fill-current" aria-hidden="true">
                   {{ partial "helper/svg.html" "bell" }}
                 </svg>
-                <span class="@max-[12.5rem]:hidden">Alerts</span>
+                <span class="@max-[12.5rem]:hidden">Get alerts</span>
               </button>
             </div>
           </article>

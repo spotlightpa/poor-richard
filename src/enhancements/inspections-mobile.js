@@ -805,12 +805,8 @@ export default function inspectionsMobile() {
       return {
         id,
         name: row.facility || "Facility",
-        line: [
-          simplifyAddress(row.address || "") || row.city,
-          row.inspection_date?.replaceAll(" ", "\u00a0"),
-        ]
-          .filter(Boolean)
-          .join("\u00a0· "),
+        address: simplifyAddress(row.address || "") || row.city || "",
+        date: row.inspection_date || "",
         lines,
       };
     },
