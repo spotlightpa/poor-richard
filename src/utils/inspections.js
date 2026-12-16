@@ -33,6 +33,14 @@ export async function reverseGeocode(lat, lon) {
 const RECENT_KEY = "inspections-recent";
 const RECENT_LIMIT = 5;
 
+export function saveSort(value) {
+  try {
+    localStorage.setItem("inspections-sort", value);
+  } catch {
+    return;
+  }
+}
+
 export function recentSearches() {
   try {
     const list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");

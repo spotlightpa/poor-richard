@@ -111,9 +111,16 @@ function storedSort() {
     "risk-asc": "count-asc",
     alphabetical: "alpha-asc",
   };
-  const saved = localStorage.getItem("inspections-sort") || "";
+  let saved;
+  try {
+    saved = localStorage.getItem("inspections-sort") || "";
+  } catch {
+    return "date-desc";
+  }
   const value = legacy[saved] || saved;
-  return Object.hasOwn(SORT_LABELS, value) ? value : "date-desc";
+  return Object.prototype.hasOwnProperty.call(SORT_LABELS, value)
+    ? value
+    : "date-desc";
 }
 
 Alpine.store("inspections", {

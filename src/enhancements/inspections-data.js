@@ -11,6 +11,7 @@ import {
   generateInspectionCardId,
   isDesktop,
   hasActiveFilters,
+  saveSort,
 } from "../utils/inspections.js";
 import { scrollToStickyTop, stickyOffset } from "../utils/sticky-scroll.js";
 import {
@@ -418,7 +419,7 @@ export default function inspectionsData() {
 
       this.$watch("store.currentSort", (value) => {
         this.leaveDetailIfOpen();
-        localStorage.setItem("inspections-sort", value);
+        saveSort(value);
         this.store.currentPage = 1;
 
         if (this._sortRenderFrame) cancelAnimationFrame(this._sortRenderFrame);
