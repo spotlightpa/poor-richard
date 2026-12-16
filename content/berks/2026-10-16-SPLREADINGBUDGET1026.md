@@ -23,6 +23,16 @@ title-tag = "Reading could drain $24M in reserves to cover budget gaps"
 topics = ["Local Government"]
 +++
 
+<strong><em>Update, Dec. 16, 11 a.m.:</em></strong><em> Reading property owners will see a 3% tax hike in 2027 under Mayor Eddie Morán’s $129 million budget approved unanimously by city council on Dec. 14. Council Member Melissa Ventura was the lone vote against the tax rate increase, which was approved in a separate vote from the budget.</em>
+
+<em>The decision followed about two months of budget discussions. Morán’s administration initially proposed maintaining the current tax rate, but conversations in council revolved primarily around the increased reliance on the city’s rainy day fund to cover operational expenses.</em>
+
+<em>Ultimately, council pushed to consider alternative ways to raise revenues, and members periodically remarked they believed the mayor’s decision not to propose a rate hike reflected political motivations for reelection in 2027. The administration repeatedly countered that officials believed they were striking a balance between protecting taxpayers while still looking for ways to streamline operations and build the tax base.</em>
+
+<em>The rate increase will bring the millage rate to 19.794, or around $1,979 for a property assessed at $100,000. The increase brings the city’s projected 2027 deficit from $12.75 million to $11.97 million. Council President Donna Reed said the body planned to look further into city employment data in January to consider staffing changes. Managing Director Jack Gombach told Spotlight PA after the vote that &#34;…the tax increase by design will keep up with the pace of inflation. So we’re going to continue to manage these costs and you know attempt to close out our budget deficit by 2030-2031.”</em>
+
+<hr/>
+
 READING — Reading may need to pull about $24 million from its reserves over two years to balance its budget, raising worries it could again become financially distressed.
 
 Mayor Eddie Morán presented his administration’s 2027 budget proposal to City Council on Oct. 5. The $129 million plan maintains his administration’s investment in public safety and cuts overall operating costs.
