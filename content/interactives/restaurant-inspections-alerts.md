@@ -22,8 +22,7 @@ twitter-title = "Restaurant Inspection Alerts"
 
 [data]
 source = "https://interactives.data.spotlightpa.org/2025/restaurant-inspections/inspections.csv.gz"
-cacheVersion = 1
-maxCacheAge = 24
 delimiter = ","
 numericFields = ["Latitude", "Longitude"]
+lazyFields = ["comment", "ai_summary", "violation_description", "spotlight_pa"]
 +++
