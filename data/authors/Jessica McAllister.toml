@@ -1,5 +1,11 @@
 name = "Jessica McAllister"
-firstName = "Jess"
+firstName = "Jessica"
 lastName = "McAllister"
-active = false
-headshot = "2023/07/01ja-xd67-bv4v-wmc0.webp"
+title = "State College Editor"
+email = "jmcallister@spotlightpa.org"
+headshot = "2026/12/01nh-nw05-qyd7-pwqr.jpeg"
+content = """Jessica McAllister has nearly two decades of experience in local journalism. An upstate New York native, she earned a bachelor’s degree in English with a minor in journalism from the University of New York at Albany and covered local government, education, courts and crime at newspapers in New York and Colorado. She most recently served as the executive editor of the Centre Daily Times, where she oversaw an award-winning team of reporters and the publication’s digital transformation.
+
+She lives in the State College area with her husband and two sons. She is a member of the State College Downtown Rotary Club and is a Leadership Centre County graduate, class of 2020."""
+role = "statecollege"
+active = true

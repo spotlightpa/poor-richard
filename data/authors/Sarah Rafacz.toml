@@ -1,10 +1,9 @@
 name = "Sarah Rafacz"
 firstName = "Sarah"
 lastName = "Rafacz"
-title = "State College Editor"
+title = "Senior Managing Editor, Local"
 email = "srafacz@spotlightpa.org"
-bluesky = "sarahrafacz.bsky.social"
 headshot = "2022/12/01hs-ja54-d44m-7mff.webp"
-content = "Sarah Rafacz is the managing editor of Spotlight PA's State College regional bureau. In 2026, she earned the Investigative Editing Certificate from Arizona State University's Howard Center for Investigative Journalism. Rafacz is also the president of The Daily Collegian Board of Directors.\n\nBefore joining Spotlight PA, she was the editor of State College Magazine and a reporter at the Centre Daily Times. Rafacz graduated from Penn State in 2015 with bachelor's degrees in journalism and English."
-role = "statecollege"
+content = "Sarah Rafacz is the senior managing editor for local news. She joined Spotlight PA in 2022 as the founding editor of the State College regional bureau. In 2026, she earned the Investigative Editing Certificate from Arizona State University’s Howard Center for Investigative Journalism. Rafacz is also the president of The Daily Collegian’s Board of Directors.\n\nShe previously worked at State College Magazine and the Centre Daily Times. Rafacz graduated from Penn State in 2015 with bachelor’s degrees in journalism and English."
+role = "editorial"
 active = true
