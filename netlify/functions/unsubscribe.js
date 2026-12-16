@@ -92,36 +92,6 @@ function cityOf(address) {
   return "";
 }
 
-function citySwitches(subs) {
-  const cities = new Map();
-  for (const sub of subs) {
-    const city = cityOf(sub.facilityAddress);
-    if (!city) continue;
-    const key = city.toLowerCase();
-    if (!cities.has(key)) cities.set(key, { city, count: 0 });
-    cities.get(key).count++;
-  }
-  if (subs.length < 2 || !cities.size) return "";
-  const rows = [...cities.entries()]
-    .sort(([, a], [, b]) => a.city.localeCompare(b.city))
-    .map(
-      ([key, { city, count }]) => `
-      <label class="city-row">
-        <span>
-          <span class="city-name">${escapeHTML(city)}</span>
-          <span class="city-count" data-city-count="${escapeHTML(key)}">${count.toLocaleString()} ${count === 1 ? "facility" : "facilities"}</span>
-        </span>
-        <input type="checkbox" role="switch" class="switch" data-city-switch="${escapeHTML(key)}" checked aria-label="Alerts in ${escapeHTML(city)}" />
-      </label>`,
-    )
-    .join("");
-  return `
-    <div class="cities">
-      <div class="list-head"><span>${cities.size.toLocaleString()} ${cities.size === 1 ? "City" : "Cities"}</span></div>
-      ${rows}
-    </div>`;
-}
-
 function byFacilityName(a, b) {
   const nameA = (a.facilityName || a.facilityId).split(" — ")[0].trim();
   const nameB = (b.facilityName || b.facilityId).split(" — ")[0].trim();
@@ -163,7 +133,7 @@ function facilityRow(sub, key) {
 function facilityGroup(group, showHead) {
   const count = group.subs.length.toLocaleString();
   const head = showHead
-    ? `<div class="group-head"><span>${escapeHTML(group.city || "Other locations")}</span><span data-group-count>${count}</span></div>`
+    ? `<div class="group-head"><span>${escapeHTML(group.city || "Other locations")}</span><span class="group-controls"><span data-group-count>${count}</span><input type="checkbox" role="switch" class="switch" data-city-switch="${escapeHTML(group.key)}" checked aria-label="Alerts in ${escapeHTML(group.city || "other locations")}" /></span></div>`
     : "";
   return `
     <div data-facility-group="${escapeHTML(group.key)}">
@@ -205,7 +175,6 @@ function confirmOnePage(token, facilityId) {
 function managePage(token, subs) {
   const baseUrl = process.env.URL || "https://www.spotlightpa.org";
   const action = `${baseUrl}/.netlify/functions/unsubscribe`;
-  const cities = citySwitches(subs);
 
   const groups = groupByCity(subs);
   const showHeads = groups.length > 1 || !!groups[0]?.city;
@@ -235,16 +204,12 @@ function managePage(token, subs) {
     button[type="submit"]:hover { background: #b91c1c; background-image: none; }
     .select-links { font-size: 13px; margin-bottom: 16px; }
     .select-links a { color: #009EDB; cursor: pointer; text-decoration: underline; margin-right: 12px; }
-    .list-head { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 2px solid #111; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-    .cities { margin: 0 0 32px; }
-    .city-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #e5e7eb; cursor: pointer; font-family: Arial, sans-serif; }
-    .city-name { display: block; font-size: 15px; font-weight: 700; color: #111; }
-    .city-count { display: block; margin-top: 3px; font-size: 13px; color: #6b7280; }
     .switch { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 44px; height: 26px; margin: 0; border-radius: 999px; background: #d1d5db; cursor: pointer; transition: background 0.15s; }
     .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.3); transition: transform 0.15s; }
     .switch:checked { background: #1b998b; }
     .switch:checked::after { transform: translateX(18px); }
-    .group-head { display: flex; justify-content: space-between; gap: 12px; padding: 18px 0 6px; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border-bottom: 1px solid #e5e7eb; }
+    .group-controls { display: flex; align-items: center; gap: 10px; }
+    .group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 8px; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; border-bottom: 1px solid #e5e7eb; }
     .facility-row { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; border-bottom: 1px solid #e5e7eb; cursor: pointer; }
     .facility-row input { width: 16px; height: 16px; margin: 2px 0 0; flex-shrink: 0; cursor: pointer; }
     .facility-name { font-size: 15px; color: #111; line-height: 1.4; }
@@ -263,8 +228,7 @@ function managePage(token, subs) {
   <div class="card">
     <a href="https://www.spotlightpa.org/restaurant-inspections" style="display:inline-flex;align-items:center;gap:6px;color:#6b7280;font-family:Arial,sans-serif;font-size:12px;font-weight:700;text-decoration:none;margin:0 0 28px;letter-spacing:0.05em;text-transform:uppercase;">← Back to Restaurant Safety Tracker</a>
     <h1>Manage your alerts</h1>
-    <p class="sub">${cities ? "Turn off a city to stop all of its alerts, or uncheck" : "Uncheck"} any facilities you no longer want to receive alerts for, then click Save.</p>
-    ${cities}
+    <p class="sub">${showHeads ? "Turn off a city to stop all of its alerts, or uncheck" : "Uncheck"} any facilities you no longer want to receive alerts for, then click Save.</p>
 
     <div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;padding-bottom:12px;border-bottom:2px solid #111;">
       <span style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#111;">${subs.length.toLocaleString()} ${subs.length === 1 ? "Facility" : "Facilities"}</span>
@@ -284,26 +248,18 @@ function managePage(token, subs) {
   <script>
     const facilityBoxes = [...document.querySelectorAll("input[name=facilityIds]")];
     const inCity = (key) => facilityBoxes.filter((b) => b.dataset.city === key);
-    const noun = (n) => (n === 1 ? "facility" : "facilities");
     function syncCities() {
-      document.querySelectorAll("[data-city-switch]").forEach((toggle) => {
-        const key = toggle.dataset.citySwitch;
-        const boxes = inCity(key);
-        const on = boxes.filter((b) => b.checked).length;
-        toggle.checked = on > 0;
-        const count = document.querySelector('[data-city-count="' + CSS.escape(key) + '"]');
-        count.textContent =
-          on === 0 ? "Alerts off" :
-          on === boxes.length ? boxes.length.toLocaleString() + " " + noun(boxes.length) :
-          on.toLocaleString() + " of " + boxes.length.toLocaleString() + " facilities";
-      });
       document.querySelectorAll("[data-facility-group]").forEach((group) => {
+        const toggle = group.querySelector("[data-city-switch]");
         const count = group.querySelector("[data-group-count]");
-        if (!count) return;
+        if (!toggle || !count) return;
         const boxes = inCity(group.dataset.facilityGroup);
         const on = boxes.filter((b) => b.checked).length;
+        toggle.checked = on > 0;
         count.textContent =
-          on === boxes.length ? boxes.length.toLocaleString() : on.toLocaleString() + " of " + boxes.length.toLocaleString();
+          on === 0 ? "Off" :
+          on === boxes.length ? boxes.length.toLocaleString() :
+          on.toLocaleString() + " of " + boxes.length.toLocaleString();
       });
     }
     document.querySelectorAll("[data-city-switch]").forEach((toggle) => {
