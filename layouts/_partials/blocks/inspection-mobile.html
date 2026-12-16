@@ -240,7 +240,7 @@
       x-show="mapDetail"
       x-cloak
       @click="$event.target.closest('[data-action=back-to-results]') && setTimeout(() => closeMapDetail(true))"
-      class="absolute inset-0 z-[42] overflow-y-auto overscroll-contain bg-white [&_[data-card]]:shadow-none"
+      class="absolute inset-0 z-[42] overflow-y-auto overscroll-contain bg-white after:block after:h-[calc(5rem+env(safe-area-inset-bottom))] after:content-[''] [&_[data-card]]:shadow-none"
     ></div>
     <div
       x-show="areaIds.length"

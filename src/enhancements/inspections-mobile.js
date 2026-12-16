@@ -245,7 +245,10 @@ export default function inspectionsMobile() {
       window.addEventListener("inspections-back-to-results", () =>
         this.closeMapDetail(),
       );
+      let lastWidth = window.innerWidth;
       window.addEventListener("resize", () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
         if (!this._mapPinned) return;
         requestAnimationFrame(() => scrollToStickyTop(this.$refs.map));
       });
