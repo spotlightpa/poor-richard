@@ -36,6 +36,7 @@
       readyBeforeLoad: opts?.readyBeforeLoad ?? false,
       warmUp: opts?.warmUp ?? false,
       lowMemory: opts?.lowMemory ?? false,
+      workerUrl: opts?.workerUrl ?? "",
 
       map: null,
       _io: null,
@@ -327,6 +328,7 @@
         const el = this.$refs.canvas;
         if (!el) return;
 
+        if (this.workerUrl) maplibregl.setWorkerUrl(this.workerUrl);
         if (this.lowMemory) maplibregl.setWorkerCount(2);
 
         try {
