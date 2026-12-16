@@ -5,42 +5,14 @@ import {
   normalizeString,
 } from "../utils/inspections.js";
 
-export function inspectionMobileFilters() {
-  return {
-    filtersOpen: false,
+const CITY_OPTION_LIMIT = 20;
 
-    openFilters() {
-      this.filtersOpen = true;
-    },
-
-    closeFilters() {
-      this.filtersOpen = false;
-    },
-
-    clearAll() {
-      const store = Alpine.store("inspections");
-      store.searchQuery = "";
-      store.currentCity = "";
-      store.currentSort = "date-desc";
-      localStorage.removeItem("inspections-sort");
-      this.filtersOpen = false;
-    },
-  };
-}
-
-export function inspectionCityFilter({
-  labelPrefix = "",
-  emptyLabel = "All Cities",
-  limit = 20,
-} = {}) {
+export function inspectionCityFilter() {
   return {
     open: false,
     query: "",
     optionsAll: [],
     optionsShown: [],
-    limit,
-    labelPrefix,
-    emptyLabel,
 
     get store() {
       return Alpine.store("inspections");
@@ -51,7 +23,7 @@ export function inspectionCityFilter({
     },
 
     get selectedText() {
-      if (!this.selectedValue) return this.emptyLabel;
+      if (!this.selectedValue) return "";
 
       const selected = this.optionsAll.find((opt) => {
         return (
@@ -61,11 +33,6 @@ export function inspectionCityFilter({
       });
 
       return selected ? selected.text : this.selectedValue;
-    },
-
-    get label() {
-      const value = this.selectedText || this.emptyLabel;
-      return this.labelPrefix ? `${this.labelPrefix}${value}` : value;
     },
 
     init() {
@@ -89,7 +56,7 @@ export function inspectionCityFilter({
       this.optionsShown = filterDropdownOptions(
         this.optionsAll,
         this.query,
-        this.limit,
+        CITY_OPTION_LIMIT,
       );
     },
 
@@ -98,6 +65,7 @@ export function inspectionCityFilter({
       this.open = false;
       this.query = "";
       this.syncShown();
+      this.$nextTick(() => this.$refs.cityClear?.focus());
     },
 
     clear() {
@@ -105,63 +73,7 @@ export function inspectionCityFilter({
       this.open = false;
       this.query = "";
       this.syncShown();
-    },
-  };
-}
-
-export function inspectionSortMenu({
-  labelPrefix = "Sort: ",
-  defaultValue = "date-desc",
-  options = [
-    {
-      value: "date-desc",
-      shortLabel: "Date",
-      longLabel: "Inspection Date - Newest to Oldest",
-    },
-    {
-      value: "risk-desc",
-      shortLabel: "Priority",
-      longLabel: "Violation Priority - Highest to Lowest",
-    },
-    {
-      value: "alpha-asc",
-      shortLabel: "Name",
-      longLabel: "Facility Name - A to Z",
-    },
-  ],
-} = {}) {
-  return {
-    open: false,
-    options,
-    labelPrefix,
-    defaultValue,
-
-    get store() {
-      return Alpine.store("inspections");
-    },
-
-    get selected() {
-      return this.store.currentSort || this.defaultValue;
-    },
-
-    get label() {
-      const current =
-        this.options.find((opt) => opt.value === this.selected) ||
-        this.options[0];
-      return `${this.labelPrefix}${current?.shortLabel || "Date"}`;
-    },
-
-    init() {
-      if (!this.store.currentSort) {
-        this.store.currentSort =
-          localStorage.getItem("inspections-sort") || this.defaultValue;
-      }
-    },
-
-    choose(value) {
-      this.store.currentSort = value;
-      localStorage.setItem("inspections-sort", value);
-      this.open = false;
+      this.$nextTick(() => this.$refs.cityInput?.focus());
     },
   };
 }

@@ -6,6 +6,7 @@
   "center"   (slice -77.5 40.9)
   "zoom"     6
   "bounds"   nil
+  "maxBounds" (slice (slice -86.5 36.5) (slice -68.5 45.5))
   "padding"  24
   "minZoom"  3
   "maxZoom"  20
@@ -20,7 +21,13 @@
 
 {{- $siteCfg := site.Params.maplibre | default (dict) -}}
 {{- $pageCfg := ($ctx.Param "map") | default (dict) -}}
-{{- $cfg := merge $defaults $siteCfg $pageCfg -}}
+{{- $cfg := merge $defaults $siteCfg $pageCfg (.opts | default dict) -}}
+{{- $levels := slice
+  (dict "level" "high" "fill" "fill-red-7" "short" "High" "label" "High priority")
+  (dict "level" "moderate" "fill" "fill-yellow" "short" "Mod" "label" "Moderate priority")
+  (dict "level" "low" "fill" "fill-blue" "short" "Low" "label" "Low priority")
+  (dict "level" "none" "fill" "fill-election-green" "short" "None" "label" "No violations")
+-}}
 
 
 <div
@@ -33,135 +40,35 @@
   <div x-ref="canvas" class="h-full w-full"></div>
 
   <div
-    class="absolute top-2.5 right-2.5 z-10 overflow-hidden rounded-lg bg-white/95 font-sans text-xs shadow-md backdrop-blur-sm min-[1000px]:hidden"
+    data-map-legend
+    class="absolute top-2.5 right-2.5 z-10 overflow-hidden rounded-xl bg-white font-sans text-xs shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.06)] min-[1000px]:hidden [@media(max-height:500px)]:hidden"
   >
-    <div class="border-b border-g-3 px-2 py-1">
-      <div class="text-[9px] font-bold tracking-wide text-g-7 uppercase">
-        Priority Level
-      </div>
+    <div class="px-2.5 pt-2">
+      <div class="text-[11px] font-semibold text-g-6">Priority level</div>
     </div>
     <div class="space-y-1 p-1.5">
-      <div class="flex items-center gap-1.5">
-        <svg width="16" height="16" viewBox="0 0 24 24" class="flex-shrink-0">
-          <path
-            d="M12 2L22 12L12 22L2 12Z"
-            fill="#D70000"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-        </svg>
-        <span class="text-[11px] font-medium text-g-8">High</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <svg width="16" height="16" viewBox="0 0 24 24" class="flex-shrink-0">
-          <path
-            d="M12 2L22 12L12 22L2 12Z"
-            fill="#FFCB03"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-        </svg>
-        <span class="text-[11px] font-medium text-g-8">Mod</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <svg width="16" height="16" viewBox="0 0 24 24" class="flex-shrink-0">
-          <path
-            d="M12 2L22 12L12 22L2 12Z"
-            fill="#009EDB"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-        </svg>
-        <span class="text-[11px] font-medium text-g-8">Low</span>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <svg width="16" height="16" viewBox="0 0 24 24" class="flex-shrink-0">
-          <circle
-            cx="12"
-            cy="12"
-            r="10"
-            fill="#1b998b"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-          <path
-            d="M9 12l2 2 4-4"
-            stroke="#ffffff"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            fill="none"
-          />
-        </svg>
-        <span class="text-[11px] font-medium text-g-8">None</span>
-      </div>
+      {{ range $levels }}
+        <div class="flex items-center gap-1.5">
+          {{ partial "blocks/inspection-priority-icon.html" (merge . (dict "class" "h-4 w-4")) }}
+          <span class="text-[11px] font-medium text-g-8">{{ .short }}</span>
+        </div>
+      {{ end }}
     </div>
   </div>
 
   <div
-    class="absolute top-3 right-3 z-10 hidden overflow-hidden rounded-xl bg-white/97 font-sans shadow-lg backdrop-blur-sm min-[1000px]:block"
-    style="min-width: 130px;"
+    class="absolute top-3 right-3 z-10 hidden min-w-[130px] overflow-hidden rounded-2xl bg-white font-sans shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_4px_12px_rgba(0,0,0,0.06)] min-[1000px]:block"
   >
-    <div class="border-b border-g-3 px-3 py-2">
-      <div class="text-[10px] font-bold tracking-widest text-g-6 uppercase">
-        Priority Level
-      </div>
+    <div class="px-3.5 pt-3">
+      <div class="text-xs font-semibold text-g-6">Priority level</div>
     </div>
     <div class="space-y-2 px-3 py-2.5">
-      <div class="flex items-center gap-2">
-        <svg width="23" height="23" viewBox="0 0 24 24" class="flex-shrink-0">
-          <path
-            d="M12 2L22 12L12 22L2 12Z"
-            fill="#D70000"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-        </svg>
-        <span class="text-xs font-semibold text-g-9">High priority</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <svg width="23" height="23" viewBox="0 0 24 24" class="flex-shrink-0">
-          <path
-            d="M12 2L22 12L12 22L2 12Z"
-            fill="#FFCB03"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-        </svg>
-        <span class="text-xs font-semibold text-g-9">Moderate priority</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <svg width="23" height="23" viewBox="0 0 24 24" class="flex-shrink-0">
-          <path
-            d="M12 2L22 12L12 22L2 12Z"
-            fill="#009EDB"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-        </svg>
-        <span class="text-xs font-semibold text-g-9">Low priority</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <svg width="23" height="23" viewBox="0 0 24 24" class="flex-shrink-0">
-          <circle
-            cx="12"
-            cy="12"
-            r="10"
-            fill="#1b998b"
-            stroke="#ffffff"
-            stroke-width="2"
-          />
-          <path
-            d="M9 12l2 2 4-4"
-            stroke="#ffffff"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            fill="none"
-          />
-        </svg>
-        <span class="text-xs font-semibold text-g-9">No violations</span>
-      </div>
+      {{ range $levels }}
+        <div class="flex items-center gap-2">
+          {{ partial "blocks/inspection-priority-icon.html" (merge . (dict "class" "h-6 w-6")) }}
+          <span class="text-xs font-semibold text-g-9">{{ .label }}</span>
+        </div>
+      {{ end }}
     </div>
   </div>
 </div>
