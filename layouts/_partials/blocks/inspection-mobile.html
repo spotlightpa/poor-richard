@@ -269,11 +269,11 @@
               x-text="f.name"
             ></h3>
             <p
-              class="mt-0.5 text-[12.5px] text-pretty text-g-7"
+              class="mt-1 font-serif text-[13px] text-pretty text-g-5"
               x-text="f.line"
             ></p>
             <ul
-              class="mt-3 space-y-1 text-sm font-semibold text-g-9 [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:flex [@media(max-height:500px)]:flex-wrap [@media(max-height:500px)]:space-y-0 [@media(max-height:500px)]:gap-x-3 [@media(max-height:500px)]:text-[13px]"
+              class="mt-3 space-y-1 font-serif text-sm font-semibold text-g-9 [@media(max-height:500px)]:mt-1.5 [@media(max-height:500px)]:flex [@media(max-height:500px)]:flex-wrap [@media(max-height:500px)]:space-y-0 [@media(max-height:500px)]:gap-x-3 [@media(max-height:500px)]:text-[13px]"
             >
               <template x-for="line in f.lines" :key="line.level">
                 <li class="flex items-center gap-2">
@@ -314,7 +314,10 @@
                 class="flex h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg bg-yellow-4 font-sans text-[15px] font-semibold text-yellow-9 hover:bg-yellow-3 [@media(max-height:500px)]:h-9"
               >
                 Read more
-                <svg class="h-3 w-3 fill-current" aria-hidden="true">
+                <svg
+                  class="h-[18px] w-[18px] flex-shrink-0 overflow-visible fill-yellow-9 stroke-yellow-9 stroke-[30] [stroke-linejoin:round]"
+                  aria-hidden="true"
+                >
                   {{ partial "helper/svg.html" "chevron-right" }}
                 </svg>
               </button>
