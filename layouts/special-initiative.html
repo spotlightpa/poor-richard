@@ -1,0 +1,259 @@
+{{ define "main" }}
+  {{ $donateURL := .Param "donate-url" | default "/donate/" }}
+  {{ $topicPage := false }}
+  {{ $stories := slice }}
+  {{ with .Param "topic" }}
+    {{ with site.GetPage (printf "/topics/%s" (urlize .)) }}
+      {{ $topicPage = . }}
+      {{ $stories = .Pages }}
+    {{ end }}
+  {{ end }}
+
+  {{ $containerClass := "mx-auto max-w-6xl px-5" }}
+  {{ $sectionHedClass := "font-serif text-3xl leading-hed font-bold tracking-tight text-balance md:text-4xl" }}
+  {{ $redBtnClass := "rounded-md border-2 border-red bg-red px-7 py-3 text-center text-lg font-bold text-white no-underline hover:border-red-9 hover:bg-red-9 hover:text-white" }}
+  {{ $linkClass := "text-black underline underline-offset-4 hover:text-red-9" }}
+  {{ $cardClass := "flex flex-col gap-3.5 border-2 border-black bg-beige px-6 py-7" }}
+  {{ $cardHedClass := "font-serif text-2xl leading-tight font-bold" }}
+  {{ $cardTextClass := "text-g-9" }}
+
+
+  <div class="font-sans text-black" data-ga-category="special-initiative">
+    <section
+      aria-labelledby="initiative-title"
+      class="{{ $containerClass }} grid items-center gap-10 pt-8 md:pt-14 lg:grid-cols-5 lg:gap-14"
+    >
+      <div class="flex flex-col gap-5 lg:col-span-2">
+        {{ with .Param "kicker" }}
+          <p class="text-sm font-bold tracking-widest text-red-8 uppercase">
+            {{ . }}
+          </p>
+        {{ end }}
+        <h1
+          id="initiative-title"
+          class="font-serif text-4xl leading-hed font-extrabold tracking-tight text-balance md:text-5xl lg:text-6xl"
+        >
+          {{ .Param "hed" | default .Title }}
+        </h1>
+        {{ with .Param "dek" }}
+          <p
+            class="font-serif text-lg leading-snug font-light text-g-9 md:text-xl"
+          >
+            {{ . }}
+          </p>
+        {{ end }}
+        <a
+          href="{{ $donateURL }}"
+          class="{{ $redBtnClass }} mt-2 w-full self-start sm:w-auto"
+          data-ga-category="hero-donate"
+          >{{ .Param "donate-text" | default "Donate" }}</a
+        >
+      </div>
+      {{ with .Param "image" }}
+        <div class="lg:col-span-3">
+          {{ partial "tw/image-block.html" (dict
+            "filename" .
+            "description" ($.Param "image-description")
+            "gravity" ($.Param "image-gravity")
+            "caption" ($.Param "image-caption")
+            "credit" ($.Param "image-credit")
+            "inlineCredit" true
+            "creditClass" "mt-2 text-sm leading-snug text-g-8"
+            "widthRatio" 4
+            "heightRatio" 3
+            "widths" (slice 400 640 800 1000 1280)
+            "sizeHint" "(min-width: 1080px) 640px, 100vw"
+            "eager" true
+            )
+          }}
+        </div>
+      {{ end }}
+    </section>
+
+    {{ with .Content }}
+      <section
+        {{ with $.Param "body-hed" }}
+          aria-labelledby="initiative-body-title"
+        {{ end }}
+        class="{{ $containerClass }} flex flex-col gap-6 pt-16 font-serif"
+      >
+        {{ with $.Param "body-hed" }}
+          <h2 id="initiative-body-title" class="{{ $sectionHedClass }}">
+            {{ . }}
+          </h2>
+        {{ end }}
+        <div
+          class="flex flex-col gap-6 text-lg leading-relaxed text-pretty md:text-xl [&_a]:font-bold [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-red-9 [&_h3]:text-xl [&_h3]:leading-snug [&_h3]:font-bold md:[&_h3]:text-2xl"
+        >
+          {{ . }}
+        </div>
+      </section>
+    {{ end }}
+
+    {{ with .Params.testimonial }}
+      <section class="{{ $containerClass }} pt-16">
+        <figure
+          class="flex flex-col gap-8 border-y-2 border-black py-10 md:flex-row md:items-start md:gap-12"
+        >
+          {{ with .image }}
+            <div class="w-full max-w-xs md:shrink-0">
+              {{ partial "tw/image-block.html" (dict
+                "filename" .
+                "description" (index $.Params.testimonial "image-description")
+                "gravity" (index $.Params.testimonial "image-gravity")
+                "widthRatio" 4
+                "heightRatio" 5
+                "widths" (slice 300 450 600)
+                "sizeHint" "320px"
+                )
+              }}
+            </div>
+          {{ end }}
+          <div class="flex flex-1 flex-col gap-5">
+            <blockquote
+              class="flex flex-col gap-4 font-serif text-lg leading-relaxed text-pretty italic md:text-xl"
+            >
+              {{ .quote | $.RenderString (dict "display" "block") }}
+            </blockquote>
+            {{ with .cite }}
+              <figcaption class="font-serif text-lg leading-snug font-bold">
+                {{ . }}
+              </figcaption>
+            {{ end }}
+          </div>
+        </figure>
+      </section>
+    {{ end }}
+
+
+    <section
+      aria-labelledby="initiative-support-title"
+      class="{{ $containerClass }} flex flex-col gap-8 pt-16 pb-14"
+      data-ga-category="support"
+    >
+      <div class="flex flex-col gap-3.5">
+        <h2 id="initiative-support-title" class="{{ $sectionHedClass }}">
+          {{ .Param "support-hed" | default "Support this effort" }}
+        </h2>
+        {{ with .Param "support-dek" }}
+          <p class="font-serif text-lg text-g-9">{{ . }}</p>
+        {{ end }}
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="{{ $cardClass }}">
+          <h3 class="{{ $cardHedClass }}">Give online</h3>
+          <p class="{{ $cardTextClass }} grow">
+            {{ with .Param "recurring-url" }}
+              Make a one-time gift, or
+              <a href="{{ . }}" class="{{ $linkClass }}"
+                >make an annual recurring gift</a
+              >.
+            {{ else }}
+              Make a secure gift online.
+            {{ end }}
+          </p>
+          <a
+            href="{{ $donateURL }}"
+            class="{{ $redBtnClass }}"
+            data-ga-category="card-donate"
+            >Donate</a
+          >
+        </div>
+        <div class="{{ $cardClass }}">
+          <h3 class="{{ $cardHedClass }}">Give by mail</h3>
+          <p class="{{ $cardTextClass }}">
+            Make checks payable to Spotlight PA
+            {{- with .Param "check-memo" }}
+              and write “{{ . }}” in the memo line
+            {{- end }}.
+          </p>
+          <address class="not-italic">
+            Spotlight PA<br />
+            PO Box 11728<br />
+            Harrisburg, PA 17108-1728
+          </address>
+        </div>
+        <div class="{{ $cardClass }}">
+          <h3 class="{{ $cardHedClass }}">Other ways to give</h3>
+          <p class="{{ $cardTextClass }}">
+            Donor-advised funds, qualified charitable distributions (QCDs), and
+            estate planning.
+          </p>
+          <p>
+            <a href="/support/" class="{{ $linkClass }} font-bold"
+              >Learn about other ways to give</a
+            >
+          </p>
+        </div>
+      </div>
+      <p class="border-t border-g-3 pt-5 text-sm text-g-8">
+        Spotlight PA (Tax ID: 92-0577182) is a 501(c)(3) tax-exempt nonprofit
+        organization, and the official registration and financial information
+        may be obtained from the Pennsylvania Department of State by calling
+        toll-free, within Pennsylvania, 1 (800) 732-0999. Registration does not
+        imply endorsement.
+      </p>
+    </section>
+
+    {{ with .Param "event-hed" }}
+      <section
+        aria-labelledby="initiative-event-title"
+        class="bg-beige"
+        data-ga-category="event"
+      >
+        <div
+          class="{{ $containerClass }} flex flex-col gap-5 py-12 md:flex-row md:items-center md:justify-between md:gap-12"
+        >
+          <div class="flex max-w-2xl flex-col gap-2.5">
+            <h2
+              id="initiative-event-title"
+              class="font-serif text-2xl leading-tight font-bold md:text-3xl"
+            >
+              {{ . }}
+            </h2>
+            {{ with $.Param "event-dek" }}
+              <p class="text-lg text-g-9">{{ . }}</p>
+            {{ end }}
+          </div>
+          {{ with $.Param "contact-email" }}
+            <p class="text-lg">
+              Contact {{ $.Param "contact-name" }}<br />
+              <a href="mailto:{{ . }}" class="{{ $linkClass }} font-bold"
+                >{{ . }}</a
+              >
+            </p>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+
+    {{ with .Params.pullquote }}
+      <section class="{{ $containerClass }} py-16">
+        <figure class="mx-auto flex max-w-3xl flex-col gap-5 text-center">
+          <blockquote
+            class="font-serif text-xl leading-snug tracking-tight text-pretty italic md:text-2xl lg:text-3xl"
+          >
+            {{ .quote }}
+          </blockquote>
+          <figcaption class="text-base leading-snug text-g-9">
+            {{ with .cite }}<strong class="text-black">{{ . }}</strong>{{ end }}
+            {{ with .note }}<br />{{ . }}{{ end }}
+          </figcaption>
+        </figure>
+      </section>
+    {{ end }}
+
+    {{ with $stories }}
+      <section class="{{ $containerClass }} pb-20" data-ga-category="coverage">
+        {{ partial "tw/list-3-col-story.html" (dict
+          "pages" .
+          "rows" 1
+          "hed" ($.Param "coverage-hed" | default "Recent coverage")
+          "readMoreLink" $topicPage.RelPermalink
+          "wrapperClass" "w-full"
+          )
+        }}
+      </section>
+    {{ end }}
+  </div>
+{{ end }}
