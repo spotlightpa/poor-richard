@@ -21,8 +21,10 @@ import readmore from "../enhancements/read-more.js";
 import sanitizeText from "../enhancements/sanitize-text.js";
 import searchArticles from "../enhancements/search-articles.js";
 import searchModal from "../enhancements/search-modal.js";
+import sidebarEmbed from "../enhancements/sidebar-embed.js";
 import slider from "../enhancements/slider.js";
 import sticky from "../enhancements/sticky.js";
+import storiesEmbed from "../enhancements/stories-embed.js";
 import takeover from "../enhancements/takeover.js";
 import inspections, { searchUI } from "../enhancements/inspections.js";
 import inspectionsData from "../enhancements/inspections-data.js";
@@ -48,8 +50,10 @@ for (let [name, comp] of [
   ["readmore", readmore],
   ["searchArticles", searchArticles],
   ["searchModal", searchModal],
+  ["sidebarEmbed", sidebarEmbed],
   ["slider", slider],
   ["sticky", sticky],
+  ["storiesEmbed", storiesEmbed],
   ["takeover", takeover],
   ["inspectionsUI", inspections],
   ["searchUI", searchUI],

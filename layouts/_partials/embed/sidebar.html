@@ -1,0 +1,52 @@
+<div data-ga-category="sidebar" x-data="sidebarEmbed" x-cloak>
+  <div class="rounded-lg border border-g-5 bg-g-2 p-6">
+    <template x-if="hed">
+      <h2
+        class="mb-3 border-b border-black font-serif text-xl leading-tight italic"
+        x-text="hed"
+      ></h2>
+    </template>
+    <template x-if="!isTimeline">
+      <div class="space-y-4">
+        <template x-for="block in blocks">
+          <div>
+            <template x-if="block.type === 'p'">
+              <p x-text="block.text"></p>
+            </template>
+            <template x-if="block.type === 'ul'">
+              <ul class="list-disc pl-8">
+                <template x-for="item in block.items">
+                  <li x-text="item"></li>
+                </template>
+              </ul>
+            </template>
+          </div>
+        </template>
+      </div>
+    </template>
+    <template x-if="isTimeline">
+      <ol class="ml-2 space-y-4 border-l-2 border-g-5">
+        <template x-for="entry in entries">
+          <li class="relative pl-6">
+            <span
+              class="absolute top-1 -left-2.25 h-4 w-4 rounded-full border-2 border-g-2 bg-black"
+              aria-hidden="true"
+            ></span>
+            <p class="font-bold" x-text="entry.date"></p>
+            <p class="mt-1" x-text="entry.event"></p>
+          </li>
+        </template>
+      </ol>
+    </template>
+    <div class="mt-6 text-right text-g-9">
+      <a href="/" target="_blank">
+        <svg
+          class="inline-block h-8 w-48 fill-current"
+          aria-label="Spotlight PA logo"
+        >
+          {{ partial "helper/svg.html" "banner" }}
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>

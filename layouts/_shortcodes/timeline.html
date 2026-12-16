@@ -1,0 +1,18 @@
+{{ $hed := .Get "hed" | htmlUnescape }}
+
+
+<section
+  class="clear-both my-8 rounded-lg border border-g-5 bg-g-2 p-6 font-sans"
+  data-ga-category="inline:timeline"
+>
+  {{ with $hed }}
+    <h2
+      class="mb-5 border-b border-black font-serif text-2xl leading-tight italic"
+    >
+      {{ . }}
+    </h2>
+  {{ end }}
+  <ol class="ml-2 space-y-4 border-l-2 border-g-5">
+    {{ .Inner }}
+  </ol>
+</section>

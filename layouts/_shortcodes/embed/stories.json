@@ -1,0 +1,11 @@
+{{ $eyebrow := .Get "eyebrow" | htmlUnescape | default `More from Spotlight PA` }}
+{{ $pages := partial "helper/stories-embed-pages.html" . }}
+
+{{ with $pages }}
+  <p><i><b>{{- $eyebrow }}:</b></i></p>
+  <ul>
+    {{ range . }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+    {{ end }}
+  </ul>
+{{ end }}

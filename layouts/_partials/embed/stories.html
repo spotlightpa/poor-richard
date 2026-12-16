@@ -1,0 +1,55 @@
+<div
+  data-ga-category="stories"
+  x-data="storiesEmbed"
+  x-show="stories.length"
+  x-cloak
+>
+  <link rel="preload" as="fetch" href="/feeds/summary.json" x-ref="feed" />
+  <div class="rounded-lg border border-g-5 bg-g-2 p-7 md:p-10 xl:px-12 xl:py-7">
+    <h2
+      class="mb-5 border-b border-black font-serif text-2xl leading-tight italic"
+      data-ga-category="eyebrow"
+      x-text="eyebrow"
+    ></h2>
+    <ul class="space-y-4">
+      <template x-for="story in stories" :key="story.url">
+        <li>
+          <a
+            class="group flex items-center gap-4"
+            :href="story.url"
+            data-ga-category="story"
+            target="_blank"
+          >
+            <template x-if="story.image">
+              <img
+                class="h-16 w-24 shrink-0 rounded-sm object-cover"
+                :src="story.image"
+                alt=""
+                loading="lazy"
+              />
+            </template>
+            <span
+              class="text-lg leading-tight font-bold group-hover:underline"
+              x-text="story.title"
+            ></span>
+          </a>
+        </li>
+      </template>
+    </ul>
+    <div class="mt-6">
+      <a href="/" class="btn-donate" data-ga-category="button" target="_blank">
+        Read more at spotlightpa.org
+      </a>
+    </div>
+    <div class="mt-10 text-right text-g-9 md:mt-4">
+      <a href="/" target="_blank">
+        <svg
+          class="inline-block h-8 w-48 fill-current"
+          aria-label="Spotlight PA logo"
+        >
+          {{ partial "helper/svg.html" "banner" }}
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
