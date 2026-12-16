@@ -160,7 +160,6 @@ export default function inspectionsMobile() {
     view: "list",
     showBar: false,
     sheetOpen: false,
-    keyboardUp: false,
     sortOpen: false,
     locating: false,
     _sortOpener: null,
@@ -412,7 +411,6 @@ export default function inspectionsMobile() {
       const sheet = this.$refs.sheet;
       sheet.style.setProperty("--sheet-top", `${vv.offsetTop}px`);
       sheet.style.setProperty("--sheet-h", `${vv.height}px`);
-      this.keyboardUp = window.innerHeight - vv.height > 150;
     },
 
     openSheet(trigger) {

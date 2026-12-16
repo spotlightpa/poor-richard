@@ -181,39 +181,6 @@
             </button>
           </template>
         </div>
-        <div x-show="!recent.length && !keyboardUp">
-          <div
-            class="px-4 pt-4 pb-1 text-[11px] font-bold tracking-wider text-[#8e8e93] uppercase"
-          >
-            Search by
-          </div>
-          <ul>
-            {{ range slice
-              (dict "icon" "store" "label" "Facility name" "example" "e.g. Sheetz, Wawa or a school cafeteria")
-              (dict "icon" "city" "label" "City or town" "example" "e.g. Scranton or Erie")
-              (dict "icon" "location" "label" "ZIP code" "example" "e.g. 17101")
-            }}
-              <li class="flex items-center gap-3 px-4 py-2">
-                <span
-                  class="flex w-9 flex-shrink-0 justify-center text-[#8e8e93]"
-                  aria-hidden="true"
-                >
-                  <svg class="h-4 w-4 fill-current">
-                    {{ partial "helper/svg.html" .icon }}
-                  </svg>
-                </span>
-                <span class="min-w-0 flex-1">
-                  <span class="block text-sm font-medium text-[#d1d1d6]"
-                    >{{ .label }}</span
-                  >
-                  <span class="block text-xs text-[#8e8e93]"
-                    >{{ .example }}</span
-                  >
-                </span>
-              </li>
-            {{ end }}
-          </ul>
-        </div>
       </div>
 
       <div x-show="q.trim().length >= 2" x-cloak>
