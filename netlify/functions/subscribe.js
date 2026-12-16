@@ -54,6 +54,8 @@ function generateUndoToken(facilityId, subscriberId) {
   return `${encoded}.${sig}`;
 }
 
+const CONFIRMATION_SUBJECT = "Your Spotlight PA inspection alerts";
+
 export const handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method Not Allowed" };
@@ -93,9 +95,7 @@ export const handler = async (event) => {
               Destination: { ToAddresses: [email] },
               Message: {
                 Subject: {
-                  Data: city
-                    ? `You're now subscribed to inspection alerts in ${city}`
-                    : "You're now subscribed to restaurant inspection alerts",
+                  Data: CONFIRMATION_SUBJECT,
                 },
                 Body: {
                   Text: {
@@ -254,7 +254,7 @@ export const handler = async (event) => {
           Destination: { ToAddresses: [email] },
           Message: {
             Subject: {
-              Data: `You're now subscribed to alerts for ${facilityName}`,
+              Data: CONFIRMATION_SUBJECT,
             },
             Body: {
               Text: {
