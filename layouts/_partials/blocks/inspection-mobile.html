@@ -363,17 +363,17 @@
   >
     <div
       data-sheet-backdrop
-      class="absolute inset-0 bg-black/30 opacity-0 transition-opacity duration-200 group-data-[open=true]/sort:opacity-100 motion-reduce:transition-none"
+      class="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-200 group-data-[open=true]/sort:opacity-100 motion-reduce:transition-none"
       @click="closeSort()"
       aria-hidden="true"
     ></div>
     <div
       data-sheet-panel
-      class="absolute inset-x-0 bottom-0 translate-y-full rounded-t-2xl bg-[#1c1c1e] font-sans transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-data-[open=true]/sort:translate-y-0 motion-reduce:transition-none"
+      class="absolute inset-x-0 bottom-0 translate-y-full rounded-t-2xl border-t border-white/10 bg-[#2c2c2e] font-sans shadow-[0_-8px_30px_rgba(0,0,0,0.5)] transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-data-[open=true]/sort:translate-y-0 motion-reduce:transition-none"
     >
       <div data-sheet-head class="cursor-grab touch-none">
         <div class="flex justify-center pt-3 pb-3.5" aria-hidden="true">
-          <span class="h-[5px] w-10 rounded-full bg-[#636366]"></span>
+          <span class="h-[5px] w-10 rounded-full bg-[#8e8e93]"></span>
         </div>
         <div class="flex items-baseline justify-between px-5 pb-3">
           <h2
@@ -409,17 +409,30 @@
             :aria-checked="$store.inspections.currentSort === o.value"
             :tabindex="$store.inspections.currentSort === o.value ? 0 : -1"
             @click="chooseSort(o.value)"
-            class="flex h-[52px] w-full items-center justify-between rounded-xl px-3.5 text-left text-base focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none [@media(max-height:500px)]:h-10"
-            :class="{ 'bg-[#2c2c2e] font-bold text-white': $store.inspections.currentSort === o.value, 'text-[#e5e5ea]': $store.inspections.currentSort !== o.value }"
+            class="group/opt flex h-[52px] w-full items-center gap-3 rounded-xl px-2 text-left text-base focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none [@media(max-height:500px)]:h-10"
+            :class="$store.inspections.currentSort === o.value ? 'font-bold text-white' : 'text-[#e5e5ea]'"
           >
-            <span x-text="o.label"></span>
-            <svg
-              x-show="$store.inspections.currentSort === o.value"
-              class="h-5 w-5 flex-shrink-0 fill-current text-yellow"
+            <span
+              class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full"
+              :class="$store.inspections.currentSort === o.value ? 'bg-yellow text-g-9' : 'bg-[#3a3a3c] text-[#aeaeb2]'"
               aria-hidden="true"
             >
-              {{ partial "helper/svg.html" "check" }}
-            </svg>
+              <svg class="h-3.5 w-3.5 fill-current">
+                <use :href="`#${o.icon}-svg`" />
+              </svg>
+            </span>
+            <span
+              class="flex h-full min-w-0 flex-1 items-center justify-between border-b border-white/10 group-last/opt:border-b-0"
+            >
+              <span x-text="o.label"></span>
+              <svg
+                x-show="$store.inspections.currentSort === o.value"
+                class="h-5 w-5 flex-shrink-0 fill-current text-yellow"
+                aria-hidden="true"
+              >
+                {{ partial "helper/svg.html" "check" }}
+              </svg>
+            </span>
           </button>
         </template>
       </div>

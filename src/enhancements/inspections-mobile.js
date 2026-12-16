@@ -24,6 +24,15 @@ export const SORT_LABELS = {
   "alpha-desc": "Name Z–A",
 };
 
+const SORT_ICONS = {
+  "date-desc": "calendar-day",
+  "date-asc": "clock-rotate-left",
+  "count-desc": "arrow-down-wide-short",
+  "count-asc": "arrow-down-short-wide",
+  "alpha-asc": "arrow-down-a-z",
+  "alpha-desc": "arrow-down-z-a",
+};
+
 const PRIORITY_LABELS = {
   high: "High priority",
   moderate: "Moderate priority",
@@ -183,6 +192,7 @@ export default function inspectionsMobile() {
     sortOptions: Object.entries(SORT_LABELS).map(([value, label]) => ({
       value,
       label,
+      icon: SORT_ICONS[value],
     })),
 
     get loaded() {
