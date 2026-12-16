@@ -157,7 +157,15 @@ export function createAreaMap(map, { onPick }) {
     const clusterKey = (key) => `c${zoom.toFixed(3)}:${key}`;
     const cells = new Map();
     const items = [];
+    const bounds = map.getBounds();
+    const west = bounds.getWest();
+    const east = bounds.getEast();
+    const south = bounds.getSouth();
+    const north = bounds.getNorth();
+    let inView = 0;
     for (const p of points) {
+      if (p.lon >= west && p.lon <= east && p.lat >= south && p.lat <= north)
+        inView++;
       const wx = p.mx * world;
       const wy = p.my * world;
       const x = wx + ox;
@@ -201,7 +209,10 @@ export function createAreaMap(map, { onPick }) {
       c.key = c.count === 1 ? `p${c.point.id}` : clusterKey(c.key);
       items.push(c);
     }
-    if (!merge) return items;
+    const crowded = inView > AREA_LIMIT;
+    const keep = (item) =>
+      !crowded || item.count !== 1 || item.point?.id === selected;
+    if (!merge) return items.filter(keep);
     items.sort(
       (a, b) =>
         (b.point?.id === selected) - (a.point?.id === selected) ||
@@ -240,7 +251,7 @@ export function createAreaMap(map, { onPick }) {
       placed = next;
       if (!changed) break;
     }
-    return placed;
+    return placed.filter(keep);
   };
 
   const render = () => {
