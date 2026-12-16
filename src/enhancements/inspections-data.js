@@ -259,10 +259,7 @@ function donutSVG(counts, total) {
 function tooltipFacilityHTML(row) {
   const counts = countRisks(row.risk_level);
   const total = counts.high + counts.moderate + counts.low + counts.other;
-  const meta = [
-    row.city,
-    row.inspection_date && `Inspected ${row.inspection_date}`,
-  ]
+  const meta = [row.city, row.inspection_date]
     .filter(Boolean)
     .map(escapeHTML)
     .join(" · ");

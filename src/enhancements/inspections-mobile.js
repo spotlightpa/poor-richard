@@ -768,10 +768,10 @@ export default function inspectionsMobile() {
         name: row.facility || "Facility",
         line: [
           simplifyAddress(row.address || "") || row.city,
-          row.inspection_date,
+          row.inspection_date?.replaceAll(" ", "\u00a0"),
         ]
           .filter(Boolean)
-          .join(" · "),
+          .join("\u00a0· "),
         lines,
       };
     },
