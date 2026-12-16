@@ -401,9 +401,12 @@ export default function inspectionsMobile() {
       this.keyboardUp = window.innerHeight - vv.height > 150;
     },
 
-    openSheet() {
+    openSheet(trigger) {
       if (this.sheetOpen) return;
       const sheet = this.$refs.sheet;
+      const from = trigger
+        ?.closest("[data-search-field]")
+        ?.getBoundingClientRect();
       const replacing = this.sortOpen;
       if (replacing) this.closeSort(false);
       this._opener = replacing ? this._sortOpener : document.activeElement;
@@ -414,6 +417,24 @@ export default function inspectionsMobile() {
       input?.focus({ preventScroll: true });
       input?.select();
       this.sheetOpen = true;
+      this.slideSheetField(from);
+    },
+
+    slideSheetField(from) {
+      if (
+        !from ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        return;
+      }
+      const head = this.$refs.sheet.querySelector("[data-sheet-head]");
+      const to = head.querySelector("label").getBoundingClientRect();
+      const dy = from.top - to.top;
+      if (Math.abs(dy) < 2) return;
+      head.animate(
+        [{ transform: `translateY(${dy}px)` }, { transform: "none" }],
+        { duration: 300, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
+      );
     },
 
     closeSheet(refocus = true) {

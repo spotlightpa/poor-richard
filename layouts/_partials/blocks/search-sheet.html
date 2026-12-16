@@ -18,14 +18,14 @@
   ></div>
   <div
     data-sheet-panel
-    class="absolute inset-x-0 top-[var(--sheet-top,0px)] flex h-[var(--sheet-h,100%)] flex-col bg-black font-sans opacity-0 transition-opacity duration-150 ease-out group-data-[open=true]/sheet:opacity-100 motion-reduce:transition-none"
+    class="absolute inset-x-0 top-[var(--sheet-top,0px)] flex h-[var(--sheet-h,100%)] flex-col font-sans opacity-0 transition-opacity duration-150 ease-out group-data-[open=true]/sheet:opacity-100 group-data-[open=true]/sheet:duration-0 motion-reduce:transition-none"
     data-search-scope="mobile-sheet"
     x-data="searchUI()"
     x-init="init()"
   >
     <div
       data-sheet-head
-      class="bg-black px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3"
+      class="px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3"
     >
       <div class="flex items-center gap-3">
         <label
@@ -66,7 +66,7 @@
         <button
           type="button"
           @click="closeSheet()"
-          class="flex-shrink-0 text-base font-semibold text-yellow"
+          class="flex-shrink-0 text-base font-semibold text-yellow opacity-0 transition-opacity duration-200 group-data-[open=true]/sheet:opacity-100 group-data-[open=true]/sheet:delay-100 motion-reduce:transition-none"
         >
           Cancel
         </button>
@@ -75,7 +75,7 @@
 
     <div
       data-sheet-body
-      class="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]"
+      class="min-h-0 flex-1 translate-y-2 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)] opacity-0 transition duration-200 ease-out group-data-[open=true]/sheet:translate-y-0 group-data-[open=true]/sheet:opacity-100 group-data-[open=true]/sheet:delay-100 motion-reduce:transition-none"
     >
       <div x-show="q.trim().length < 2">
         <div
