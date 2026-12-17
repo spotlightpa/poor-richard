@@ -8,6 +8,7 @@ feed-exclude = false
 image = "2026/11/01ne-q327-j0qz-z3qe.jpeg"
 image-credit = "Matt Smith / For Spotlight PA"
 image-description = "\"I Voted\" stickers are displayed."
+image-gravity = "ce"
 internal-id = "VBVOTERCHARGE1226"
 kicker = "Elections"
 modal-exclude = false
