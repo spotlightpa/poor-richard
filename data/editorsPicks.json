@@ -3,16 +3,16 @@
   "edImpact": [],
   "edInvestigations": [],
   "featuredStories": [
-    "content/news/2026-12-17-VBVOTERCHARGE1226.md"
+    "content/statecollege/2026-12-17-SPLPSULAWSUIT1226.md"
   ],
   "subfeatures": [
-    "content/news/2026-11-30-VBWRITE1126.md",
-    "content/news/2026-09-03-VBMODELFRAUD0926.md",
-    "content/news/2026-10-29-VBNONCIT1026.md"
+    "content/statecollege/2026-08-18-SPLPSU1A0826.md",
+    "content/statecollege/2026-04-08-SPLPSUSUPREME0426.md",
+    "content/statecollege/2026-05-28-SPLPSU1A0526.md"
   ],
   "topSlots": [
+    "content/news/2026-12-17-VBVOTERCHARGE1226.md",
     "content/news/2026-12-16-SPLCOFGAME1226.md",
-    "content/news/2026-12-15-SPLSCHOLARSHIP1226.md",
-    "content/news/2026-12-14-SPLSOLTIMELINE1126.md"
+    "content/news/2026-12-15-SPLSCHOLARSHIP1226.md"
   ]
 }
