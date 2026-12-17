@@ -1,7 +1,6 @@
 +++
-authors = ["Asha Prihar"]
 blurb = "In this quiz: The Democratic National Convention returns to Pennsylvania, Shapiro joins a federal program, and a Frank Lloyd Wright home gets restored."
-byline = "Asha Prihar of Spotlight PA"
+byline = "Spotlight PA Staff"
 description = "In this quiz: The Democratic National Convention returns to Pennsylvania, Shapiro joins a federal program, and a Frank Lloyd Wright home gets restored."
 draft = false
 feed-exclude = false
