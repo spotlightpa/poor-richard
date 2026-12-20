@@ -207,6 +207,7 @@
         </footer>
       {{ end }}
       {{ if $isGamePage | not }}
+        {{ partial "tw/follow-sources.html" . }}
         {{ partial "tw/support.html" . }}
       {{ end }}
     </div>

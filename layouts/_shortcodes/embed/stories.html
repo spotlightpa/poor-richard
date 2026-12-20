@@ -1,0 +1,51 @@
+{{ $eyebrow := .Get "eyebrow" | htmlUnescape | default `More from Spotlight PA` }}
+{{ $showImages := eq (.Get "mode") "picked" }}
+{{ $pages := partial "helper/stories-embed-pages.html" . }}
+
+{{ with $pages }}
+  {{ partial "tag/content-well-end" $ }}
+  <div
+    data-ga-category="embed:stories"
+    data-fru-campaign="embed"
+    class="my-6 font-sans print:hidden"
+  >
+    <div
+      class="rounded-lg border border-g-5 bg-g-2 p-7 md:p-10 xl:px-12 xl:py-7"
+    >
+      <h2
+        class="mb-5 border-b border-black font-serif text-2xl leading-tight italic"
+        data-ga-category="eyebrow"
+      >
+        {{- $eyebrow -}}
+      </h2>
+      <ul class="space-y-4">
+        {{ range . }}
+          <li>
+            <a
+              class="group flex items-center gap-4"
+              href="{{ .RelPermalink }}"
+              data-ga-category="story"
+            >
+              {{ if $showImages }}
+                {{ with .Param "image" }}
+                  <img
+                    class="h-16 w-24 shrink-0 rounded-sm object-cover"
+                    src="{{ partial "helper/imgproxy" (dict "filename" . "width" 192 "height" 128) }}"
+                    alt=""
+                    loading="lazy"
+                  />
+                {{ end }}
+              {{ end }}
+              <span
+                class="text-lg leading-tight font-bold group-hover:underline"
+              >
+                {{- .LinkTitle -}}
+              </span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+  {{ partial "tag/content-well-start" $ }}
+{{ end }}

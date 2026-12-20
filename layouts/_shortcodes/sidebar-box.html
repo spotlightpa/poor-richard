@@ -1,0 +1,26 @@
+{{ $side := .Get "side" }}
+{{ $hed := .Get "hed" | htmlUnescape }}
+{{ $floatClass := "" }}
+{{ if in (slice "left" "right") $side }}
+  {{ $floatClass = cond (eq $side "right") "sm:float-right sm:pl-8" "sm:float-left sm:pr-8" }}
+  {{ $floatClass = printf "%s sm:mt-0 sm:mb-3 sm:w-1/2" $floatClass }}
+{{ end }}
+
+
+<aside
+  class="{{ $floatClass }} clear-both my-8 font-sans"
+  data-ga-category="inline:sidebar-box"
+>
+  <div class="rounded-lg border border-g-5 bg-g-2 p-6">
+    {{ with $hed }}
+      <h2
+        class="mb-3 border-b border-black font-serif text-xl leading-tight italic"
+      >
+        {{ . }}
+      </h2>
+    {{ end }}
+    <div class="article-content">
+      {{ .Inner | page.RenderString (dict "display" "block") }}
+    </div>
+  </div>
+</aside>
