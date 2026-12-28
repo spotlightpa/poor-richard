@@ -2,7 +2,11 @@
 {{ $eyebrow := .Get "eyebrow" | htmlUnescape | default `Stay informed` }}
 {{ $button := .Get "button" | htmlUnescape | default `Sign Up` }}
 {{ $preselect := .Get "preselect" | htmlUnescape | default `papost` }}
-{{ $class := .Get "container-class" | htmlUnescape | default `clear-all my-6 sm:float-right sm:ml-3 sm:w-1/2 md:-mr-12 md:max-w-[439px] lg:mr-0 lg:w-full lg:max-w-96 xl:-mr-20 xl:max-w-[475px]` }}
+{{ $defaultClass := cond (eq (.Get "layout") "full")
+  `clear-both my-8 w-full`
+  `clear-all my-6 sm:float-right sm:ml-3 sm:w-1/2 md:-mr-12 md:max-w-[439px] lg:mr-0 lg:w-full lg:max-w-96 xl:-mr-20 xl:max-w-[475px]`
+}}
+{{ $class := .Get "container-class" | htmlUnescape | default $defaultClass }}
 {{ $idEmail := partial "helper/new-id" . }}
 
 

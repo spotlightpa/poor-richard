@@ -7,6 +7,7 @@
   {{ $heightRatio := .Get "height-ratio" | default 2 | int }}
   {{ $gravity := .Get "focus" }}
   {{ $figClass := .Get "figure-class" | htmlUnescape }}
+  {{ $captionStyle := .Get "caption-style" | lower }}
 
   {{ $imgOpts := dict
     "filename" $src
@@ -21,8 +22,16 @@
     "gravity" $gravity
     "absURL" true
     "figClass" $figClass
-    "creditClass" "mt-3 max-w-content mx-auto text-g-8 text-sm"
-    "inlineCredit" true
   }}
+  {{ if eq $captionStyle "overlay" }}
+    {{ $imgOpts = merge $imgOpts (dict "overlay" $caption "caption" "") }}
+  {{ end }}
+  {{ if ne $captionStyle "separate" }}
+    {{ $imgOpts = merge $imgOpts (dict
+      "creditClass" "mt-3 max-w-content mx-auto text-g-8 text-sm"
+      "inlineCredit" true
+      )
+    }}
+  {{ end }}
   {{ partial "tw/image-block.html" $imgOpts }}
 </div>

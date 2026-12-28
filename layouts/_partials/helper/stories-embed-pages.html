@@ -1,0 +1,32 @@
+{{ $news := site.GetPage "/news/_index.md" }}
+{{ $sc := site.GetPage "/statecollege/_index.md" }}
+{{ $bc := site.GetPage "/berks/_index.md" }}
+{{ $stories := union $news.RegularPages (union $sc.RegularPages $bc.RegularPages) }}
+{{ $stories = where $stories "Params.feed-exclude" "ne" true }}
+{{ $stories = sort $stories ".PublishDate" "desc" }}
+
+{{ $pages := slice }}
+{{ if eq (.Get "mode") "picked" }}
+  {{ range slice (.Get "url1") (.Get "url2") (.Get "url3") }}
+    {{ with . }}
+      {{ $path := (urls.Parse (htmlUnescape .)).Path }}
+      {{ with where $stories "RelPermalink" $path }}
+        {{ $pages = $pages | append (index . 0) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ $topic := .Get "topic" | htmlUnescape | strings.TrimSpace | lower }}
+  {{ $current := .Page }}
+  {{ range $stories }}
+    {{ if eq (len $pages) 3 }}
+      {{ break }}
+    {{ end }}
+    {{ $params := partialCached "helper/page-params" . .RelPermalink }}
+    {{ if and (ne . $current) (or (not $topic) (eq (lower $params.kicker) $topic)) }}
+      {{ $pages = $pages | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ return $pages }}

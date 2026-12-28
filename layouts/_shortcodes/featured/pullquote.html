@@ -1,16 +1,32 @@
 {{ $side := .Get "side" | default "center" }}
-{{ $sideClass := "pl-8 md:pl-12 lg:pl-16 bg-top-left" }}
-{{ if eq $side "right" }}
-  {{ $sideClass = "pr-8 md:pr-12 lg:pr-16 bg-top-right text-right lg:translate-x-24" }}
-{{ end }}
-{{ if eq $side "left" }}
-  {{ $sideClass = "pl-8 md:pl-12 lg:pl-16 bg-top-left lg:-translate-x-24" }}
-{{ end }}
-
 {{ $short := lt (countwords .Inner) 10 }}
 {{ $textClass := cond $short "text-3xl md:text-4xl" "text-2xl md:text-3xl" }}
+
+{{ $sideClass := "pl-8 md:pl-12 lg:pl-16 bg-top-left" }}
+{{ if eq .Page.Layout "featured" }}
+  {{ if eq $side "right" }}
+    {{ $sideClass = "pr-8 md:pr-12 lg:pr-16 bg-top-right text-right lg:translate-x-24" }}
+  {{ end }}
+  {{ if eq $side "left" }}
+    {{ $sideClass = "pl-8 md:pl-12 lg:pl-16 bg-top-left lg:-translate-x-24" }}
+  {{ end }}
+  {{ $sideClass = printf "%s mt-12 mb-0 sm:bg-contain lg:-mr-16 lg:-ml-16" $sideClass }}
+{{ else }}
+  {{ if eq $side "right" }}
+    {{ $sideClass = "pr-8 bg-top-right text-right sm:float-right sm:w-1/2 sm:pl-8" }}
+  {{ end }}
+  {{ if eq $side "left" }}
+    {{ $sideClass = "pl-8 bg-top-left sm:float-left sm:w-1/2 sm:pr-8" }}
+  {{ end }}
+  {{ if in (slice "left" "right") $side }}
+    {{ $textClass = "text-2xl" }}
+  {{ else }}
+    {{ $sideClass = printf "%s sm:bg-contain" $sideClass }}
+  {{ end }}
+  {{ $sideClass = printf "%s clear-both my-8" $sideClass }}
+{{ end }}
 <aside
-  class="{{ $sideClass }} bg-pullquote relative mt-12 mb-0 pb-4 sm:bg-contain lg:-mr-16 lg:-ml-16"
+  class="{{ $sideClass }} bg-pullquote relative pb-4"
   data-ga-category="inline:pullquote"
 >
   <blockquote class="{{ $textClass }} leading-tight">{{ .Inner }}</blockquote>

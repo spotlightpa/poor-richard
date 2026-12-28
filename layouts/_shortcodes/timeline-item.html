@@ -1,0 +1,10 @@
+<li class="relative pl-6">
+  <span
+    class="absolute top-1 -left-2.25 h-4 w-4 rounded-full border-2 border-g-2 bg-black"
+    aria-hidden="true"
+  ></span>
+  <p class="font-bold">{{ .Get "date" | htmlUnescape }}</p>
+  <div class="article-content mt-1">
+    {{ .Inner | page.RenderString (dict "display" "block") }}
+  </div>
+</li>

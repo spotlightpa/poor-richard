@@ -1,0 +1,88 @@
+{{ $url := .Get "url" | htmlUnescape }}
+{{ $align := .Get "align" }}
+{{ $title := .Get "description" | htmlUnescape | default "Video" }}
+{{ $caption := .Get "caption" | htmlUnescape }}
+{{ $credit := .Get "credit" | htmlUnescape }}
+
+{{ $platforms := dict
+  "youtube" (dict
+  "re" `^https?://(?:www\.|m\.)?(?:youtube\.com/(?:shorts/|embed/|live/|watch\?(?:\S*&)?v=)|youtu\.be/)([\w-]{11})`
+  "src" "https://www.youtube.com/embed/%s"
+  )
+  "tiktok" (dict
+  "re" `^https?://(?:www\.)?tiktok\.com/@[\w.-]+/video/(\d+)`
+  "src" "https://www.tiktok.com/player/v1/%s"
+  )
+  "instagram" (dict
+  "re" `^https?://(?:www\.)?instagram\.com/(?:[\w.]+/)?(?:reels?|p|tv)/([\w-]+)`
+  "src" "https://www.instagram.com/reel/%s/"
+  )
+  "file" (dict
+  "re" `(?i)^(https://\S+\.(?:mp4|webm|mov)(?:\?\S*)?)$`
+  "src" "%s"
+  )
+  }}
+{{ $kind := "" }}
+{{ $src := "" }}
+{{ range $name, $platform := $platforms }}
+  {{ with findRESubmatch $platform.re $url 1 }}
+    {{ $kind = $name }}
+    {{ $src = printf $platform.src (index . 0 1) }}
+  {{ end }}
+{{ end }}
+
+{{ $floatClass := "" }}
+{{ if in (slice "left" "right") $align }}
+  {{ $floatClass = cond (eq $align "right") "sm:float-right sm:pl-8" "sm:float-left sm:pr-8" }}
+  {{ $floatClass = printf "%s sm:mt-0 sm:mb-3 sm:w-92" $floatClass }}
+{{ end }}
+
+
+<figure
+  class="{{ $floatClass }} clear-both my-8 w-full"
+  data-ga-category="inline:vertical-video"
+>
+  <div class="mx-auto max-w-84">
+    {{ if in (slice "youtube" "tiktok") $kind }}
+      <iframe
+        class="aspect-9/16 w-full rounded-sm bg-black"
+        src="{{ $src }}"
+        title="{{ $title }}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+    {{ else if eq $kind "instagram" }}
+      <blockquote
+        class="instagram-media"
+        data-instgrm-permalink="{{ $src }}"
+        data-instgrm-version="14"
+      >
+        <a href="{{ $src }}">Watch on Instagram</a>
+      </blockquote>
+      {{ if page.Scratch.Get "has-instagram" | not }}
+        {{ page.Scratch.Set "has-instagram" true }}
+        <script async src="https://www.instagram.com/embed.js"></script>
+      {{ end }}
+    {{ else if eq $kind "file" }}
+      <video
+        class="aspect-9/16 w-full rounded-sm bg-black"
+        src="{{ $src }}"
+        aria-label="{{ $title }}"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+    {{ else }}
+      {{ warnf "vertical-video: unsupported URL %q" $url }}
+      <a href="{{ $url }}">Watch the video</a>
+    {{ end }}
+    {{ if or $caption $credit }}
+      <figcaption class="mt-2 text-sm text-g-8">
+        {{ with $caption }}<span itemprop="caption">{{ . }}</span>{{ end }}
+        {{ with $credit }}<span itemprop="creditText">({{ . }})</span>{{ end }}
+      </figcaption>
+    {{ end }}
+  </div>
+</figure>

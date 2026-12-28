@@ -32,4 +32,12 @@ options=[
   {name="Good Day, Berks", value="berks"},
   {name="Penn State Alerts", value="pennstatealert"},
 ]
+
+[[page-query-params]]
+name = "layout"
+hint = "Layout in Spotlight PA stories"
+options=[
+  {name="Default (floated right)", value=""},
+  {name="Full width", value="full"},
+]
 +++
