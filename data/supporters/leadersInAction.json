@@ -232,6 +232,13 @@
       "categoryRank": "5"
     },
     {
+      "display": "Lisa Borghesi and Jonathan Lewis",
+      "sort": "",
+      "url": "",
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
+    },
+    {
       "display": "Ross and Wendy Born",
       "sort": "",
       "url": "",
@@ -340,8 +347,8 @@
       "display": "Louis Cinquino",
       "sort": "",
       "url": "",
-      "category": "$5,000-$9,999",
-      "categoryRank": "4"
+      "category": "$2,500-$4,999",
+      "categoryRank": "5"
     },
     {
       "display": "William Clapper",
@@ -366,6 +373,13 @@
     },
     {
       "display": "Jane and David Conley",
+      "sort": "",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
+    },
+    {
+      "display": "Joseph Costanzo",
       "sort": "",
       "url": "",
       "category": "$1,000-$2,499",
@@ -638,7 +652,7 @@
       "categoryRank": "6"
     },
     {
-      "display": "Gregory Guise",
+      "display": "Greg and Debbie Guise",
       "sort": "",
       "url": "",
       "category": "$1,000-$2,499",
@@ -1686,6 +1700,13 @@
       "url": "",
       "category": "$2,500-$4,999",
       "categoryRank": "5"
+    },
+    {
+      "display": "Mary Zimmerman",
+      "sort": "",
+      "url": "",
+      "category": "$1,000-$2,499",
+      "categoryRank": "6"
     },
     {
       "display": "Cliff Zukin and Debbie Walsh",
