@@ -3,17 +3,16 @@
   "edImpact": [],
   "edInvestigations": [],
   "featuredStories": [
-    "content/news/2026-12-28-SPLAGINGREVIEW1226.md"
+    "content/news/2026-12-30-SPLYEARREV1226.md"
   ],
   "subfeatures": [
-    "content/news/2026-12-23-SPLAGINGNUMS1226.md",
-    "content/news/2026-12-09-SPAGINGDEAATHS1226.md",
-    "content/news/2026-11-19-SPLGRANDJURY1126.md",
-    "content/news/2026-10-12-SPLCAPEFOLO1026.md"
+    "content/statecollege/2026-11-23-SPLICEAGREE1126.md",
+    "content/news/2026-08-21-SPLDATAELEX0826.md",
+    "content/news/2026-08-26-NTSHAPRFK0826.md"
   ],
   "topSlots": [
+    "content/news/2026-12-28-SPLAGINGREVIEW1226.md",
     "content/news/2026-12-22-SPLCOLA1226.md",
-    "content/news/2026-12-22-SPLPCCD1226.md",
-    "content/statecollege/2026-12-17-SPLPSULAWSUIT1226.md"
+    "content/news/2026-12-22-SPLPCCD1226.md"
   ]
 }
